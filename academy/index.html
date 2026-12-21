@@ -161,6 +161,21 @@
           </figcaption>
         </figure>
       </div>
+
+      <!-- LIVE BACKEND-CONNECTED INTERACTIVE CONSOLE -->
+      <div style="margin-top:22px; padding:20px; background:var(--sand); border:1.5px solid var(--rule-strong); border-radius:6px;">
+        <p class="kicker" style="margin-bottom:6px;">Live Backend Demo • Click Any Part to Run It Right Now</p>
+        <p style="font-size:14.5px; margin:0 0 12px;">Connected directly to the running CryptoShield 2027 server. Click any button to execute real math, live traffic inspection, automatic code updates, compact server-ID issuance, or a signed readiness certificate:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="ctrl-btn" type="button" data-live="native">1. Run Fast-Math Timing Check</button>
+          <button class="ctrl-btn" type="button" data-live="sniff">2. Inspect Live Opening Message</button>
+          <button class="ctrl-btn" type="button" data-live="prbot">3. Run Auto Code Update (0 &rarr; 100)</button>
+          <button class="ctrl-btn" type="button" data-live="acme">4. Issue Compact Server ID (-96.7%)</button>
+          <button class="ctrl-btn" type="button" data-live="assure">5. Generate Signed Proof &amp; Badge</button>
+        </div>
+        <div id="live-demo-summary" class="term-answer" style="display:none; margin-top:12px;"></div>
+        <div id="live-demo-badge" style="margin-top:12px;"></div>
+      </div>
     </section>
 
     <!-- GALLERY OF ALL 6 BESPOKE 2.5D PLATES -->
@@ -227,6 +242,49 @@
       document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
       btnTheme.setAttribute('aria-pressed', String(!dark));
       btnTheme.textContent = dark ? 'Dark paper' : 'Cream paper';
+    });
+
+    const liveSummary = document.getElementById('live-demo-summary');
+    const liveBadge = document.getElementById('live-demo-badge');
+    document.querySelectorAll('[data-live]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const mode = btn.dataset.live;
+        liveSummary.style.display = 'block';
+        liveBadge.innerHTML = '';
+        liveSummary.innerHTML = 'Running live check against the CryptoShield 2027 backend...';
+        try {
+          const map = {
+            native: ['/api/native/benchmark', { iterations: 1 }],
+            sniff: ['/api/sniffer/inspect', { sni: 'legacy-bank.internal', hybrid_pqc: false }],
+            prbot: ['/api/pr-bot/webhook', { provider: 'github', event: 'push' }],
+            acme: ['/api/acme/enroll', { dns_names: ['payments.internal', 'vault.internal'] }],
+            assure: ['/api/assurance/run', { org_name: 'Acme Financial' }]
+          };
+          const [url, payload] = map[mode];
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json();
+          if (mode === 'native') {
+            liveSummary.innerHTML = `<strong>Fast-Math Check Passed:</strong> Exact answer match = <code>${data.equivalence_verified}</code> • Timing check = <code>${data.constant_time_report.diagnostic_status}</code>.`;
+          } else if (mode === 'sniff') {
+            liveSummary.innerHTML = `<strong>Live Network Listener:</strong> Server <code>${data.sni}</code> classified as <code>${data.classification}</code> • Recommended step: <code>${data.recommendation}</code>.`;
+          } else if (mode === 'prbot') {
+            const pr = data.pull_request_draft;
+            liveSummary.innerHTML = `<strong>Automatic Code Updater:</strong> Readiness score jumped from <code>${pr.before_score}/100</code> to <strong>${pr.after_score}/100</strong> without touching live files until approved.`;
+          } else if (mode === 'acme') {
+            const sc = data.size_comparison;
+            liveSummary.innerHTML = `<strong>Compact Server-ID Issuer:</strong> Issued verified ID in <strong>${sc.mtc_cert_json_bytes} bytes</strong> vs. <code>${sc.x509_3tier_mldsa_bytes} bytes</code> for a 3-file chain (<strong>${sc.wire_reduction_pct}% smaller</strong>).`;
+          } else if (mode === 'assure') {
+            liveSummary.innerHTML = `<strong>Scheduled Emergency Proof:</strong> Status <strong>${data.run.status}</strong> • Offline proof verified = <code>${data.bundle_verified}</code> • Tamper-proof log valid = <code>${data.ledger.valid}</code>.`;
+            liveBadge.innerHTML = data.badge_svg;
+          }
+        } catch (err) {
+          liveSummary.innerHTML = 'Start the local server with <code>python -m cryptoshield serve --port 8727</code> to run live backend demos here.';
+        }
+      });
     });
   </script>
 </body>

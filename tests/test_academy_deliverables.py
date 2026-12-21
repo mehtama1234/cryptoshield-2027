@@ -115,6 +115,7 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
         "README.md",
         "NORTH-STAR-2027.md",
         "PQC-SOTA-AND-STARTUPS-ATLAS-2026.md",
+        "FUTURE-2027-2031-INVESTOR-AND-COMMUNITY.md",
         "EXECUTIVE-2027-REPORT.md",
         "CERTIFICATION-2027.md",
         "PR-MIGRATION-2027.md",
@@ -128,6 +129,7 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
         "first_principles_deep_dive_2027.md",
         "pqc_sota_startups_atlas_2026.md",
         "cryptoshield_2027_north_star.md",
+        "future_3_to_5_years_investor_community_2027_2031.md",
     ):
         p = artifact_dir / art_md
         if p.is_file():
@@ -193,7 +195,7 @@ def test_academy_course_whitepaper_and_deck_served_over_http():
             ("/academy/index.html", "Eight Everyday Building Blocks"),
             ("/academy/course.html", "Module 1 of 6"),
             ("/academy/whitepaper.html", "How Internet Encryption Works"),
-            ("/academy/deck.html", "Slide 1 / 13"),
+            ("/academy/deck.html", "Slide 1 / 14"),
         ):
             with opener.open(f"{base}{page}") as resp:
                 assert resp.status == 200
