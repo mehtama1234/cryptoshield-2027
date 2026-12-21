@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoShield 2027 — Investor, Buyer &amp; Community Pitch Deck (10 Slides)</title>
+  <link rel="stylesheet" href="coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 36px 46px; box-shadow: 0 10px 30px rgba(43,38,34,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 31px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--rust); width: 10%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .big-stat { font-family: var(--font-display); font-size: 38px; font-weight: 600; color: var(--rust); line-height: 1.05; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 12px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } .slide h1 { font-size: 30px; } .slide h2 { font-size: 24px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Investor &amp; Buyer Pitch Deck</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Start Here</a>
+      <a href="course.html">Interactive Course</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Conference Deck</a>
+      <a href="investor-deck.html" class="active">Investor Deck</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-notes="Open clearly: December 31, 2027 is a hard operational cutoff for internet encryption, and CryptoShield 2027 is the first end-to-end platform that finds old locks, fixes them automatically, and proves ongoing survival.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Investor, Buyer &amp; Community Deck • December 2026</p>
+          <h1>CryptoShield 2027: <em>From Forced Upgrade to Permanent Security Proof</em></h1>
+          <p style="font-size:17.5px; color:var(--muted); margin-bottom:20px;">
+            The 15-minute <strong>Find &rarr; Fix &rarr; Prove It Survives</strong> platform closing the 82% company server gap before Microsoft's <strong>December 31, 2027</strong> cutoff—and staying installed through 2031 as monthly signed security proof.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">128/128 Passing Tests</span>
+            <span class="stamp stamp-solid">12/12 Live Self-Test</span>
+            <span class="stamp stamp-conflict">-96.7% Internal ID Size</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hero_dual_clock_vault.jpg" alt="Architectural illustration of a dual-method encrypted vault" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Distributable Pitch Deck • Print to PDF</span><span>Slide 1 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 2: THE PROBLEM & HARD DEADLINE -->
+    <section class="slide" data-notes="Ground every investor in 30 seconds with zero background: public cables let outsiders copy data today, and 2025-2026 breakthroughs pulled the deadline up to December 2027.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">01 • Why Now (Three Verified 2025–2026 Events)</p>
+          <h2>A 2035 Compliance Project Just Became a <em>12-Month Cutoff</em></h2>
+          <div class="board-sand" style="margin-bottom:10px;">
+            <strong>May 2025 (Google Research):</strong> Breaking standard 600-digit bank math dropped <strong>20 times</strong>—from 20 million to <strong>897,864 quantum bits</strong>.
+          </div>
+          <div class="board-sand state-conflict" style="margin-bottom:10px;">
+            <strong>July &amp; Dec 2026 (AI Math Shortcuts):</strong> An AI found a hidden shortcut in proposed signing method HAWK overnight; AI labs warned governments on older math too.
+          </div>
+          <div class="board-sand state-verified">
+            <strong>Dec 18, 2026 (Microsoft Cutoff):</strong> Critical cloud and operating-system encryption deadline moved forward two years to <strong>December 31, 2027</strong>.
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/public_wire_exchange.jpg" alt="Architectural model of public wire communication with recessed private dials" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Market Timing &amp; Forced Buying Window</span><span>Slide 2 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 3: THE 82% COMPANY SERVER GAP -->
+    <section class="slide" data-notes="Show the exact Cloudflare measurement: outer browser traffic is 71.2% upgraded, while 82% of company servers behind it are still un-upgraded.">
+      <div>
+        <p class="kicker">02 • The Urgent Enterprise Bottleneck</p>
+        <h2>Browsers Upgraded Centrally—<em>82% of Company Servers Are Stuck</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 135" width="100%" role="img" aria-label="Dumbbell chart comparing 71.2% outer browser traffic versus 13 to 18% company servers">
+            <line x1="120" y1="58" x2="720" y2="58" stroke="#3a2e26" stroke-opacity="0.22" stroke-width="5" />
+            <line x1="214" y1="58" x2="547" y2="58" stroke="#9a4a22" stroke-width="6" />
+            <circle cx="214" cy="58" r="11" fill="#fbf7f0" stroke="#9a4a22" stroke-width="3.5" />
+            <circle cx="547" cy="58" r="11" fill="#3a2e26" />
+            <text x="135" y="30" font-family="IBM Plex Mono, monospace" font-size="14.5" fill="#9a4a22" font-weight="700">13–18% Company Servers</text>
+            <text x="485" y="30" font-family="IBM Plex Mono, monospace" font-size="14.5" fill="#2b2622" font-weight="700">71.2% Outer Browser Traffic</text>
+            <text x="265" y="104" font-family="IBM Plex Sans Condensed, sans-serif" font-size="15" fill="#9a4a22" font-weight="700">~82% OF INTERNAL SERVERS NOT YET UPGRADED</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="board-sand"><strong>1,500-Byte Packets</strong><p style="margin:4px 0 0; font-size:14px;">Larger greetings split across packets and get dropped by older company firewalls.</p></div>
+          <div class="board-sand"><strong>19,239-Byte ID Chains</strong><p style="margin:4px 0 0; font-size:14px;">Three new signed server IDs overflow the 14,600-byte opening network burst.</p></div>
+          <div class="board-sand"><strong>Bought Vendor Software</strong><p style="margin:4px 0 0; font-size:14px;">Companies do not own editable source code for hundreds of third-party servers.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Why Spreadsheets Do Not Fix Production Systems</span><span>Slide 3 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 4: COMPETITIVE ADVANTAGE -->
+    <section class="slide" data-notes="Contrast incumbent scanners and consulting retainers with our self-serve Find -> Fix -> Prove loop.">
+      <div>
+        <p class="kicker">03 • Why Existing Vendors Leave the Prize Open</p>
+        <h2>Incumbents Sell Spreadsheets—<em>We Ship Verified Fixes &amp; Proof</em></h2>
+        <table style="margin-top:16px;">
+          <thead>
+            <tr><th>Capability</th><th>Discovery Scanners ($5B+ incumbents)</th><th>Manual Consulting ($500K+ retainers)</th><th>CryptoShield 2027</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Find Old Encryption</strong></td><td>Code &amp; network lists</td><td>Manual interviews</td><td><strong>Code + Read-Only Live Listener</strong></td></tr>
+            <tr><td><strong>Fix Active Code</strong></td><td>Spreadsheet only</td><td>6–18 months manual edits</td><td><strong>Automatic Code Updater (0 &rarr; 100)</strong></td></tr>
+            <tr><td><strong>Protect Vendor Servers</strong></td><td>Not included</td><td>Hardware replacement</td><td><strong>Zero-Code Network Wrapper</strong></td></tr>
+            <tr><td><strong>Fix 19 KB Server-ID Bloat</strong></td><td>Full 3-cert chains</td><td>Manual redesign</td><td><strong>476 B Tree Server IDs (-96.7%)</strong></td></tr>
+            <tr><td><strong>Post-2027 Retention</strong></td><td>Low (one-time scan)</td><td>Ends after project</td><td><strong>Monthly Signed Insurer Proof</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Defensible Product Positioning</span><span>Slide 4 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 5: THE FIVE-PART WORKING PRODUCT -->
+    <section class="slide" data-notes="Show the 5 working parts already built, tested, and running live today.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Built &amp; Running Today (Not a Mockup)</p>
+          <h2>Five Practical Parts in <em>One Unified System</em></h2>
+          <ol style="padding-left:20px; line-height:1.65; font-size:15.5px;">
+            <li><strong>Fast, Leak-Free Math Engine:</strong> Uses fast processor-ready code when installed and checks equal timing per input.</li>
+            <li><strong>Read-Only Network Listener:</strong> Reads live opening messages untouched to catch un-upgraded vendor servers.</li>
+            <li><strong>Automatic Code Updater:</strong> Copies code into a test folder, updates old lines (<code>0 &rarr; 100</code>), and prepares human review.</li>
+            <li><strong>Compact Server-ID Issuer:</strong> Replaces expiring internal IDs with 476-byte paired-fingerprint proofs (<strong>-96.7%</strong>).</li>
+            <li><strong>Scheduled Emergency Proof:</strong> Monthly 6-step emergency test + signed proof file for boards and insurers.</li>
+          </ol>
+        </div>
+        <div class="slide-img">
+          <img src="assets/platform_five_pillars.jpg" alt="Architectural model of the five-part CryptoShield 2027 platform" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>All 5 Parts Connected Live to Coffee &amp; Cream UI</span><span>Slide 5 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 6: MEASURED ENGINEERING MOAT -->
+    <section class="slide" data-notes="Highlight exact measured results: 96.7% internal cert reduction, 74.5% full handshake reduction, 128/128 passing tests, zero external packages.">
+      <div>
+        <p class="kicker">05 • Verified Numbers (Measured Live Over Real Connections)</p>
+        <h2>96.7% Smaller Internal IDs &amp; <em>74.5% Smaller Full Connections</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 175" width="100%" role="img" aria-label="Bar chart showing 96.7% internal certificate size reduction and 74.5% full connection reduction">
+            <text x="10" y="26" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#2b2622" font-weight="700">INTERNAL 3-CERT CHAIN</text>
+            <rect x="210" y="10" width="420" height="24" rx="3" fill="#9a4a22" />
+            <text x="640" y="27" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9a4a22" font-weight="700">14,436 B</text>
+
+            <text x="10" y="66" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#2b2622" font-weight="700">OUR COMPACT TREE ID</text>
+            <rect x="210" y="50" width="18" height="24" rx="3" fill="#3a2e26" />
+            <text x="238" y="67" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2b2622" font-weight="700">476 B (-96.7% SMALLER)</text>
+
+            <text x="10" y="114" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#2b2622" font-weight="700">FULL 3-CERT HANDSHAKE</text>
+            <rect x="210" y="98" width="520" height="24" rx="3" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+            <text x="738" y="115" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#9a4a22" font-weight="700">19,239 B</text>
+
+            <text x="10" y="154" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#2b2622" font-weight="700">OUR FULL TREE HANDSHAKE</text>
+            <rect x="210" y="138" width="132" height="24" rx="3" fill="#3a2e26" />
+            <text x="352" y="155" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2b2622" font-weight="700">4,909 B (-74.5% • Fits 14,600 B First Burst)</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="board-sand"><div class="big-stat">128/128</div><p class="label-sm">Automated Tests Passing</p></div>
+          <div class="board-sand"><div class="big-stat">49</div><p class="label-sm">Live Backend Endpoints</p></div>
+          <div class="board-sand"><div class="big-stat">3</div><p class="label-sm">Independent Math Families</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Zero External Packages Required to Run or Audit</span><span>Slide 6 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 7: 3-TO-5-YEAR MARKET TRAJECTORY (2027-2031) -->
+    <section class="slide" data-notes="Explain why this is a multi-year category, not a 2027-only project: hardware refresh in 2029, old-math retirement in 2030, and mandatory monthly insurer proof by 2031.">
+      <div>
+        <p class="kicker">06 • Where the Field Is Headed (Next 3 to 5 Years)</p>
+        <h2>2027–2031: <em>From Emergency Migration to Always-On Proof</em></h2>
+        <div class="grid-4" style="margin-top:16px;">
+          <div class="board-sand"><span class="stamp stamp-solid">2027</span><h3>Forced Cutoff</h3><p>Dec 31, 2027 deadline drives immediate code updates &amp; vendor wrappers.</p></div>
+          <div class="board-sand"><span class="stamp stamp-solid">2028</span><h3>Internal &amp; Archives</h3><p>Compact internal server IDs and batch re-wrapping of stored long-life records.</p></div>
+          <div class="board-sand"><span class="stamp stamp-solid">2029</span><h3>Hardware Refresh</h3><p>New server chips, cars, and medical devices ship with built-in new-math circuits.</p></div>
+          <div class="board-sand state-conflict"><span class="stamp stamp-conflict">2030–2031</span><h3>Monthly Proof</h3><p>Older math retires; enterprise contracts &amp; insurers mandate monthly signed proof.</p></div>
+        </div>
+        <div class="board-sand" style="margin-top:16px;">
+          <strong>Why Churn Stays Low After 2027:</strong> The July 2026 HAWK AI break proved any math method can suffer a surprise shortcut. Monthly emergency-switch proof turns a one-time upgrade into permanent annual security insurance.
+        </div>
+      </div>
+      <div class="slide-foot"><span>Five-Year Category Expansion (2027–2031)</span><span>Slide 7 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 8: COMMERCIAL MODEL & PRICING -->
+    <section class="slide" data-notes="Present the 3-tier pricing model clearly: free community entry, self-serve Team plan, and high-value Enterprise Control Plane.">
+      <div>
+        <p class="kicker">07 • Commercial Model &amp; Pricing Tiers</p>
+        <h2>Free Community Entry &rarr; <em>High-Retention Enterprise Revenue</em></h2>
+        <div class="grid-3" style="margin-top:18px;">
+          <div class="board-sand">
+            <span class="stamp stamp-dashed">Community • $0</span>
+            <div class="big-stat">$0</div>
+            <p><strong>Open-Source &amp; Education</strong></p>
+            <p style="font-size:14.5px;">Zero-background Academy, scanner, live settings checker, and local emergency-switch test. Zero sales friction.</p>
+          </div>
+          <div class="board-sand state-verified">
+            <span class="stamp stamp-solid">Team &amp; Growth</span>
+            <div class="big-stat">$25K–$120K</div>
+            <p><strong>Per Year • Fast 2027 Fix</strong></p>
+            <p style="font-size:14.5px;">Automatic Code Updater on GitHub/Azure, Read-Only Network Listener, and Zero-Code Wrappers for vendor servers.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Enterprise</span>
+            <div class="big-stat">$250K–$1M+</div>
+            <p><strong>Per Year • Full Control Plane</strong></p>
+            <p style="font-size:14.5px;">Compact Tree Server-ID Issuer (-96.7%), cloud-independent archive re-wrapping, 2-of-3 approvals, and monthly signed insurer bundles.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Replaces $500K–$2M Manual Consulting Retainers</span><span>Slide 8 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 9: OPEN-SOURCE COMMUNITY FLYWHEEL -->
+    <section class="slide" data-notes="Explain how our plain-English Academy, 5-minute tool, and embeddable Trust Badge create organic bottom-up distribution.">
+      <div>
+        <p class="kicker">08 • Community &amp; Organic Distribution Engine</p>
+        <h2>How Developers &amp; Leaders Adopt It in <em>Five Minutes</em></h2>
+        <div class="grid-4" style="margin-top:18px;">
+          <div class="board-sand"><span class="stamp stamp-solid">Step 1</span><h3>Plain Education</h3><p>Leaders and engineers share the zero-background Course, Whitepaper, and Deck because anyone can understand them.</p></div>
+          <div class="board-sand"><span class="stamp stamp-solid">Step 2</span><h3>5-Minute Check</h3><p>Run one command or paste settings into the live web checker to see exact findings in 10 seconds.</p></div>
+          <div class="board-sand"><span class="stamp stamp-solid">Step 3</span><h3>Public Badge</h3><p>Teams embed our Coffee &amp; Cream Trust Badge on security pages—every click brings in new buyers.</p></div>
+          <div class="board-sand"><span class="stamp stamp-conflict">Step 4</span><h3>Enterprise Scale</h3><p>Companies upgrade for automated company-wide code updates, compact internal IDs, and insurer bundles.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Bottom-Up Developer &amp; Executive Adoption</span><span>Slide 9 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 10: PRODUCTION ROADMAP & ASK -->
+    <section class="slide" data-notes="Close with the exact frontend-to-backend production roadmap to scale from our verified working engine to multi-customer enterprise SaaS.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">09 • Next Production Milestones &amp; Live Demo</p>
+          <h2>Scaling to <em>Multi-Company Enterprise Production</em></h2>
+          <div class="board-sand" style="margin-bottom:10px;">
+            <strong>Frontend &amp; User Experience:</strong> Guided 10-minute onboarding wizard, executive vs. engineer view toggle, and historical readiness trend charts.
+          </div>
+          <div class="board-sand" style="margin-bottom:14px;">
+            <strong>Enterprise Backend:</strong> Company single sign-on &amp; role approvals, multi-org PostgreSQL storage, scheduled background alerts, and pre-built hardware-speed math installers.
+          </div>
+          <p style="font-size:15.5px; margin:0;"><strong>Try All 5 Parts Live Right Now:</strong> <code>http://127.0.0.1:8727/academy/</code></p>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hybrid_lock_bridge.jpg" alt="Architectural model of two independent encryption mechanisms combined in series" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield 2027 • Investor &amp; Community Deck</span><span>Slide 10 / 10</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer">
+    <div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div>
+    <div id="notes-text"></div>
+  </div>
+
+  <footer class="deck-bar">
+    <div>
+      <button class="ctrl-btn" id="deck-prev">&larr; Prev</button>
+      <button class="ctrl-btn" id="deck-next">Next &rarr;</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 10 • Use &larr; / &rarr; keys</div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1);
+      if (e.key === 'ArrowLeft') renderSlide(idx - 1);
+      if (e.key.toLowerCase() === 'n') toggleNotes();
+    });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() {
+      const open = document.getElementById('notes-drawer').classList.toggle('open');
+      btnNotes.setAttribute('aria-pressed', String(open));
+    }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => {
+      const tech = document.body.classList.toggle('mode-tech');
+      btnLang.setAttribute('aria-pressed', String(tech));
+      btnLang.textContent = tech ? 'Technical codes' : 'Plain words';
+    });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+      btnTheme.setAttribute('aria-pressed', String(!dark));
+      btnTheme.textContent = dark ? 'Dark paper' : 'Cream paper';
+    });
+    renderSlide(0);
+  </script>
+</body>
+</html>
