@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CryptoShield-2027",
+          "version": "2.0.0",
+          "informationUri": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+          "rules": [
+            {
+              "id": "CS27-LEGACY-TLS",
+              "name": "TLS 1.0 / 1.1 / 1.2 (Non-Hybrid)",
+              "shortDescription": {
+                "text": "TLS 1.0 / 1.1 / 1.2 (Non-Hybrid) (VULNERABLE_AI_AND_QUANTUM)"
+              },
+              "fullDescription": {
+                "text": "AI-break risk: HIGH. Replace with: TLS 1.3 with X25519MLKEM768 hybrid key share (RFC 8446 / MS SFI 2027)."
+              }
+            },
+            {
+              "id": "CS27-ECDSA-SIG",
+              "name": "ECDSA (P-256/P-384/ES256)",
+              "shortDescription": {
+                "text": "ECDSA (P-256/P-384/ES256) (VULNERABLE_AI_AND_QUANTUM)"
+              },
+              "fullDescription": {
+                "text": "AI-break risk: HIGH. Replace with: Hybrid ECDSA/Ed25519 + ML-DSA-65 (FIPS 204) (NIST FIPS 204 / MS SFI 2027)."
+              }
+            },
+            {
+              "id": "CS27-ECDH-CLASSICAL",
+              "name": "Classical ECDH / X25519-only",
+              "shortDescription": {
+                "text": "Classical ECDH / X25519-only (VULNERABLE_AI_AND_QUANTUM)"
+              },
+              "fullDescription": {
+                "text": "AI-break risk: EXTREME. Replace with: Hybrid X25519MLKEM768 (IETF TLS Hybrid / FIPS 203) (IETF draft-ietf-tls-hybrid-design / FIPS 203)."
+              }
+            },
+            {
+              "id": "CS27-RSA-SIG",
+              "name": "RSA-Signature (RS256/PS256)",
+              "shortDescription": {
+                "text": "RSA-Signature (RS256/PS256) (VULNERABLE_AI_AND_QUANTUM)"
+              },
+              "fullDescription": {
+                "text": "AI-break risk: HIGH. Replace with: Hybrid Ed25519 + ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) (NIST FIPS 204 / FIPS 205)."
+              }
+            },
+            {
+              "id": "CS27-RSA-KEYEX",
+              "name": "RSA-2048/4096",
+              "shortDescription": {
+                "text": "RSA-2048/4096 (VULNERABLE_AI_AND_QUANTUM)"
+              },
+              "fullDescription": {
+                "text": "AI-break risk: EXTREME. Replace with: Hybrid X25519 + ML-KEM-768 (FIPS 203) (NIST FIPS 203 / MS SFI 2027)."
+              }
+            },
+            {
+              "id": "CS27-WEAK-CIPHER",
+              "name": "DES / 3DES / RC4 / AES-ECB",
+              "shortDescription": {
+                "text": "DES / 3DES / RC4 / AES-ECB (BROKEN_CLASSICAL)"
+              },
+              "fullDescription": {
+                "text": "AI-break risk: EXTREME. Replace with: AES-256-GCM or ChaCha20-Poly1305 (NIST SP 800-38D / RFC 8439)."
+              }
+            },
+            {
+              "id": "CS27-LEGACY-HASH",
+              "name": "MD5 / SHA-1",
+              "shortDescription": {
+                "text": "MD5 / SHA-1 (BROKEN_CLASSICAL)"
+              },
+              "fullDescription": {
+                "text": "AI-break risk: EXTREME. Replace with: SHA-256 / SHA-384 / SHA3-256 (NIST SP 800-131A / FIPS 202)."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CS27-LEGACY-TLS",
+          "level": "error",
+          "message": {
+            "text": "TLS 1.0 / 1.1 / 1.2 (Non-Hybrid) detected [HNDL_EXPOSED_NOW]. Migrate to TLS 1.3 with X25519MLKEM768 hybrid key share before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/nginx-ingress.conf"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-ECDSA-SIG",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (P-256/P-384/ES256) detected [REMEDIATE_BEFORE_DEC_2027]. Migrate to Hybrid ECDSA/Ed25519 + ML-DSA-65 (FIPS 204) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/nginx-ingress.conf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-ECDH-CLASSICAL",
+          "level": "error",
+          "message": {
+            "text": "Classical ECDH / X25519-only detected [HNDL_EXPOSED_NOW]. Migrate to Hybrid X25519MLKEM768 (IETF TLS Hybrid / FIPS 203) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/nginx-ingress.conf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-ECDSA-SIG",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (P-256/P-384/ES256) detected [REMEDIATE_BEFORE_DEC_2027]. Migrate to Hybrid ECDSA/Ed25519 + ML-DSA-65 (FIPS 204) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/nginx-ingress.conf"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-ECDH-CLASSICAL",
+          "level": "error",
+          "message": {
+            "text": "Classical ECDH / X25519-only detected [HNDL_EXPOSED_NOW]. Migrate to Hybrid X25519MLKEM768 (IETF TLS Hybrid / FIPS 203) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/nginx-ingress.conf"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-RSA-SIG",
+          "level": "error",
+          "message": {
+            "text": "RSA-Signature (RS256/PS256) detected [REMEDIATE_BEFORE_DEC_2027]. Migrate to Hybrid Ed25519 + ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/auth_vault.py"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-ECDSA-SIG",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (P-256/P-384/ES256) detected [REMEDIATE_BEFORE_DEC_2027]. Migrate to Hybrid ECDSA/Ed25519 + ML-DSA-65 (FIPS 204) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/auth_vault.py"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-RSA-KEYEX",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048/4096 detected [HNDL_EXPOSED_NOW]. Migrate to Hybrid X25519 + ML-KEM-768 (FIPS 203) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/auth_vault.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-WEAK-CIPHER",
+          "level": "error",
+          "message": {
+            "text": "DES / 3DES / RC4 / AES-ECB detected [EXPOSED_NOW]. Migrate to AES-256-GCM or ChaCha20-Poly1305 before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/auth_vault.py"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-LEGACY-HASH",
+          "level": "error",
+          "message": {
+            "text": "MD5 / SHA-1 detected [EXPOSED_NOW]. Migrate to SHA-256 / SHA-384 / SHA3-256 before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/auth_vault.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS27-RSA-KEYEX",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048/4096 detected [HNDL_EXPOSED_NOW]. Migrate to Hybrid X25519 + ML-KEM-768 (FIPS 203) before Microsoft Dec 2027 target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/auth_vault.py"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

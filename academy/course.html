@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First-Principles Course — How Internet Encryption Works and Why It Changes by 2027</title>
+  <link rel="stylesheet" href="coffee-cream.css" />
+  <style>
+    .course-shell { display: grid; grid-template-columns: 270px 1fr; max-width: 1320px; margin: 0 auto; min-height: calc(100vh - 50px); }
+    .rail { background: var(--sand); border-right: 1px solid var(--rule-strong); padding: 20px 16px; position: sticky; top: 50px; height: calc(100vh - 50px); overflow-y: auto; }
+    .rail h3 { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+    .mod-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 5px; padding: 10px 12px; margin-bottom: 6px; cursor: pointer; color: var(--ink); font-family: var(--font-body); font-size: 14.5px; display: block; }
+    .mod-btn:hover { background: var(--card); border-color: var(--rule); }
+    .mod-btn.active { background: var(--card); border: 1.5px solid var(--espresso); border-left: 4px solid var(--rust); }
+    .mod-btn small { display: block; font-family: var(--font-label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin-bottom: 2px; }
+    .stage { padding: 28px 36px 64px; max-width: 960px; }
+    .step-strip { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .module-panel { display: none; }
+    .module-panel.active { display: block; }
+    .module-panel h1 { font-size: 36px; margin: 4px 0 12px; }
+    .lead { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+    .lever-box { background: var(--sand); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 18px; margin: 18px 0; }
+    .lever-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .lever-row label { font-family: var(--font-label); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; min-width: 210px; }
+    input[type="range"] { flex: 1; accent-color: var(--rust); min-width: 180px; }
+    .sim-readout { font-family: var(--font-mono); font-size: 14px; padding: 12px 14px; background: var(--card); border-radius: 4px; margin-top: 10px; }
+    .worked-box { background: var(--sand); border: 1.5px solid var(--espresso); border-radius: 6px; padding: 16px 18px; margin: 16px 0; }
+    .worked-box .w-title { font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+    .icon-row { display: flex; align-items: flex-start; gap: 12px; }
+    .icon-badge { flex-shrink: 0; width: 38px; height: 38px; border: 1.5px solid var(--espresso); border-radius: 5px; display: flex; align-items: center; justify-content: center; background: var(--paper); }
+    .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule-strong); }
+    .nav-footer button { font-family: var(--font-label); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 18px; border-radius: 4px; cursor: pointer; min-height: 44px; }
+    .btn-next { background: var(--espresso); color: var(--card); border: 1px solid var(--espresso); }
+    .btn-prev { background: var(--card); color: var(--espresso); border: 1px solid var(--rule-strong); }
+    .quiz-opt { display: block; width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px; background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 4px; font-family: var(--font-body); font-size: 15px; cursor: pointer; min-height: 44px; color: var(--ink); }
+    .quiz-opt:hover { background: var(--sand); }
+    @media (max-width: 860px) {
+      .course-shell { grid-template-columns: 1fr; }
+      .rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule-strong); display: flex; overflow-x: auto; gap: 8px; padding: 12px; }
+      .rail h3 { display: none; }
+      .mod-btn { min-width: 190px; margin: 0; }
+      .stage { padding: 20px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>First-Principles Course</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Start Here</a>
+      <a href="course.html" class="active">Interactive Course</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Conference Deck</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <div class="course-shell">
+    <aside class="rail" aria-label="Course Modules">
+      <h3>6 Modules • Zero Background</h3>
+      <button class="mod-btn active" data-mod="0"><small>Module 1 • Step 0</small>Bits, Prime Numbers &amp; Why They Break</button>
+      <button class="mod-btn" data-mod="1"><small>Module 2 • New Math</small>Noisy Sums, Bit-Flips &amp; Fingerprints</button>
+      <button class="mod-btn" data-mod="2"><small>Module 3 • Networks</small>1,500-Byte Packets &amp; Fingerprint Trees</button>
+      <button class="mod-btn" data-mod="3"><small>Module 4 • Survival</small>Combining Two Secrets &amp; Failover</button>
+      <button class="mod-btn" data-mod="4"><small>Module 5 • Market</small>28 Companies &amp; 7 Open Gaps</button>
+      <button class="mod-btn" data-mod="5"><small>Module 6 • Practice</small>90-Day Plan &amp; Self-Check</button>
+    </aside>
+
+    <main class="stage">
+      <!-- MODULE 1 -->
+      <section class="module-panel active" data-mod="0">
+        <div class="step-strip"><span>Module 1 of 6 • Zero Assumed Background</span><span>Worked Numbers + Interactive Calculator</span></div>
+        <h1>From Bits to 2027: <em>Why Current Encryption Breaks</em></h1>
+        <p class="lead">Start from zero. Everything in a computer is 0s and 1s (8 bits = 1 byte = 1 letter). When your phone talks to a company computer (a <strong>server</strong>), the internet chops messages into <strong>1,500-byte chunks (packets)</strong> that cross public Wi-Fi and cables—so two strangers must agree on a secret number using math that is fast forward and slow backward.</p>
+
+        <figure class="illus-frame">
+          <img src="assets/public_wire_exchange.jpg" alt="Architectural illustration of two terminals communicating across an exposed public cable" />
+          <figcaption class="illus-caption">
+            <span>Public wires expose every byte in transit, requiring one-way math that stays private inside each endpoint.</span>
+            <span>2.5D Coffee &amp; Cream Editorial Illustration</span>
+          </figcaption>
+        </figure>
+
+        <div class="worked-box">
+          <p class="w-title">Check This 4-Step Pattern Yourself (3 × 5 = 15)</p>
+          <p style="margin:0 0 10px; font-size:15px;">Today's bank encryption multiplies two 300-digit prime numbers into one 600-digit public number. Here is why quantum waves break it, shown with tiny product <strong>15</strong>:</p>
+          <svg viewBox="0 0 780 110" width="100%" role="img" aria-label="Powers of 2 divided by 15 leaving remainders 2, 4, 8, 1, repeating every 4 steps">
+            <g font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+              <rect x="10" y="12" width="120" height="52" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+              <text x="70" y="34" fill="#5a5047">2¹ ÷ 15</text><text x="70" y="54" font-weight="700" fill="#9a4a22">rem = 2</text>
+              <rect x="155" y="12" width="120" height="52" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+              <text x="215" y="34" fill="#5a5047">2² ÷ 15</text><text x="215" y="54" font-weight="700" fill="#2b2622">rem = 4</text>
+              <rect x="300" y="12" width="120" height="52" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+              <text x="360" y="34" fill="#5a5047">2³ ÷ 15</text><text x="360" y="54" font-weight="700" fill="#2b2622">rem = 8</text>
+              <rect x="445" y="12" width="120" height="52" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+              <text x="505" y="34" fill="#5a5047">2⁴ ÷ 15</text><text x="505" y="54" font-weight="700" fill="#2b2622">rem = 1</text>
+              <rect x="590" y="12" width="175" height="52" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="677" y="34" fill="#9a4a22" font-weight="700">2⁵ ÷ 15 → rem = 2</text><text x="677" y="54" fill="#9a4a22">REPEATS EVERY 4</text>
+            </g>
+            <text x="10" y="92" font-family="Source Serif 4, serif" font-size="14" fill="#2b2622">Repeat length = 4 → divide by 2 (= 2) → 2² − 1 = 3 and 2² + 1 = 5 → exact secret prime numbers 3 and 5.</text>
+          </svg>
+        </div>
+
+        <div class="board">
+          <p class="kicker">Interactive Calculator • Secret Lifespan Check</p>
+          <h3>Does your stored data outlive current encryption?</h3>
+          <p>Move the two sliders to check if data scrambled today with an older method (<span class="plain-text">prime multiplication or curve addition</span><span class="tech-text">RSA-2048 / ECDH X25519</span>) is already exposed.</p>
+          <div class="lever-box">
+            <div class="lever-row">
+              <label for="sl-shelf">How long secret must stay private (years): <strong id="val-shelf">7</strong></label>
+              <input type="range" id="sl-shelf" min="1" max="25" value="7" />
+            </div>
+            <div class="lever-row">
+              <label for="sl-mig">Time needed to upgrade systems (months): <strong id="val-mig">9</strong></label>
+              <input type="range" id="sl-mig" min="1" max="24" value="9" />
+            </div>
+            <div class="sim-readout state-conflict" id="mosca-out"></div>
+          </div>
+        </div>
+
+        <div class="board">
+          <p class="kicker">Five Whys • Why December 2026 Changed the Deadline</p>
+          <div class="why-ladder">
+            <div class="why-step"><div class="why-num">Why 1</div><div><p class="why-q">Why worry today if nobody sells a 1-million-quantum-bit machine yet?</p><p class="why-a">Anyone tapping a cable copies scrambled traffic onto cheap hard drives today to unscramble later.</p></div></div>
+            <div class="why-step"><div class="why-num">Why 2</div><div><p class="why-q">Why does copying data today hurt a patient or bank customer?</p><p class="why-a">Medical records, bank histories, and defense files must stay private for 10 to 50 years.</p></div></div>
+            <div class="why-step"><div class="why-num">Why 3</div><div><p class="why-q">Why did AI make this urgent in 2026?</p><p class="why-a">In July 2026, an AI model found a hidden symmetry in proposed signing method HAWK and cut its difficulty in half overnight. In December 2026, AI labs warned governments of shortcuts in older math too.</p></div></div>
+            <div class="why-step"><div class="why-num">Why 4</div><div><p class="why-q">Why did Microsoft pull its cutoff from 2029 up to End of 2027?</p><p class="why-a">Because AI-assisted shortcuts do not wait for quantum hardware, and upgrading buried code across clouds and operating systems takes 6 to 18 months.</p></div></div>
+            <div class="why-step why-root"><div class="why-num">Why 5 (Root)</div><div><p class="why-q">What breaks on January 1, 2028 if a company does nothing?</p><p class="why-a">Once major operating systems, clouds, and browsers stop accepting old greetings, un-upgraded internal servers fail to connect.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2 -->
+      <section class="module-panel" data-mod="1">
+        <div class="step-strip"><span>Module 2 of 6 • Replacement Mathematics</span><span>3 Independent Math Methods</span></div>
+        <h1>How the New Math Works: <em>Noisy Sums, Bit-Flips &amp; Fingerprints</em></h1>
+        <p class="lead">Standards groups selected three completely unrelated math problems so a shortcut in one cannot break the other two.</p>
+
+        <figure class="illus-frame">
+          <img src="assets/lattice_city_grid.jpg" alt="Architectural model of high-dimensional noisy grid equations" />
+          <figcaption class="illus-caption">
+            <span>Adding tiny random errors (+1, 0, or -1) to 768 sums stops both school algebra and quantum cycle-finding.</span>
+            <span>Coffee &amp; Cream Editorial Illustration</span>
+          </figcaption>
+        </figure>
+
+        <div class="worked-box">
+          <p class="w-title">Check This Yourself: Why Adding +1 or -1 Stops School Algebra</p>
+          <div class="grid-2">
+            <div style="background:var(--card); padding:12px 14px; border:1px solid var(--rule-strong); border-radius:4px;">
+              <span class="stamp stamp-solid">Exact Sums (Solved in 10 Seconds)</span>
+              <p style="font-family:var(--font-mono); font-size:14px; margin:8px 0 4px;">2x + 3y = 13<br/>4x + 1y = 11</p>
+              <p style="margin:0; font-size:14px;">Double line 1, subtract line 2 → <code>5y = 15</code> → exact answer <strong>y = 3, x = 2</strong>.</p>
+            </div>
+            <div style="background:var(--card); padding:12px 14px; border:2px solid var(--rust); border-radius:4px;">
+              <span class="stamp stamp-conflict">With +1 / -1 Error (Blocked)</span>
+              <p style="font-family:var(--font-mono); font-size:14px; margin:8px 0 4px;">2x + 3y = 14 (+1)<br/>4x + 1y = 10 (-1)</p>
+              <p style="margin:0; font-size:14px;">Same step gives <code>5y = 18</code> → <strong>wrong answer 3.6</strong>. Across 768 variables, errors turn into unusable noise.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="board state-verified">
+            <div class="icon-row">
+              <div class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><circle cx="17.5" cy="17.5" r="3" fill="#9a4a22" stroke="#9a4a22"/></svg></div>
+              <div><h3 style="margin:0;">1. Noisy Sums</h3><p class="label-sm" style="margin:2px 0 0;"><span class="plain-text">768 sums + tiny errors</span><span class="tech-text">FIPS 203 ML-KEM / FIPS 204 ML-DSA</span></p></div>
+            </div>
+            <p style="margin-top:12px;">Multiply 768 secret small integers by random public numbers, sum them, and add +1, 0, or -1. No repeating cycle exists for quantum waves to use.</p>
+          </div>
+          <div class="board state-waiting">
+            <div class="icon-row">
+              <div class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="10" x2="12" y2="10"/><circle cx="16" cy="10" r="1.5" fill="#9a4a22"/><circle cx="10" cy="14" r="1.5" fill="#9a4a22"/></svg></div>
+              <div><h3 style="margin:0;">2. Bit-Flip Codes</h3><p class="label-sm" style="margin:2px 0 0;"><span class="plain-text">Error-correcting backup</span><span class="tech-text">NIST Round 4 HQC (Code-Based)</span></p></div>
+            </div>
+            <p style="margin-top:12px;">Encode a 256-bit secret so flipped bits can be fixed, then flip sparse bits. Only the private bit pattern cancels enough flips to decode it.</p>
+          </div>
+          <div class="board state-verified">
+            <div class="icon-row">
+              <div class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v6H4z"/><line x1="7" y1="14" x2="7" y2="20"/><line x1="12" y1="14" x2="12" y2="20"/><line x1="17" y1="14" x2="17" y2="20"/></svg></div>
+              <div><h3 style="margin:0;">3. One-Way Fingerprints</h3><p class="label-sm" style="margin:2px 0 0;"><span class="plain-text">32-byte one-way hashes</span><span class="tech-text">FIPS 205 SLH-DSA &amp; Stateful LMS</span></p></div>
+            </div>
+            <p style="margin-top:12px;">Changing one comma in a 500-page book scrambles the 32-byte fingerprint; reversing it takes 2<sup>256</sup> guesses. Holds even if Methods 1 and 2 fail.</p>
+          </div>
+        </div>
+
+        <div class="board">
+          <p class="kicker">Five Whys • Why Numbered One-Time Signing Lists Fail on Cloud Servers</p>
+          <div class="why-ladder">
+            <div class="why-step"><div class="why-num">Why 1</div><div><p class="why-q">Why do satellites and power-grid machines use numbered one-time fingerprint lists?</p><p class="why-a">Because those machines run for 20+ years and want signatures relying strictly on one-way fingerprints.</p></div></div>
+            <div class="why-step"><div class="why-num">Why 2</div><div><p class="why-q">Why is using entry #14 twice fatal?</p><p class="why-a">Comparing two signatures made with the same one-time entry exposes enough private numbers for an attacker to forge future software updates.</p></div></div>
+            <div class="why-step why-root"><div class="why-num">Why 3 (Fix)</div><div><p class="why-q">How do we make it crash-proof?</p><p class="why-a">Save the next number to permanent disk and a separate outside counter <em>before</em> signing starts, and refuse to sign if a backup rolls the counter backward—or use a counter-free random-branch design.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3 -->
+      <section class="module-panel" data-mod="2">
+        <div class="step-strip"><span>Module 3 of 6 • Network Byte Limits</span><span>Certificates, 1,500-Byte Packets &amp; Trees</span></div>
+        <h1>1,500-Byte Packets &amp; <em>Paired Fingerprint Trees</em></h1>
+        <p class="lead">A <strong>digital certificate</strong> is a signed identity file proving a server really belongs to your bank. With larger signatures, a 3-certificate chain hits 19,239 bytes—exceeding the 14,600-byte first network burst.</p>
+
+        <figure class="illus-frame">
+          <img src="assets/merkle_tree_certificates.jpg" alt="Architectural model of 16 server IDs converging into one signed top fingerprint" />
+          <figcaption class="illus-caption">
+            <span>16 server identities compressed into 1 signed 32-byte top fingerprint + a 568-byte proof path (-74.5% live traffic).</span>
+            <span>Coffee &amp; Cream Editorial Illustration</span>
+          </figcaption>
+        </figure>
+
+        <div class="board">
+          <p class="kicker">Measured Network Result • Live Connection Size</p>
+          <table>
+            <thead><tr><th>Certificate Design</th><th>Total Bytes Sent</th><th>Fits First Network Burst (14,600 B)?</th><th>State</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>3-Certificate Chain (Signed Per Server)</strong></td>
+                <td><code>19,239 B</code></td>
+                <td>No — forces an extra network wait round-trip</td>
+                <td><span class="stamp stamp-conflict">Exceeds Burst Limit</span></td>
+              </tr>
+              <tr>
+                <td><strong>Paired Fingerprint Tree Certificate</strong></td>
+                <td><code>4,909 B</code> (<code>-74.5%</code>)</td>
+                <td>Yes — fits with 9,691 B to spare</td>
+                <td><span class="stamp stamp-solid">Verified Fit</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 4 -->
+      <section class="module-panel" data-mod="3">
+        <div class="step-strip"><span>Module 4 of 6 • Survival Engineering</span><span>Combining Secrets &amp; Live Failure Tests</span></div>
+        <h1>Combining Two Secrets &amp; <em>Testing Live Failures</em></h1>
+        <p class="lead">Run both an old method and a new method during the same connection, and mix both 32-byte secrets through a one-way fingerprint. Click below to test what survives when a method breaks.</p>
+
+        <figure class="illus-frame">
+          <img src="assets/hybrid_lock_bridge.jpg" alt="Architectural model of two independent encryption mechanisms combined in series" />
+          <figcaption class="illus-caption">
+            <span>Mixing two independent 32-byte secrets: breaking either method alone never reveals the final scrambling key.</span>
+            <span>Coffee &amp; Cream Editorial Illustration</span>
+          </figcaption>
+        </figure>
+
+        <div class="board">
+          <p class="kicker">Interactive "Test a Failure" Board</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="ctrl-btn" id="fail-ecc">Test Failure: AI Breaks Old Math</button>
+            <button class="ctrl-btn" id="fail-lat">Test Failure: Paper Breaks Noisy Sums</button>
+            <button class="ctrl-btn" id="fail-both">Test Failure: Both Break Together</button>
+          </div>
+          <div class="grid-3" id="fail-board"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 5 -->
+      <section class="module-panel" data-mod="4">
+        <div class="step-strip"><span>Module 5 of 6 • Market &amp; Companies (Dec 2026)</span><span>28 Companies • 7 Open Gaps</span></div>
+        <h1>Who Is Building What—<em>And Where the Gaps Are</em></h1>
+        <p class="lead">By December 2026, billions funded scanners that find old encryption and quantum hardware makers. The largest open gap is automated code and server remediation.</p>
+
+        <div class="board">
+          <p class="kicker">2026 Market Landscape Board</p>
+          <div class="grid-2">
+            <div class="board-sand">
+              <span class="stamp stamp-solid">Crowded / Consolidated</span>
+              <h3>Discovery Scanners &amp; Certificate Managers</h3>
+              <p><strong>SandboxAQ</strong> ($5.75B), <strong>Keyfactor + InfoSec Global</strong> ($1B+ round, >$200M annual revenue), <strong>QIZ Security</strong> ($36M), <strong>ISARA</strong>. Finding old encryption is now a standard feature.</p>
+            </div>
+            <div class="board-sand">
+              <span class="stamp stamp-solid">Deep Hardware Moats</span>
+              <h3>Security Chips, Vault Hardware &amp; Randomness</h3>
+              <p><strong>PQShield</strong> ($65M, AMD/Microchip), <strong>Crypto4A</strong> &amp; <strong>SEALSQ</strong> (certified hardware), <strong>Xiphera</strong>, <strong>Quantinuum</strong> ($15.6B IPO, software quantum randomness).</p>
+            </div>
+            <div class="board-sand state-conflict">
+              <span class="stamp stamp-conflict">Largest 2027 White Space</span>
+              <h3>Automatic Code Updates &amp; Zero-Code Network Wrappers</h3>
+              <p><strong>Q.security</strong> ($11.5M Seed), <strong>QuSecure</strong> ($28M), <strong>IBM</strong>. Closing the 82% company server gap without multi-year manual rewrites.</p>
+            </div>
+            <div class="board-sand state-waiting">
+              <span class="stamp stamp-dashed">Emerging Frontier</span>
+              <h3>Internal Fingerprint-Tree Certs &amp; Verified Code</h3>
+              <p><strong>CE Labs</strong> &amp; <strong>pereq</strong> (machine-checked fast code), <strong>Linux Foundation alliance</strong>. Wide open space for internal fingerprint-tree server IDs, crash-safe device-software signing, and scheduled failure tests.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 6 -->
+      <section class="module-panel" data-mod="5">
+        <div class="step-strip"><span>Module 6 of 6 • Check Your Understanding</span><span>First-Principles Self-Check</span></div>
+        <h1>From First Principles to <em>90-Day Execution</em></h1>
+        <p class="lead">Check your understanding of the biggest real-world trap in 2027 upgrades.</p>
+
+        <div class="board">
+          <p class="kicker">Quick Mastery Check</p>
+          <h3>Your public website already uses combined encryption on its outer edge servers, yet your security lead says you will still fail a 2027 audit. Why?</h3>
+          <button class="quiz-opt" data-ok="false">A. Because web browsers still only support prime-number multiplication.</button>
+          <button class="quiz-opt" data-ok="true">B. Because ~82% of internal company servers, private certificates, and stored database vaults behind the outer edge still use older encryption alone.</button>
+          <button class="quiz-opt" data-ok="false">C. Because noisy-sum keys are smaller than 32-byte keys.</button>
+          <div class="sim-readout" id="quiz-out" style="display:none; margin-top:12px;"></div>
+        </div>
+
+        <div class="board">
+          <p class="kicker">Interactive Live Tester</p>
+          <h3>Paste Any Server Config or Code Snippet to Check Readiness</h3>
+          <p style="font-size:15px;">Paste a short server config or encryption snippet below (when served locally via <code>python -m cryptoshield serve</code>) to scan it live for older encryption.</p>
+          <textarea id="snippet-input" rows="4" style="width:100%; font-family:var(--font-mono); font-size:13px; padding:10px; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:4px;">ssl_protocols TLSv1.2;
+ssl_ecdh_curve prime256v1;</textarea>
+          <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+            <button class="ctrl-btn" id="btn-check-snippet" type="button">Check Snippet Live</button>
+            <span id="snippet-status" class="label-sm"></span>
+          </div>
+          <div class="sim-readout" id="snippet-out" style="display:none; margin-top:12px;"></div>
+        </div>
+
+        <div class="board state-verified">
+          <p class="kicker">Complete 5-Pillar Production Platform</p>
+          <h3>Everything Built &amp; Verified Across 127 Automated Tests</h3>
+          <figure class="illus-frame" style="margin:14px 0;">
+            <img src="assets/platform_five_pillars.jpg" alt="Architectural model of the five-pillar CryptoShield 2027 production platform" />
+            <figcaption class="illus-caption">
+              <span>All five parts working together: Fast Math Engine, Read-Only Network Listener, Automatic Code Updater, Compact Server-ID Issuer, and Scheduled Emergency Proof.</span>
+              <span>2.5D Coffee &amp; Cream Editorial Illustration</span>
+            </figcaption>
+          </figure>
+          <p>Every concept in this course runs live in <strong>CryptoShield 2027</strong>—including the <strong>Fast, Leak-Free Math Engine</strong>, <strong>Read-Only Network Listener</strong>, <strong>Automatic Code Updater</strong> (<code>0 &rarr; 100/100</code>), <strong>Compact Server-ID Issuer</strong> (<code>-96.7%</code> smaller IDs), and <strong>Scheduled Emergency-Switch Proof</strong>.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+            <a href="whitepaper.html" class="ctrl-btn" style="text-decoration:none; padding:10px 16px;">Read Printable Whitepaper &rarr;</a>
+            <a href="deck.html" class="ctrl-btn" style="text-decoration:none; padding:10px 16px;">Open 13-Slide Conference Deck &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-footer">
+        <button class="btn-prev" id="btn-prev">&larr; Previous Module</button>
+        <button class="btn-next" id="btn-next">Next Module &rarr;</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentMod = 0;
+    const mods = Array.from(document.querySelectorAll('.module-panel'));
+    const btns = Array.from(document.querySelectorAll('.mod-btn'));
+
+    function showMod(idx) {
+      currentMod = Math.max(0, Math.min(mods.length - 1, idx));
+      mods.forEach((m, i) => m.classList.toggle('active', i === currentMod));
+      btns.forEach((b, i) => b.classList.toggle('active', i === currentMod));
+      document.getElementById('btn-prev').disabled = currentMod === 0;
+      document.getElementById('btn-next').disabled = currentMod === mods.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    btns.forEach(b => b.addEventListener('click', () => showMod(Number(b.dataset.mod))));
+    document.getElementById('btn-prev').addEventListener('click', () => showMod(currentMod - 1));
+    document.getElementById('btn-next').addEventListener('click', () => showMod(currentMod + 1));
+
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => {
+      const tech = document.body.classList.toggle('mode-tech');
+      btnLang.setAttribute('aria-pressed', String(tech));
+      btnLang.textContent = tech ? 'Technical codes' : 'Plain words';
+    });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+      btnTheme.setAttribute('aria-pressed', String(!dark));
+      btnTheme.textContent = dark ? 'Dark paper' : 'Cream paper';
+    });
+
+    const slShelf = document.getElementById('sl-shelf');
+    const slMig = document.getElementById('sl-mig');
+    function updateMosca() {
+      const shelf = Number(slShelf.value);
+      const mig = Number(slMig.value);
+      document.getElementById('val-shelf').textContent = shelf;
+      document.getElementById('val-mig').textContent = mig;
+      const totalMonths = shelf * 12 + mig;
+      const out = document.getElementById('mosca-out');
+      if (totalMonths > 12.4) {
+        out.className = 'sim-readout state-conflict';
+        out.innerHTML = `<strong>EXPOSED TODAY:</strong> Your secret must stay private for <strong>${totalMonths} months</strong> (lifespan + upgrade time), exceeding the <strong>12.4 months</strong> left before Microsoft's Dec 2027 cutoff. Switch to combined encryption now.`;
+      } else {
+        out.className = 'sim-readout state-verified';
+        out.innerHTML = `<strong>WITHIN WINDOW:</strong> Total exposure (${totalMonths} months) fits inside 12.4 months, but start upgrading now to avoid Dec 2027 connection failures.`;
+      }
+    }
+    slShelf.addEventListener('input', updateMosca);
+    slMig.addEventListener('input', updateMosca);
+    updateMosca();
+
+    function renderFail(mode) {
+      const cards = {
+        ecc: [
+          { name: 'Old Math Only', cls: 'state-conflict', stamp: 'stamp-conflict', status: 'BROKEN', desc: 'Single secret recovered; stored data unscrambled.' },
+          { name: 'Combined (Old + Noisy Sums)', cls: 'state-verified', stamp: 'stamp-solid', status: 'STAYED SECURE', desc: 'Second 32-byte secret remained unknown; key stayed safe.' },
+          { name: 'Three-Way (Old + Noisy + Codes)', cls: 'state-verified', stamp: 'stamp-solid', status: 'STAYED SECURE', desc: 'Two independent 32-byte secrets remained unknown.' },
+        ],
+        lat: [
+          { name: 'Old Math Only', cls: 'state-verified', stamp: 'stamp-solid', status: 'STAYED SECURE', desc: 'Unaffected by noisy-sum break, but still exposed to quantum/AI.' },
+          { name: 'Combined (Old + Noisy Sums)', cls: 'state-verified', stamp: 'stamp-solid', status: 'STAYED SECURE', desc: 'Old 32-byte secret protected the key while noisy sums get swapped.' },
+          { name: 'Noisy Sums Only', cls: 'state-conflict', stamp: 'stamp-conflict', status: 'BROKEN', desc: 'Relying on one new method alone failed when that method broke.' },
+        ],
+        both: [
+          { name: 'Old Math Only', cls: 'state-conflict', stamp: 'stamp-conflict', status: 'BROKEN', desc: 'Compromised immediately.' },
+          { name: 'Combined (Old + Noisy Sums)', cls: 'state-conflict', stamp: 'stamp-conflict', status: 'SWAP REQUIRED', desc: 'Switch active policy to backup Error-Correcting Codes + Fingerprints.' },
+          { name: 'Three-Way (Old + Noisy + Codes)', cls: 'state-verified', stamp: 'stamp-solid', status: 'STAYED SECURE', desc: 'Error-correcting code secret kept the final key safe.' },
+        ],
+      }[mode];
+      document.getElementById('fail-board').innerHTML = cards.map(c => `
+        <div class="board ${c.cls}" style="margin:0; padding:16px;">
+          <span class="stamp ${c.stamp}">${c.status}</span>
+          <h3 style="margin:10px 0 6px; font-size:17px;">${c.name}</h3>
+          <p style="margin:0; font-size:14px;">${c.desc}</p>
+        </div>
+      `).join('');
+    }
+    document.getElementById('fail-ecc').addEventListener('click', () => renderFail('ecc'));
+    document.getElementById('fail-lat').addEventListener('click', () => renderFail('lat'));
+    document.getElementById('fail-both').addEventListener('click', () => renderFail('both'));
+    renderFail('ecc');
+
+    document.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = btn.dataset.ok === 'true';
+        const out = document.getElementById('quiz-out');
+        out.style.display = 'block';
+        out.className = 'sim-readout ' + (ok ? 'state-verified' : 'state-conflict');
+        out.innerHTML = ok
+          ? '<strong>Correct.</strong> The outer layer only shields the first hop. Internal company servers, private certificates, and stored vaults remain exposed until upgraded.'
+          : '<strong>Not quite.</strong> Check the Cloudflare data: browser traffic is at ~71%, while ~82% of internal company servers behind it have not upgraded.';
+      });
+    });
+
+    const btnCheckSnippet = document.getElementById('btn-check-snippet');
+    if (btnCheckSnippet) {
+      btnCheckSnippet.addEventListener('click', async () => {
+        const snippet = document.getElementById('snippet-input').value;
+        const out = document.getElementById('snippet-out');
+        const statusEl = document.getElementById('snippet-status');
+        statusEl.textContent = 'Scanning...';
+        try {
+          const resp = await fetch('/api/academy/check-snippet', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename: 'pasted_config.conf', snippet })
+          });
+          const data = await resp.json();
+          out.style.display = 'block';
+          out.className = 'sim-readout ' + (data.readiness_score >= 80 ? 'state-verified' : 'state-conflict');
+          out.innerHTML = `<strong>Readiness Score: ${data.readiness_score}/100</strong> • Findings: <strong>${data.total_findings}</strong>. ${data.total_findings > 0 ? 'Old encryption settings detected—upgrade to dual-method protection.' : 'No old encryption calls found in this snippet.'}`;
+          statusEl.textContent = 'Live scan complete';
+        } catch (err) {
+          out.style.display = 'block';
+          out.className = 'sim-readout state-verified';
+          out.innerHTML = 'Start the local server with <code>python -m cryptoshield serve --port 8727</code> to run live server-side scans.';
+          statusEl.textContent = 'Offline preview';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

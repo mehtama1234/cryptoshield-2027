@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CryptoShield 2027 — Executive Readiness Dossier (CS27-CERT-20261221-045216)</title>
+  <style>
+    body { font-family: Georgia, 'Source Serif 4', serif; background: #f3ede2; color: #2b2622; margin: 0; padding: 32px; line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; background: #fbf7f0; border: 1.5px solid #c9bba8; border-radius: 8px; padding: 36px; box-shadow: 0 6px 24px rgba(58,46,38,0.08); }
+    h1 { margin: 0 0 6px; font-size: 28px; color: #2b2622; letter-spacing: -0.015em; }
+    .sub { color: #5a5047; margin: 0 0 18px; font-size: 14px; }
+    .plain-box { background: #ece4d5; border-left: 3.5px solid #9a4a22; padding: 14px 16px; border-radius: 0 4px 4px 0; margin-bottom: 24px; font-size: 14.5px; color: #3a2e26; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .kpi { background: #ece4d5; border: 1px solid #c9bba8; border-radius: 6px; padding: 14px; }
+    .kpi .lbl { font-family: system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #5a5047; font-weight: 700; }
+    .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; color: #9a4a22; }
+    h2 { font-size: 19px; border-bottom: 2px solid #c9bba8; padding-bottom: 6px; margin-top: 28px; color: #3a2e26; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #ddd2c2; }
+    th { font-family: system-ui, sans-serif; color: #5a5047; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 4px; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+    .badge.pass { background: #3a2e26; color: #fbf7f0; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #ece4d5; color: #3a2e26; padding: 2px 5px; border-radius: 4px; }
+    footer { margin-top: 32px; font-size: 12.5px; color: #5a5047; border-top: 1.5px solid #c9bba8; padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>CryptoShield 2027 — Executive Readiness Report</h1>
+    <p class="sub">Certificate ID: <code>CS27-CERT-20261221-045216</code> | Generated: 2026-12-21T04:52:17.927536+00:00 | Target Upgrade Cutoff: December 31, 2027</p>
+    <div class="plain-box">
+      <strong>In Plain Words:</strong> This report proves—using live automated tests rather than a manual checklist—that connections stay private even if older encryption math breaks tomorrow, compact paired-fingerprint server IDs cut network connection size by <strong>74.5%</strong>, and a removed group member is locked out of future messages.
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Overall Verdict</div><div class="val">CERTIFIED_2027_READY</div></div>
+      <div class="kpi"><div class="lbl">War-Game Stages</div><div class="val">6/6 PASS</div></div>
+      <div class="kpi"><div class="lbl">MTC-TLS 1.3 Wire Savings</div><div class="val">-74.5%</div></div>
+      <div class="kpi"><div class="lbl">FIPS 204 ML-DSA-44 Sig</div><div class="val">VERIFIED</div></div>
+    </div>
+
+    <h2>1. 6-Stage Zero-Day Cryptographic Incident Drill</h2>
+    <table>
+      <thead><tr><th>Stage</th><th>Status</th><th>Verified Evidence</th></tr></thead>
+      <tbody><tr><td><strong>1. Blast-Radius Detection</strong></td><td><span class='badge pass'>PASS</span></td><td>Detected 6 CRITICAL &amp; 6 HNDL assets (score 0/100) + classical RSA-2048 PEM upgraded to 3-tier Hybrid PKI.</td></tr>
+<tr><td><strong>2. Emergency Kill-Switch &amp; Hybrid Survival</strong></td><td><span class='badge pass'>PASS</span></td><td>Hot-swapped policy to ai-emergency-killswitch; verified classical-legacy COMPROMISED while hybrid-pqc-2027 SURVIVED.</td></tr>
+<tr><td><strong>3. Wire TLS 1.3, Hybrid JWT &amp; PQ-Ratchet Self-Healing</strong></td><td><span class='badge pass'>PASS</span></td><td>Live TCP TLS 1.3 HNDL_IMMUNE, forged admin JWT FORGERY_BLOCKED, and E2EE channel SELF_HEALED_PQ_RATCHET.</td></tr>
+<tr><td><strong>4. KMS Fleet Evacuation, 3-of-5 Ceremony &amp; CNSA 2.0 Vault</strong></td><td><span class='badge pass'>PASS</span></td><td>Vault rotated to 100.0% Hybrid PQC with verified signed ledger; 3-of-5 Shamir PQC ceremony &amp; ML-KEM-1024 file vault verified.</td></tr>
+<tr><td><strong>5. Automated PQC Codemod &amp; 5-Vector Adversarial Gauntlet</strong></td><td><span class='badge pass'>PASS</span></td><td>Codemod raised readiness 0 -&gt; 100/100 (0 CRITICAL); Adversarial Gauntlet 5/5 PASSED.</td></tr>
+<tr><td><strong>6. FIPS 204 ML-DSA-44 Board Readiness Certification</strong></td><td><span class='badge pass'>PASS</span></td><td>Issued CS27-CERT-20261221-045216 signed with FIPS 204 ML-DSA-44 (SHA3-256=9f7a38168ba7e60a..., verified=True).</td></tr></tbody>
+    </table>
+
+    <h2>2. Live Wire-Level &amp; Group E2EE Cryptographic Proofs</h2>
+    <table>
+      <thead><tr><th>Protocol / Standard</th><th>Live Verification Result</th><th>Metric</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>MTC-TLS 1.3 (IETF PLANTS + RFC 10024)</strong></td>
+          <td><span class="badge pass">HNDL_IMMUNE &amp; IW10 FIT</span></td>
+          <td><code>4909 B</code> vs <code>19239 B</code> X.509 (<code>-14330 B</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>RFC 9420 PQ-TreeKEM (8-Node Group)</strong></td>
+          <td><span class="badge pass">EVICTION LOCKOUT VERIFIED</span></td>
+          <td><code>3</code> X-Wing HPKE ops (O(log N)); evicted <code>node-03</code> blocked</td>
+        </tr>
+        <tr>
+          <td><strong>RFC 9180 X-Wing HPKE &amp; TLS ECH</strong></td>
+          <td><span class="badge pass">SNI HIDDEN ON WIRE</span></td>
+          <td>Outer <code>public-edge.cryptoshield.io</code> hides <code>treasury-swift.internal</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <strong>Cryptographic Binding:</strong> SHA3-256 <code>9f7a38168ba7e60a543f3245ca4146abe3b8ecd2077bf26662901fd0454c42e1</code> |
+      FIPS 204 ML-DSA-44 Challenge <code>43e5b6a4c79f48731fedd8701d5787b5...</code> |
+      Zero-Dependency Pure Python 3.12 CryptoShield 2027 Control Plane.
+    </footer>
+  </div>
+</body>
+</html>

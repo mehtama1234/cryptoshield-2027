@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: core-treasury-api
+  labels:
+    app: core-treasury-api
+    security.cryptoshield.io/pqc-policy: "hybrid-pqc-2027"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: core-treasury-api
+  template:
+    metadata:
+      labels:
+        app: core-treasury-api
+    spec:
+      containers:
+        - name: legacy-app
+          image: registry.internal/core-treasury-api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: BIND_HOST
+              value: "127.0.0.1"
+        - name: cryptoshield-pqc-sidecar
+          image: registry.internal/cryptoshield-2027:latest
+          args:
+            - "--mode=egress"
+            - "--suite=X25519MLKEM768-ChaCha20Poly1305"
+            - "--auth=ML-DSA-44"
+            - "--anti-downgrade=strict"
+            - "--upstream=127.0.0.1:8080"
+          ports:
+            - name: pqc-tunnel
+              containerPort: 8443
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false

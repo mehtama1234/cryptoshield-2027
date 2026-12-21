@@ -1,0 +1,12 @@
+[project]
+name = "cryptoshield-2027"
+version = "3.0.0"
+description = "Autonomous PAIQ (Post-AI & Quantum) Cryptographic Control Plane: FIPS 203/204/205, HQC, MTC-TLS 1.3, SPIFFE-PQC, PQ-TreeKEM, AST Codemod & Zero-Day War-Game"
+requires-python = ">=3.11"
+
+[project.scripts]
+cryptoshield = "cryptoshield.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

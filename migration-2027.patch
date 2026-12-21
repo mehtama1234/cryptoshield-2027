@@ -1,0 +1,40 @@
+--- a/infra/nginx-ingress.conf
++++ b/infra/nginx-ingress.conf
+@@ -4,7 +4,7 @@
+     server_name api.acme-finserv.internal;
+ 
+     # Legacy TLS 1.2 without hybrid post-quantum key exchange
+-    ssl_protocols TLSv1.2 TLSv1.3;
+-    ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256;
+-    ssl_ecdh_curve secp256r1;
++    ssl_protocols TLSv1.3;
++    ssl_ciphers TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256;
++    ssl_ecdh_curve X25519MLKEM768:X25519;
+ }
+
+--- a/services/auth_vault.py
++++ b/services/auth_vault.py
+@@ -2,17 +2,17 @@
+ 
+ import hashlib
+ 
+-JWT_SIGNING_ALG = "RS256"
+-FALLBACK_SIGNING_ALG = "ES256"
+-KEY_EXCHANGE_SUITE = "RSA-2048"
+-ARCHIVE_CIPHER = "AES-128-ECB"
++JWT_SIGNING_ALG = "ML-DSA-65"
++FALLBACK_SIGNING_ALG = "ML-DSA-65"
++KEY_EXCHANGE_SUITE = "X25519MLKEM768"
++ARCHIVE_CIPHER = "ChaCha20-Poly1305"
+ 
+ 
+ def legacy_session_fingerprint(token: bytes) -> str:
+     # Broken classical hash
+-    return hashlib.sha1(token).hexdigest()
++    return hashlib.sha3_256(token).hexdigest()
+ 
+ 
+ def generate_service_key():
+     # Classical RSA-2048 keygen vulnerable to AI-accelerated & quantum cryptanalysis
+-    return "rsa.generate_private_key(public_exponent=65537, key_size=2048)"
++    return "hybrid.generate_agile_bundle(suite="X25519MLKEM768")"

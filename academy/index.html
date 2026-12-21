@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoShield 2027 — Plain-English Guide, Course, Whitepaper &amp; Deck</title>
+  <link rel="stylesheet" href="coffee-cream.css" />
+  <style>
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; margin-bottom: 28px; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-title { font-family: var(--font-display); font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; margin: 10px 0 14px; }
+    .hero-title em { font-style: italic; color: var(--rust); font-weight: 400; }
+    .term-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .term-pill {
+      font-family: var(--font-label); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 7px 13px; border: 1px solid var(--border-strong); background: var(--card); color: var(--ink);
+      border-radius: 999px; cursor: pointer; font-weight: 700; transition: all 0.15s ease;
+    }
+    .term-pill:hover, .term-pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .term-answer {
+      padding: 16px 18px; background: var(--sand); border-left: 3.5px solid var(--rust);
+      border-radius: 0 4px 4px 0; font-size: 15.5px; line-height: 1.55; margin-top: 8px;
+    }
+    .path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 20px 0; }
+    .path-card {
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 6px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .path-card h3 { font-family: var(--font-display); font-size: 21px; margin: 6px 0 8px; }
+    .path-link {
+      display: inline-block; font-family: var(--font-label); font-size: 12.5px; letter-spacing: 0.06em;
+      text-transform: uppercase; font-weight: 700; text-decoration: none;
+      padding: 9px 14px; border-radius: 4px; background: var(--ink); color: var(--paper); text-align: center;
+    }
+    .path-link.rust { background: var(--rust); color: #fbf7f0; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+    .plate-card { background: var(--card); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+    .plate-card img { width: 100%; height: 175px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .plate-card .plate-cap { padding: 12px 14px; font-size: 13.5px; line-height: 1.45; }
+    .plate-card .plate-num { font-family: var(--font-label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); font-weight: 700; display: block; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Start Here • Zero Background</span>
+    </div>
+    <nav class="topbar-nav" aria-label="Main navigation">
+      <a href="index.html" class="active">Start Here</a>
+      <a href="course.html">Interactive Course</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Conference Deck</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false" title="Switch between everyday words and standard technical names">Plain words</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false" title="Switch between warm cream paper and dark espresso paper">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="page-wrap" style="max-width: 1120px;">
+    <!-- HERO -->
+    <section class="board" style="padding: 32px;">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Zero Background Assumed • Zero Analogies • Real Verified Numbers</p>
+          <h1 class="hero-title">How Internet Encryption Works—And Why It Must Change by <em>December 2027</em></h1>
+          <p class="lead" style="font-size: 17px; line-height: 1.6;">
+            Every bank transfer, medical record, and login crosses public Wi-Fi and fiber cables that outside machines can copy. In 2025–2026, two breakthroughs—a <strong>20-times drop</strong> in quantum-breaking requirements and <strong>AI-discovered math shortcuts</strong>—pushed Microsoft to move its upgrade deadline forward by two years to <strong>December 31, 2027</strong>.
+          </p>
+          <p style="font-size: 15.5px; margin-bottom: 18px;">
+            Everything on this site starts from <strong>Step 0</strong> (bits, bytes, servers, and simple arithmetic like <code>3 × 5 = 15</code> and <code>2x + 3y = 13</code>) so any reader—technical or not—can verify the math, understand the 2027 risk, and inspect the complete five-part solution.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="course.html" class="path-link rust">Start 6-Module Course &rarr;</a>
+            <a href="whitepaper.html" class="path-link">Read Printable Whitepaper</a>
+            <a href="deck.html" class="path-link">Open 13-Slide Deck</a>
+          </div>
+        </div>
+        <figure class="illus-frame" style="margin:0;">
+          <img src="assets/hero_dual_clock_vault.jpg" alt="Architectural model of a dual-method encrypted vault" />
+          <figcaption class="illus-caption">
+            <span>Upgrading from single-method math to two independent encryption methods before December 2027.</span>
+            <span>Bespoke 2.5D Plate</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ZERO-BACKGROUND INTERACTIVE WORD HELPER -->
+    <section class="board">
+      <p class="kicker">Step 0 • New to Computers or Security? Tap Any Word Below</p>
+      <h2>Eight Everyday Building Blocks—<em>Explained in One Sentence Each</em></h2>
+      <p style="font-size:15.5px; margin-bottom:10px;">Tap any button to see the exact physical meaning—no metaphors, no insider terms.</p>
+      <div class="term-pills" id="term-pills">
+        <button class="term-pill active" data-term="bit">Bit &amp; Byte</button>
+        <button class="term-pill" data-term="server">Server</button>
+        <button class="term-pill" data-term="packet">Packet (1,500 B)</button>
+        <button class="term-pill" data-term="firewall">Firewall</button>
+        <button class="term-pill" data-term="source">Source Code</button>
+        <button class="term-pill" data-term="cert">Digital Certificate</button>
+        <button class="term-pill" data-term="qbit">Quantum Bit</button>
+        <button class="term-pill" data-term="outer">Outer Traffic Server</button>
+      </div>
+      <div class="term-answer" id="term-answer">
+        <strong>Bit &amp; Byte:</strong> Everything in a computer is stored as <code>0</code>s and <code>1</code>s. One <code>0</code> or <code>1</code> is a <strong>bit</strong>; eight bits together make <strong>1 byte</strong> (enough to store one typed letter like <code>A</code>). A short text message takes about 100 bytes.
+      </div>
+    </section>
+
+    <!-- CHOOSE YOUR PATH -->
+    <section class="board">
+      <p class="kicker">Three Ways to Explore the Complete Guide</p>
+      <h2>Choose the Format That Fits Your <em>Role and Time</em></h2>
+      <div class="path-grid">
+        <div class="path-card">
+          <div>
+            <span class="stamp stamp-solid">Interactive • 15 Mins</span>
+            <h3>6-Module Guided Course</h3>
+            <p style="font-size:14.5px;">Walk step-by-step from bits and <code>3 × 5 = 15</code> through interactive secret-lifespan sliders, live failure tests, a mastery quiz, and a live pasted-settings readiness checker.</p>
+          </div>
+          <a href="course.html" class="path-link rust">Open Course &rarr;</a>
+        </div>
+        <div class="path-card">
+          <div>
+            <span class="stamp stamp-solid">Deep Dive • Print to PDF</span>
+            <h3>Editorial Whitepaper</h3>
+            <p style="font-size:14.5px;">Full written reference from Step 0 to Step 5 with all 6 bespoke 2.5D illustrations, worked arithmetic, custom SVG charts, and the complete five-part platform architecture.</p>
+          </div>
+          <a href="whitepaper.html" class="path-link">Read Whitepaper &rarr;</a>
+        </div>
+        <div class="path-card">
+          <div>
+            <span class="stamp stamp-solid">Keynote • 13 Slides</span>
+            <h3>Conference Slide Deck</h3>
+            <p style="font-size:14.5px;">Presentation-ready 13-slide talk with arrow-key navigation, presenter notes drawer (press <code>N</code>), worked number visuals, and print-to-PDF slide export.</p>
+          </div>
+          <a href="deck.html" class="path-link">Launch Slide Deck &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIVE-PART PLATFORM SUMMARY -->
+    <section class="board">
+      <p class="kicker">The Complete Solution • 127/127 Automated Checks Passing</p>
+      <h2>Five Practical Parts That Finish the <em>2027 Upgrade End to End</em></h2>
+      <div class="hero-grid" style="margin-top:16px; margin-bottom:0;">
+        <div>
+          <ol style="padding-left:20px; line-height:1.7; font-size:15.5px; margin:0;">
+            <li><strong>Fast, Leak-Free Math Engine:</strong> Uses fast processor-ready code when installed and verifies equal timing on valid vs. tampered inputs.</li>
+            <li><strong>Read-Only Network Listener:</strong> Quietly reads opening network messages untouched to spot un-upgraded vendor servers.</li>
+            <li><strong>Automatic Code Updater:</strong> Copies code into a separate test folder, updates old encryption lines (<code>0/100 &rarr; 100/100</code>), and drafts a human-reviewable change.</li>
+            <li><strong>Compact Server-ID Issuer:</strong> Replaces expiring internal server IDs automatically with 476-byte paired-fingerprint proofs (<strong>96.7% smaller</strong> than 14,436-byte chains).</li>
+            <li><strong>Scheduled Emergency-Switch Proof:</strong> Runs monthly 6-step emergency tests and exports signed proof files that auditors and insurers can check offline.</li>
+          </ol>
+        </div>
+        <figure class="illus-frame" style="margin:0;">
+          <img src="assets/platform_five_pillars.jpg" alt="Architectural model of the five-part CryptoShield 2027 platform" />
+          <figcaption class="illus-caption">
+            <span>All five parts working together on one unified system.</span>
+            <span>Bespoke 2.5D Plate</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- GALLERY OF ALL 6 BESPOKE 2.5D PLATES -->
+    <section class="board">
+      <p class="kicker">Bespoke Visual Atlas • Coffee &amp; Cream Editorial Series</p>
+      <h2>Six Custom 2.5D Architectural Illustrations</h2>
+      <div class="gallery-grid">
+        <div class="plate-card">
+          <img src="assets/public_wire_exchange.jpg" alt="Public wire and private dials" />
+          <div class="plate-cap"><span class="plate-num">Plate 01 • Step 0</span>Public cables expose every byte; one-way math keeps the secret calculation inside each endpoint.</div>
+        </div>
+        <div class="plate-card">
+          <img src="assets/hero_dual_clock_vault.jpg" alt="Dual-clock encrypted vault" />
+          <div class="plate-cap"><span class="plate-num">Plate 02 • Step 1</span>Why 2025 quantum gains and 2026 AI shortcuts moved the upgrade cutoff to December 2027.</div>
+        </div>
+        <div class="plate-card">
+          <img src="assets/lattice_city_grid.jpg" alt="Noisy linear equations model" />
+          <div class="plate-cap"><span class="plate-num">Plate 03 • Step 2</span>Adding tiny +1 / -1 errors across 768 simple sums defeats both school algebra and quantum waves.</div>
+        </div>
+        <div class="plate-card">
+          <img src="assets/merkle_tree_certificates.jpg" alt="Paired fingerprint tree certificates" />
+          <div class="plate-cap"><span class="plate-num">Plate 04 • Step 3</span>Paired 32-byte fingerprint trees cut connection size from 19,239 bytes to 4,909 bytes (-74.5%).</div>
+        </div>
+        <div class="plate-card">
+          <img src="assets/hybrid_lock_bridge.jpg" alt="Two independent secrets combined" />
+          <div class="plate-cap"><span class="plate-num">Plate 05 • Step 4</span>Mixing two independent 32-byte secrets ensures breaking either method never exposes the key.</div>
+        </div>
+        <div class="plate-card">
+          <img src="assets/platform_five_pillars.jpg" alt="Five-part production platform" />
+          <div class="plate-cap"><span class="plate-num">Plate 06 • Step 5</span>Five connected parts from fast leak-free math to scheduled emergency-switch proof.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TERMS = {
+      bit: '<strong>Bit &amp; Byte:</strong> Everything in a computer is stored as <code>0</code>s and <code>1</code>s. One <code>0</code> or <code>1</code> is a <strong>bit</strong>; eight bits together make <strong>1 byte</strong> (enough to store one typed letter like <code>A</code>). A short text message takes about 100 bytes.',
+      server: '<strong>Server:</strong> A computer owned by a company (such as your bank or hospital) that stays powered on 24 hours a day to answer requests from phones and laptops.',
+      packet: '<strong>Packet (1,500 Bytes):</strong> One small chunk of a message. The internet does not send a whole file in one piece; it chops data into chunks of at most <strong>1,500 bytes</strong> and sends them one after another.',
+      firewall: '<strong>Firewall:</strong> A filtering machine sitting at the entrance of a company network that inspects incoming packets and blocks unwanted traffic. Older firewalls can drop connections when a greeting splits across two packets.',
+      source: '<strong>Source Code:</strong> The human-readable text instructions programmers write before turning a program into fast processor-ready code. Companies own the source code they write, but usually do not own the source code of vendor software they buy.',
+      cert: '<strong>Digital Certificate:</strong> A small identity file signed by a trusted authority saying, "This public key really belongs to Bank X." It proves your phone is talking to the real bank.',
+      qbit: '<strong>Quantum Bit:</strong> Unlike a normal bit that holds either <code>0</code> or <code>1</code>, a quantum bit is a physical device holding overlapping waves of <code>0</code> and <code>1</code> at once, allowing a quantum computer to test certain repeating number patterns all at once.',
+      outer: '<strong>Outer Traffic Server:</strong> An outside service (such as Cloudflare) sitting in front of a company website to handle incoming visitor traffic first. Upgrading the outer server alone leaves the company\'s own internal servers behind it exposed.'
+    };
+    const pills = Array.from(document.querySelectorAll('.term-pill'));
+    const ans = document.getElementById('term-answer');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      ans.innerHTML = TERMS[p.dataset.term];
+    }));
+
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => {
+      const tech = document.body.classList.toggle('mode-tech');
+      btnLang.setAttribute('aria-pressed', String(tech));
+      btnLang.textContent = tech ? 'Technical codes' : 'Plain words';
+    });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+      btnTheme.setAttribute('aria-pressed', String(!dark));
+      btnTheme.textContent = dark ? 'Dark paper' : 'Cream paper';
+    });
+  </script>
+</body>
+</html>

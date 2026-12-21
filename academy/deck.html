@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Internet Encryption Works and Why It Must Change by 2027 — Keynote Deck</title>
+  <link rel="stylesheet" href="coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 50px - 48px); display: flex; align-items: center; justify-content: center; padding: 20px 32px; }
+    .slide { display: none; width: 100%; max-width: 1180px; height: 100%; max-height: 680px; background: var(--card); border: 1.5px solid var(--rule-strong); border-radius: 8px; padding: 38px 46px; position: relative; overflow-y: auto; box-shadow: 0 10px 32px rgba(43, 38, 34, 0.08); }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide h1 { font-size: 44px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 32px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--rust); width: 8.3%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .big-stat { font-family: var(--font-display); font-size: 42px; font-weight: 600; color: var(--rust); line-height: 1.05; }
+    .bullet-list { padding-left: 20px; margin: 10px 0; }
+    .bullet-list li { margin-bottom: 10px; font-size: 16.5px; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 16px 18px; margin: 12px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 24px; } .slide h1 { font-size: 32px; } .slide h2 { font-size: 26px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Conference Keynote Deck</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Start Here</a>
+      <a href="course.html">Interactive Course</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html" class="active">Conference Deck</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Speaker Notes (N)</button>
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active" data-notes="Open with zero jargon: anyone in the room—executive, doctor, or engineer—will leave understanding literally what computers compute and why December 2027 matters.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Conference Keynote • Zero Assumed Background • December 2026</p>
+          <h1>How Internet Encryption Works <em>and Why It Changes by 2027</em></h1>
+          <p style="font-size:18.5px; color:var(--muted);">Plain everyday English. Small worked numbers you can check in your head. Concrete engineering steps for the next 90 days.</p>
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">Microsoft Target: Dec 31, 2027</span>
+            <span class="stamp stamp-conflict">U.S. Federal Cutoff: Jan 1, 2027</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hero_dual_clock_vault.jpg" alt="Architectural illustration of dual-method encrypted vault" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield 2027 Keynote</span><span>Slide 1 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 2: STEP 0 BASICS -->
+    <section class="slide" data-notes="Ground the whole room in 30 seconds: bits, bytes, public cables, and why your phone cannot simply send a scrambling password to your bank first.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Step 0 • Four Facts Before Anything Else</p>
+          <h2>Why Two Strangers Cannot Just <em>Send a Password Over Wi-Fi</em></h2>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="board-sand"><h3>1. Bits, Bytes &amp; Packets</h3><p>8 zeros/ones = <strong>1 byte</strong> (1 letter). The internet chops messages into <strong>1,500-byte chunks (packets)</strong>.</p></div>
+            <div class="board-sand"><h3>2. Servers &amp; Public Wires</h3><p>A <strong>server</strong> is a company computer. Packets cross Wi-Fi and fiber cables where middle machines can copy every byte.</p></div>
+            <div class="board-sand"><h3>3. No First Password</h3><p>Sending a scrambling password first lets any listener copy it too and read everything.</p></div>
+            <div class="board-sand"><h3>4. One-Way Math &amp; Quantum Bits</h3><p>Computers trade fast-forward math results. Unlike a normal <code>0/1</code> bit, a <strong>quantum bit</strong> uses overlapping waves to test repeating patterns at once.</p></div>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/public_wire_exchange.jpg" alt="Architectural model of two terminals communicating across an exposed public cable" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>First Principles • Zero Background Required</span><span>Slide 2 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 3: WORKED 3x5=15 EXAMPLE -->
+    <section class="slide" data-notes="Walk the audience through 3 x 5 = 15 live. Showing how remainders repeat every 4 steps demystifies quantum breaking in 45 seconds.">
+      <div>
+        <p class="kicker">Step 1 • Today's Math (Worked Tiny Example)</p>
+        <h2>Why Prime Multiplication Breaks: <em>The Repeating Remainder Cycle</em></h2>
+        <p style="font-size:17px;">Multiply two 300-digit primes into one 600-digit public number. With tiny product <strong>3 × 5 = 15</strong>, divide powers of 2 by 15 and keep the remainder:</p>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 115" width="100%" role="img" aria-label="Remainders of powers of 2 divided by 15 repeat every 4 steps: 2, 4, 8, 1, 2">
+            <g font-family="IBM Plex Mono, monospace" font-size="13.5" text-anchor="middle">
+              <rect x="10" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="70" y="36" fill="#5a5047">2¹ ÷ 15</text><text x="70" y="57" font-weight="700" fill="#9a4a22">rem = 2</text>
+              <rect x="155" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="215" y="36" fill="#5a5047">2² ÷ 15</text><text x="215" y="57" font-weight="700" fill="#2b2622">rem = 4</text>
+              <rect x="300" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="360" y="36" fill="#5a5047">2³ ÷ 15</text><text x="360" y="57" font-weight="700" fill="#2b2622">rem = 8</text>
+              <rect x="445" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="505" y="36" fill="#5a5047">2⁴ ÷ 15</text><text x="505" y="57" font-weight="700" fill="#2b2622">rem = 1</text>
+              <rect x="590" y="14" width="175" height="54" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="677" y="36" fill="#9a4a22" font-weight="700">2⁵ ÷ 15 → rem = 2</text><text x="677" y="57" fill="#9a4a22">REPEATS EVERY 4</text>
+            </g>
+            <text x="10" y="98" font-family="Source Serif 4, serif" font-size="14.5" fill="#2b2622">Repeat length = 4 → divide by 2 (= 2) → 2² − 1 = 3 and 2² + 1 = 5 → exact secret primes 3 and 5.</text>
+          </svg>
+        </div>
+        <p style="font-size:16.5px;">Normal computers test remainders one by one. Quantum computers test all repeat lengths as overlapping waves at once—wrong lengths cancel out and the true length pops out.</p>
+      </div>
+      <div class="slide-foot"><span>Literal Quantum Factoring Mechanism</span><span>Slide 3 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 4: WHAT CHANGED IN 2025-2026 -->
+    <section class="slide" data-notes="Anchor the room on three verified dates: May 2025 (897,864 quantum bits), July 2026 (AI breaks HAWK), and Dec 18, 2026 (Microsoft pulls deadline from 2029 to End of 2027).">
+      <div>
+        <p class="kicker">02 • What Changed in 2025–2026</p>
+        <h2>Quantum Needs Dropped 20x, <em>And AI Found Math Shortcuts</em></h2>
+        <div class="grid-3" style="margin-top:18px;">
+          <div class="board-sand">
+            <div class="big-stat">897,864</div>
+            <p class="label-sm">May 2025 • Craig Gidney</p>
+            <p>Physical quantum bits needed to factor a 600-digit public number in ~5 days (down 20x from 20 million in 2019).</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <div class="big-stat">24 hrs</div>
+            <p class="label-sm">July 28–29, 2026 • HAWK Break</p>
+            <p>An AI model found a hidden symmetry in proposed signing method HAWK, cutting its math problem in half overnight.</p>
+          </div>
+          <div class="board-sand state-verified">
+            <div class="big-stat">12 mos</div>
+            <p class="label-sm">Dec 18, 2026 • Microsoft</p>
+            <p>After December 2026 AI lab warnings on older encryption, Microsoft moved its cutoff from 2029 up to <strong>End of 2027</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Why the Timeline Compressed</span><span>Slide 4 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 5: WHY WAITING FAILS -->
+    <section class="slide" data-notes="Explain both risks clearly: copying data today for later unscrambling, plus connection outages when clouds turn off old greetings.">
+      <div>
+        <p class="kicker">03 • Five Whys Summary</p>
+        <h2>Why Waiting Until 2028 Is <em>Already Too Late</em></h2>
+        <ul class="bullet-list" style="margin-top:16px;">
+          <li><strong>Copied Today, Unscrambled Later:</strong> Anyone tapping a cable saves scrambled traffic onto cheap disks today and waits until the math breaks.</li>
+          <li><strong>10-to-50-Year Secret Lifespan:</strong> Medical records, bank histories, and defense designs outlive older math.</li>
+          <li><strong>Connection Outages:</strong> Once Windows, Linux, clouds, and web browsers stop accepting old greetings, un-upgraded company servers fail to connect.</li>
+        </ul>
+        <div class="board-sand state-conflict" style="margin-top:18px;">
+          <strong>Simple Check:</strong> If <code>Secret Lifespan + Upgrade Time &gt; 12 Months</code>, data scrambled today is already exposed.
+        </div>
+      </div>
+      <div class="slide-foot"><span>Data Lifespan &amp; Continuity Risk</span><span>Slide 5 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 6: WORKED 2x+3y=13 ERROR EXAMPLE -->
+    <section class="slide" data-notes="Show why adding +1 or -1 breaks normal school algebra. Every person in the room immediately understands Learning With Errors without jargon.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Replacement Math #1 (Worked Example)</p>
+          <h2>How Adding <em>+1 or -1</em> Breaks School Algebra</h2>
+          <div class="board-sand" style="margin:12px 0;">
+            <span class="stamp stamp-solid">Exact Sums (Solved in 10 Seconds)</span>
+            <p style="font-family:var(--font-mono); font-size:14px; margin:8px 0 4px;">2x + 3y = 13 &nbsp;|&nbsp; 4x + 1y = 11</p>
+            <p style="margin:0; font-size:14.5px;">Double line 1, subtract line 2 → <code>5y = 15</code> → exact <strong>y = 3, x = 2</strong>.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">With +1 / -1 Random Error</span>
+            <p style="font-family:var(--font-mono); font-size:14px; margin:8px 0 4px;">2x + 3y = 14 (+1) &nbsp;|&nbsp; 4x + 1y = 10 (-1)</p>
+            <p style="margin:0; font-size:14.5px;">Same step gives <code>5y = 18</code> → <strong>wrong answer 3.6</strong>. Across <strong>768 variables</strong>, errors multiply into unusable noise.</p>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/lattice_city_grid.jpg" alt="Architectural model of high-dimensional noisy sums" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Noisy Linear Equations (Primary Daily Replacement)</span><span>Slide 6 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 7: THREE UNRELATED FAMILIES -->
+    <section class="slide" data-notes="Explain why standards groups approved three unrelated problems so a surprise shortcut in one never breaks all three.">
+      <div>
+        <p class="kicker">05 • Three Unrelated Replacement Methods</p>
+        <h2>Noisy Sums, Bit-Flip Codes, and <em>One-Way 32-Byte Fingerprints</em></h2>
+        <div class="grid-3" style="margin-top:18px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Method 1 • Primary</span>
+            <h3>Noisy Sums (768 Vars)</h3>
+            <p class="label-sm"><span class="plain-text">Daily key sharing &amp; signing</span><span class="tech-text">FIPS 203 ML-KEM / FIPS 204 ML-DSA</span></p>
+            <p>Tiny +1/0/-1 errors destroy algebraic shortcuts and remove any repeating cycle for quantum waves.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-dashed">Method 2 • Backup</span>
+            <h3>Bit-Flip Codes</h3>
+            <p class="label-sm"><span class="plain-text">Error-correcting backup</span><span class="tech-text">NIST Round 4 HQC</span></p>
+            <p>Encode 256 bits so flipped bits can be fixed, then flip sparse bits; only the private pattern cancels them.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Method 3 • Conservative</span>
+            <h3>One-Way Fingerprints</h3>
+            <p class="label-sm"><span class="plain-text">32-byte one-way hashes</span><span class="tech-text">FIPS 205 SLH-DSA &amp; LMS</span></p>
+            <p>Reversing a 32-byte fingerprint takes 2<sup>256</sup> guesses. Still holds if Methods 1 and 2 ever fail.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Mathematical Diversity Against Future AI Shortcuts</span><span>Slide 7 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 8: THE 82% SERVER GAP -->
+    <section class="slide" data-notes="Cloudflare late-2026 measurements: browser traffic is at 71.2%, while company servers behind the edge are at 13 to 18%.">
+      <div>
+        <p class="kicker">06 • Real-World Internet Measurements</p>
+        <h2>Why Company Upgrades Are Stalling: <em>The 82% Server Gap</em></h2>
+        <div class="svg-card" style="margin:20px 0;">
+          <svg viewBox="0 0 820 145" width="100%" role="img" aria-label="Dumbbell chart of 71.2% browser traffic versus 13 to 18% company servers">
+            <line x1="120" y1="62" x2="720" y2="62" stroke="#3a2e26" stroke-opacity="0.22" stroke-width="5" />
+            <line x1="214" y1="62" x2="547" y2="62" stroke="#9a4a22" stroke-width="6" />
+            <circle cx="214" cy="62" r="12" fill="#fbf7f0" stroke="#9a4a22" stroke-width="3.5" />
+            <circle cx="547" cy="62" r="12" fill="#3a2e26" />
+            <text x="140" y="32" font-family="IBM Plex Mono, monospace" font-size="15" fill="#9a4a22" font-weight="700">13–18% Company Servers</text>
+            <text x="485" y="32" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor" font-weight="700">71.2% Browser Traffic</text>
+            <text x="275" y="108" font-family="IBM Plex Sans Condensed, sans-serif" font-size="15" fill="#9a4a22" font-weight="700">~82% OF COMPANY SERVERS NOT YET UPGRADED</text>
+          </svg>
+        </div>
+        <p style="font-size:17px;"><strong>Root Cause:</strong> Scanners output spreadsheets with thousands of findings, while teams cannot manually rewrite decades of older apps or outside vendor software in 12 months.</p>
+      </div>
+      <div class="slide-foot"><span>Cloudflare Late-2026 Measurements</span><span>Slide 8 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 9: CERTIFICATE SIZE & FINGERPRINT TREES -->
+    <section class="slide" data-notes="Explain what a digital certificate is (a signed server ID file) and show our live measured drop from 19,239 bytes to 4,909 bytes (-74.5%).">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">07 • Fixing Large Identity Certificates</p>
+          <h2>Paired Fingerprint Trees Cut Network Traffic by <em>74.5%</em></h2>
+          <p style="font-size:16px;">A <strong>digital certificate</strong> is a signed file proving a server belongs to your bank. Signing 3 linked certificates with larger signatures hits <strong>19,239 bytes</strong>—past the <strong>14,600-byte</strong> first burst.</p>
+          <div class="svg-card" style="margin-top:14px; padding:14px;">
+            <svg viewBox="0 0 420 118" width="100%" role="img" aria-label="Bar chart comparing 19,239 bytes versus 4,909 bytes against the 14,600 byte opening burst">
+              <text x="4" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor" font-weight="700">3-Certificate Chain (Overflows First Burst)</text>
+              <rect x="4" y="24" width="330" height="20" rx="3" fill="#9a4a22" />
+              <text x="342" y="39" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9a4a22" font-weight="700">19,239 B</text>
+              <text x="4" y="68" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="currentColor" font-weight="700">Paired Fingerprint Tree (Fits Cleanly)</text>
+              <rect x="4" y="74" width="84" height="20" rx="3" fill="#3a2e26" />
+              <text x="96" y="89" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" font-weight="700">4,909 B (-74.5%)</text>
+              <line x1="252" y1="10" x2="252" y2="104" stroke="#3a2e26" stroke-dasharray="4 3" stroke-width="1.5" />
+              <text x="205" y="114" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor">14,600 B First Burst Limit</text>
+            </svg>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/merkle_tree_certificates.jpg" alt="Architectural model of paired fingerprint tree certificates" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Measured Live Over Local Network Connection</span><span>Slide 9 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 10: COMBINING TWO SECRETS -->
+    <section class="slide" data-notes="Running an old method and a new method together protects against both older math breaking and any surprise shortcut in newer math.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">08 • Defense in Depth</p>
+          <h2>Mixing Two Independent Secrets: <em>Survive Any Single Break</em></h2>
+          <ul class="bullet-list">
+            <li><strong>Two 32-Byte Secrets:</strong> Run an old method and a new method in the same connection and mix both through a one-way fingerprint.</li>
+            <li><strong>Zero Single Point of Failure:</strong> Breaking either method alone still leaves 32 unknown random bytes.</li>
+            <li><strong>Config-Driven Swaps:</strong> Change active methods via configuration—never a 6-month code rewrite.</li>
+          </ul>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hybrid_lock_bridge.jpg" alt="Architectural model of dual-method combined encryption" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Combined Encryption &amp; Fast Swapping</span><span>Slide 10 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 11: MARKET & 90-DAY PLAN -->
+    <section class="slide" data-notes="Combine the 2026 market reality with the concrete 90-day sequence every organization can execute immediately.">
+      <div>
+        <p class="kicker">09 • Concrete 90-Day Execution</p>
+        <h2>Four Literal Engineering Fixes <em>Before December 2027</em></h2>
+        <div class="grid-4" style="margin-top:18px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Days 1–15</span>
+            <h3>Scan &amp; Block</h3>
+            <p>Find old encryption in code folders and binary certificates; block new weak code in builds.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Days 16–45</span>
+            <h3>Wrap Older Servers</h3>
+            <p>Put zero-code network translators in front of uneditable vendor servers.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Days 46–75</span>
+            <h3>Auto-Repair Code</h3>
+            <p>Rewrite Go, Java, JavaScript, and Python code; re-encrypt stored databases with checksum checks.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Days 76–90</span>
+            <h3>Live Failure Test</h3>
+            <p>Simulate an old-math break, switch policy to the backup method, and sign the leadership report.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Closing the 82% Enterprise Server Gap</span><span>Slide 11 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 12: THE 5-PILLAR PRODUCTION PLATFORM -->
+    <section class="slide" data-notes="Walk through all 5 commercial product pillars that turn one-time discovery into end-to-end remediation and continuous proof.">
+      <div>
+        <p class="kicker">10 • The Complete Production Platform</p>
+        <h2>Five Pillars From <em>Finding Old Locks</em> to <em>Continuous Proof</em></h2>
+        <div class="slide-split" style="margin-top:12px; gap:18px;">
+          <div class="svg-card" style="padding:12px;">
+            <svg viewBox="0 0 460 225" width="100%" role="img" aria-label="Five part system summary">
+              <g font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5">
+                <rect x="4" y="6" width="452" height="36" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
+                <text x="14" y="28" fill="#9a4a22" font-weight="700">1. FAST MATH ENGINE</text>
+                <text x="155" y="28" fill="#2b2622">Uses fast machine code &amp; checks equal timing per input</text>
+
+                <rect x="4" y="50" width="452" height="36" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
+                <text x="14" y="72" fill="#9a4a22" font-weight="700">2. NETWORK LISTENER</text>
+                <text x="155" y="72" fill="#2b2622">Reads live openings untouched; finds old vendor servers</text>
+
+                <rect x="4" y="94" width="452" height="36" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
+                <text x="14" y="116" fill="#9a4a22" font-weight="700">3. CODE UPDATER</text>
+                <text x="155" y="116" fill="#2b2622">Rewrites old lines in a test copy (0 &rarr; 100) for human review</text>
+
+                <rect x="4" y="138" width="452" height="36" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.8" />
+                <text x="14" y="160" fill="#9a4a22" font-weight="700">4. COMPACT ID ISSUER</text>
+                <text x="155" y="160" fill="#2b2622">Replaces expiring IDs: 476 B vs 14,436 B (-96.7%)</text>
+
+                <rect x="4" y="182" width="452" height="36" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
+                <text x="14" y="204" fill="#9a4a22" font-weight="700">5. SCHEDULED PROOF</text>
+                <text x="155" y="204" fill="#2b2622">Monthly emergency test + signed proof for insurers</text>
+              </g>
+            </svg>
+          </div>
+          <div class="slide-img">
+            <img src="assets/platform_five_pillars.jpg" alt="Architectural model of the five-pillar CryptoShield 2027 production platform" />
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield 2027 Production Platform</span><span>Slide 12 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 13: PROOF & CTA -->
+    <section class="slide" data-notes="Close with verified proof: every math rule, live network test, code repair, tree cert server, and failure test is running live with 127 passing tests.">
+      <div style="text-align:center; margin:auto 0;">
+        <p class="kicker">11 • Live Verified Production Platform</p>
+        <h1>Don't Stop at a Spreadsheet—<em>Ship Verified Automation</em></h1>
+        <p style="font-size:18.5px; color:var(--muted); max-width:64ch; margin:0 auto 24px;">
+          Every math method, live network test, automatic code repair, compact certificate server, and failure test in this talk is verified live in <strong>CryptoShield 2027</strong> (Pure Python 3.12 • 127/127 Passing Tests • 10/10 Self-Test Healthy).
+        </p>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <span class="stamp stamp-solid">All 3 Replacement Math Methods</span>
+          <span class="stamp stamp-solid">-96.7% Internal Cert Size</span>
+          <span class="stamp stamp-conflict">6-Stage Automated Failure Test</span>
+        </div>
+        <p style="margin-top:24px;"><code>python -m cryptoshield doctor</code></p>
+      </div>
+      <div class="slide-foot"><span>Q&amp;A • CryptoShield 2027</span><span>Slide 13 / 13</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer">
+    <div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Speaker Notes</div>
+    <div id="notes-text"></div>
+  </div>
+
+  <footer class="deck-bar">
+    <div>
+      <button class="ctrl-btn" id="deck-prev">&larr; Prev</button>
+      <button class="ctrl-btn" id="deck-next">Next &rarr;</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 13 • Use &larr; / &rarr; keys</div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+    }
+
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+
+    const btnNotes = document.getElementById('btn-notes');
+    const drawer = document.getElementById('notes-drawer');
+    function toggleNotes() {
+      const open = drawer.classList.toggle('open');
+      btnNotes.setAttribute('aria-pressed', String(open));
+    }
+    btnNotes.addEventListener('click', toggleNotes);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1);
+      if (e.key === 'ArrowLeft') renderSlide(idx - 1);
+      if (e.key.toLowerCase() === 'n') toggleNotes();
+    });
+
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => {
+      const tech = document.body.classList.toggle('mode-tech');
+      btnLang.setAttribute('aria-pressed', String(tech));
+      btnLang.textContent = tech ? 'Technical codes' : 'Plain words';
+    });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+      btnTheme.setAttribute('aria-pressed', String(!dark));
+      btnTheme.textContent = dark ? 'Dark paper' : 'Cream paper';
+    });
+
+    renderSlide(0);
+  </script>
+</body>
+</html>

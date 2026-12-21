@@ -1,0 +1,14 @@
+services:
+  cryptoshield-control-plane:
+    build: .
+    container_name: cryptoshield-2027
+    ports:
+      - "8727:8727"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - CS27_POLICY=hybrid-pqc-2027
+    restart: unless-stopped
