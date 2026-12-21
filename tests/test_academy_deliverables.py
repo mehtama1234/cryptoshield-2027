@@ -236,9 +236,14 @@ def test_site_wide_zero_green_links_and_accessibility_guards():
 
     css = (ACADEMY_DIR / "coffee-cream.css").read_text(encoding="utf-8")
     assert ":focus-visible" in css
+    assert ".page-wrap" in css
+    defined_vars = set(re.findall(r"(--[a-z0-9-]+)\s*:", css))
 
     for page_name in ("index.html", "course.html", "whitepaper.html", "deck.html"):
         html_text = (ACADEMY_DIR / page_name).read_text(encoding="utf-8")
+        used_vars = set(re.findall(r"var\((--[a-z0-9-]+)\)", html_text))
+        undefined_vars = sorted(used_vars - defined_vars)
+        assert not undefined_vars, f"Undefined CSS variables in {page_name}: {undefined_vars}"
         # Every <img> must have a non-empty alt attribute and resolve to an existing file
         for img_tag in re.findall(r"<img\b[^>]*>", html_text, flags=re.I):
             alt_m = re.search(r'alt="([^"]+)"', img_tag)

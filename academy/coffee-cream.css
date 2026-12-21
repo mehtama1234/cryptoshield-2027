@@ -15,6 +15,8 @@
   --rust-soft: rgba(154, 74, 34, 0.11);
   --rule: rgba(58, 46, 38, 0.2);
   --rule-strong: rgba(58, 46, 38, 0.45);
+  --border: var(--rule);
+  --border-strong: var(--rule-strong);
   --hatch: repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(58, 46, 38, 0.08) 5px, rgba(58, 46, 38, 0.08) 6px);
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Source Serif 4', Georgia, serif;
@@ -33,6 +35,8 @@
   --rust-soft: rgba(217, 122, 72, 0.16);
   --rule: rgba(243, 237, 226, 0.18);
   --rule-strong: rgba(243, 237, 226, 0.42);
+  --border: var(--rule);
+  --border-strong: var(--rule-strong);
   --hatch: repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(243, 237, 226, 0.08) 5px, rgba(243, 237, 226, 0.08) 6px);
 }
 
@@ -204,6 +208,30 @@ code {
   border-radius: 6px;
   padding: 24px;
   margin-bottom: 22px;
+  box-shadow: 0 2px 10px rgba(43, 38, 34, 0.04);
+}
+
+.page-wrap {
+  max-width: 1060px;
+  margin: 28px auto 64px;
+  padding: 0 24px;
+}
+
+/* Keep archival SVG plates crisp ink-on-cream even in Dark Paper mode */
+[data-theme="dark"] .diagram-box svg,
+[data-theme="dark"] .svg-card svg,
+[data-theme="dark"] .worked-box svg {
+  background: #f3ede2;
+  color: #2b2622;
+  border-radius: 5px;
+  padding: 6px;
+}
+
+@media (max-width: 720px) {
+  .topbar { padding: 0 12px; gap: 10px; }
+  .topbar-brand span { display: none; }
+  .page-wrap { padding: 0 14px; margin: 16px auto 48px; }
+  .board { padding: 18px; }
 }
 
 .board-sand {
