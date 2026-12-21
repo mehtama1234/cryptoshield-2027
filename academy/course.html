@@ -164,6 +164,15 @@
               <p style="margin:0; font-size:14px;">Same step gives <code>5y = 18</code> → <strong>wrong answer 3.6</strong>. Across 768 variables, errors turn into unusable noise.</p>
             </div>
           </div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span class="label-sm" style="margin-right:4px;">Try live:</span>
+            <button class="ctrl-btn" type="button" data-noise="0">Exact (0 error)</button>
+            <button class="ctrl-btn" type="button" data-noise="1">Tiny error (+1 / -1)</button>
+            <button class="ctrl-btn" type="button" data-noise="2">Error (+2 / -2)</button>
+          </div>
+          <div class="sim-readout" id="noise-out" style="margin-top:10px;">
+            <strong>Exact (0 error):</strong> <code>2(13) - 11 = 15</code> → <code>5y = 15</code> → exact secret <strong>y = 3, x = 2</strong> recovered in 10 seconds.
+          </div>
         </div>
 
         <div class="grid-3">
@@ -443,6 +452,23 @@ ssl_ecdh_curve prime256v1;</textarea>
     });
 
     const btnCheckSnippet = document.getElementById('btn-check-snippet');
+    document.querySelectorAll('[data-noise]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const e = Number(btn.dataset.noise);
+        const r1 = 13 + e;
+        const r2 = 11 - e;
+        const lhs = 2 * r1 - r2;
+        const yVal = (lhs / 5).toFixed(1);
+        const out = document.getElementById('noise-out');
+        if (e === 0) {
+          out.className = 'sim-readout state-verified';
+          out.innerHTML = `<strong>Exact (0 error):</strong> <code>2(${r1}) - ${r2} = ${lhs}</code> → <code>5y = ${lhs}</code> → exact secret <strong>y = 3, x = 2</strong> recovered.`;
+        } else {
+          out.className = 'sim-readout state-conflict';
+          out.innerHTML = `<strong>With +${e} / -${e} error:</strong> Published sums <code>${r1}</code> and <code>${r2}</code> give <code>5y = ${lhs}</code> → <strong>wrong answer y = ${yVal}</strong> (true y = 3).`;
+        }
+      });
+    });
     if (btnCheckSnippet) {
       btnCheckSnippet.addEventListener('click', async () => {
         const snippet = document.getElementById('snippet-input').value;

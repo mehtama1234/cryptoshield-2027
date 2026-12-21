@@ -214,3 +214,42 @@ def test_academy_course_whitepaper_and_deck_served_over_http():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_site_wide_zero_green_links_and_accessibility_guards():
+    """Verify zero green across all HTML/CSS, zero broken local links/images, alt text, and focus rings."""
+    repo_root = ACADEMY_DIR.parent
+    forbidden_greens = ("#22c55e", "#16a34a", "#10b981", "#00ff00", "#166534", "#dcfce7", "#86efac")
+    style_targets = [
+        ACADEMY_DIR / "coffee-cream.css",
+        ACADEMY_DIR / "index.html",
+        ACADEMY_DIR / "course.html",
+        ACADEMY_DIR / "whitepaper.html",
+        ACADEMY_DIR / "deck.html",
+        repo_root / "web" / "index.html",
+        repo_root / "cryptoshield" / "audit" / "html_report.py",
+    ]
+    for path in style_targets:
+        low = path.read_text(encoding="utf-8").lower()
+        for g in forbidden_greens:
+            assert g not in low, f"Forbidden green {g} found in {path.name}"
+
+    css = (ACADEMY_DIR / "coffee-cream.css").read_text(encoding="utf-8")
+    assert ":focus-visible" in css
+
+    for page_name in ("index.html", "course.html", "whitepaper.html", "deck.html"):
+        html_text = (ACADEMY_DIR / page_name).read_text(encoding="utf-8")
+        # Every <img> must have a non-empty alt attribute and resolve to an existing file
+        for img_tag in re.findall(r"<img\b[^>]*>", html_text, flags=re.I):
+            alt_m = re.search(r'alt="([^"]+)"', img_tag)
+            assert alt_m and alt_m.group(1).strip(), f"Missing alt text in {page_name}: {img_tag}"
+            src_m = re.search(r'src="([^"]+)"', img_tag)
+            assert src_m, f"Missing src in {page_name}: {img_tag}"
+            src = src_m.group(1)
+            if not src.startswith(("http://", "https://", "/")):
+                assert (ACADEMY_DIR / src).is_file(), f"Broken image {src} in {page_name}"
+        # Every local href must resolve
+        for href in re.findall(r'href="([^"]+)"', html_text):
+            if href.startswith(("http://", "https://", "#", "/", "mailto:")):
+                continue
+            assert (ACADEMY_DIR / href).is_file(), f"Broken link {href} in {page_name}"

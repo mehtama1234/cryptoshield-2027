@@ -24,8 +24,8 @@ def test_dual_pqc_quorum_governance_and_defenses():
 def test_ten_point_production_doctor_self_test():
     res = run_doctor(PROJECT_ROOT)
     assert res["healthy"] is True
-    assert res["passed_count"] == 10
-    assert res["total_checks"] == 10
+    assert res["passed_count"] == 12
+    assert res["total_checks"] == 12
 
 
 def test_live_http_quorum_and_doctor_endpoints():
@@ -49,7 +49,7 @@ def test_live_http_quorum_and_doctor_endpoints():
         with opener.open(f"{base}/api/doctor") as resp:
             doc = json.loads(resp.read().decode("utf-8"))
             assert doc["healthy"] is True
-            assert doc["passed_count"] == 10
+            assert doc["passed_count"] == 12
     finally:
         srv.shutdown()
         srv.server_close()

@@ -9,10 +9,12 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from cryptoshield.crypto import (
+    acme_mtc_server,
     hqc_kem,
     mldsa,
     mlkem,
     mlkem1024,
+    native_bridge,
     slh_dsa,
     spiffe_pqc,
     tls13_mtc,
@@ -21,6 +23,7 @@ from cryptoshield.kms.quorum_sign import run_quorum_governance_demo
 from cryptoshield.observability.metrics import MetricsRegistry
 from cryptoshield.openapi import get_openapi_spec
 from cryptoshield.proxy.pqc_rpc import run_pqc_rpc_gateway_demo
+from cryptoshield.proxy.traffic_sniffer import build_sample_tls_client_hello, parse_tls_client_hello
 
 
 def run_doctor(project_root: Path | None = None) -> Dict[str, Any]:
@@ -107,6 +110,32 @@ def run_doctor(project_root: Path | None = None) -> Dict[str, Any]:
         "10. Production Container Packaging",
         df.exists() and dc.exists() and "USER cs27" in df.read_text(encoding="utf-8"),
         "Dockerfile + docker-compose.yml",
+    )
+
+    # 11. 5-Pillar Commercial Suite (Speed Bridge + Sniffer + ACME Tree Cert)
+    eq = native_bridge.VerifiedSpeedBridge().verify_backend_equivalence()
+    sniff_old = parse_tls_client_hello(build_sample_tls_client_hello("legacy.internal", hybrid_pqc=False))
+    sniff_new = parse_tls_client_hello(build_sample_tls_client_hello("modern.internal", hybrid_pqc=True))
+    with acme_mtc_server.AcmeMtcServer() as acme_srv:
+        acme_res = acme_mtc_server.AcmeMtcClient(f"{acme_srv.base_url}/directory").enroll(["doctor.internal"])
+    _rec(
+        "11. 5-Pillar Commercial Suite Live",
+        all(eq["checks"].values())
+        and sniff_old["classification"] == "CLASSICAL_ONLY_EXPOSED"
+        and sniff_new["classification"] == "DUAL_METHOD_SAFE"
+        and acme_res["verification"]["all_dns_verified"]
+        and acme_res["size_comparison"]["wire_reduction_pct"] >= 70.0,
+        f"ACME cert -{acme_res['size_comparison']['wire_reduction_pct']}% wire size",
+    )
+
+    # 12. Coffee & Cream Academy & 6 Bespoke 2.5D Plates
+    acad = root / "academy"
+    acad_pages = all((acad / p).is_file() for p in ("index.html", "course.html", "whitepaper.html", "deck.html", "coffee-cream.css"))
+    acad_plates = len(list((acad / "assets").glob("*.jpg"))) >= 6 if (acad / "assets").is_dir() else False
+    _rec(
+        "12. Coffee & Cream Academy & 2.5D Art",
+        acad_pages and acad_plates,
+        "4 HTML pages + 6 bespoke 2.5D illustrations",
     )
 
     passed = sum(1 for c in checks if c["passed"])

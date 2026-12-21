@@ -38,6 +38,17 @@
 
 * { box-sizing: border-box; }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2.5px solid var(--rust);
+  outline-offset: 2px;
+}
+
+html { scroll-behavior: smooth; }
+
 html, body {
   margin: 0;
   padding: 0;

@@ -42,11 +42,17 @@ def get_openapi_spec() -> Dict[str, Any]:
         "/api/slhdsa/demo": "Run Stateless Hash-Based SLH-DSA (FORS + WOTS+ Merkle Hypertree) Sign & Verify",
         "/api/rpc/demo": "Run Post-Quantum Encrypted & ML-DSA-44 Signed Agentic MCP/JSON-RPC Tool Gateway",
         "/api/quorum/demo": "Run 2-of-3 Dual-PQC (ML-DSA-44 + SLH-DSA) Quorum Approval Governance Proof",
+        "/api/native/benchmark": "Probe native C/Rust libraries, run constant-time check & side-by-side benchmark",
+        "/api/sniffer/inspect": "Inspect binary TLS 1.3 ClientHello greeting for dual-method support & 1500B split risk",
+        "/api/pr-bot/webhook": "Process signed GitHub/Azure DevOps webhook, sandbox-repair code & sign PR draft",
+        "/api/acme/enroll": "Run live internal ACME server enrollment issuing compact Paired-Fingerprint Tree Certificates",
+        "/api/assurance/run": "Run scheduled 6-stage emergency switch drill, hash-chained ledger & Coffee & Cream SVG badge",
+        "/api/academy/check-snippet": "Scan a pasted server config or code snippet live for older encryption readiness",
     }
 
     paths: Dict[str, Any] = {
         "/api/health": {"get": {"summary": "Service health & active policy status", "responses": {"200": {"description": "OK"}}}},
-        "/api/doctor": {"get": {"summary": "Run 10-point live cryptographic & production self-diagnostic", "responses": {"200": {"description": "OK"}}}},
+        "/api/doctor": {"get": {"summary": "Run 12-point live cryptographic, 5-pillar & academy self-diagnostic", "responses": {"200": {"description": "OK"}}}},
         "/api/policies": {"get": {"summary": "List crypto-agility policies & audit log", "responses": {"200": {"description": "OK"}}}},
         "/api/jwks.json": {"get": {"summary": "Publish Hybrid Ed25519 + PQC JWKS", "responses": {"200": {"description": "OK"}}}},
         "/api/kms/status": {"get": {"summary": "Inspect KMS vault coverage & signed audit ledger", "responses": {"200": {"description": "OK"}}}},
