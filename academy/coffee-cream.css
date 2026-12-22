@@ -105,15 +105,15 @@ html, body {
 .topbar-nav {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   white-space: nowrap;
-  overflow-x: auto;
 }
 
 .topbar-nav a {
   font-family: var(--font-label);
-  font-size: 13px;
-  letter-spacing: 0.05em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--muted);
