@@ -109,10 +109,19 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
     repo_root = ACADEMY_DIR.parent
     targets = [
         (fname, ACADEMY_DIR / fname)
-        for fname in ("WHITEPAPER-FIRST-PRINCIPLES-2027.md", "index.html", "whitepaper.html", "course.html", "deck.html", "investor-deck.html")
+        for fname in (
+            "WHITEPAPER-FIRST-PRINCIPLES-2027.md",
+            "index.html",
+            "whitepaper.html",
+            "course.html",
+            "deck.html",
+            "investor-deck.html",
+            "architecture-deck.html",
+        )
     ]
     for repo_md in (
         "README.md",
+        "ARCHITECTURE.md",
         "NORTH-STAR-2027.md",
         "PQC-SOTA-AND-STARTUPS-ATLAS-2026.md",
         "FUTURE-2027-2031-INVESTOR-AND-COMMUNITY.md",
@@ -197,6 +206,7 @@ def test_academy_course_whitepaper_and_deck_served_over_http():
             ("/academy/whitepaper.html", "How Internet Encryption Works"),
             ("/academy/deck.html", "Slide 1 / 14"),
             ("/academy/investor-deck.html", "Slide 1 / 10"),
+            ("/academy/architecture-deck.html", "How CryptoShield 2027 Is"),
         ):
             with opener.open(f"{base}{page}") as resp:
                 assert resp.status == 200
@@ -230,6 +240,7 @@ def test_site_wide_zero_green_links_and_accessibility_guards():
         ACADEMY_DIR / "whitepaper.html",
         ACADEMY_DIR / "deck.html",
         ACADEMY_DIR / "investor-deck.html",
+        ACADEMY_DIR / "architecture-deck.html",
         repo_root / "web" / "index.html",
         repo_root / "cryptoshield" / "audit" / "html_report.py",
     ]
@@ -243,7 +254,7 @@ def test_site_wide_zero_green_links_and_accessibility_guards():
     assert ".page-wrap" in css
     defined_vars = set(re.findall(r"(--[a-z0-9-]+)\s*:", css))
 
-    for page_name in ("index.html", "course.html", "whitepaper.html", "deck.html", "investor-deck.html"):
+    for page_name in ("index.html", "course.html", "whitepaper.html", "deck.html", "investor-deck.html", "architecture-deck.html"):
         html_text = (ACADEMY_DIR / page_name).read_text(encoding="utf-8")
         used_vars = set(re.findall(r"var\((--[a-z0-9-]+)\)", html_text))
         undefined_vars = sorted(used_vars - defined_vars)

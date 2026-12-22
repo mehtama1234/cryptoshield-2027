@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoShield 2027 — Architecture, Data Structures &amp; System Design Deck (10 Slides)</title>
+  <link rel="stylesheet" href="coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 10%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } .slide h1 { font-size: 30px; } .slide h2 { font-size: 24px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Architecture &amp; System Design</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Start Here</a>
+      <a href="course.html">Course</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote</a>
+      <a href="investor-deck.html">Investor</a>
+      <a href="architecture-deck.html" class="active">Architecture</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-espresso active" data-notes="Introduce the architecture deck: every system design decision, data structure, and software pattern inside CryptoShield 2027 explained in plain everyday words.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">End-to-End Architecture &amp; Technical Design • Zero Jargon</p>
+          <h1>How CryptoShield 2027 Is <em>Built Inside</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            A plain-English architectural walkthrough of all four system layers, exact byte-level data structures, six core engineering design patterns, live packet flows, and agent-ready repository organization.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">4 Clean Layers</span>
+            <span class="stamp stamp-solid">6 Design Patterns</span>
+            <span class="stamp stamp-conflict">Zero External Packages</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/platform_five_pillars.jpg" alt="Architectural model of the five-part CryptoShield 2027 control system" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Architecture &amp; System Design Deck</span><span>Slide 1 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 2: FOUR-LAYER ARCHITECTURE DIAGRAM -->
+    <section class="slide" data-notes="Walk through the 4 clean layers from bottom (3 independent math families) to top (human interfaces & 49 live endpoints).">
+      <div>
+        <p class="kicker">01 • System Layers &amp; Clean Boundaries</p>
+        <h2>Four Stacked Layers—<em>Swap Any Part Without Rewriting the Rest</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 270" width="100%" role="img" aria-label="Four-layer architecture diagram showing Interfaces, Scanning and Proof, Live Network and Identity, and Three Math Families">
+            <g font-family="Inter Tight, sans-serif">
+              <rect x="20" y="10" width="780" height="52" rx="5" fill="#3a2e26" />
+              <text x="38" y="32" font-size="12" font-weight="700" fill="#e3b98f" letter-spacing="1.2">LAYER 4 • HUMAN &amp; AUTOMATED INTERFACES</text>
+              <text x="38" y="51" font-size="13.5" fill="#f3ede2">Landing Page, 6-Module Course, Whitepaper, 3 Slide Decks, Workbench, Command Runner &amp; 49 Live Endpoints</text>
+
+              <rect x="20" y="76" width="780" height="52" rx="5" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="38" y="98" font-size="12" font-weight="700" fill="#3a2e26" letter-spacing="1.2">LAYER 3 • SCANNING, AUTOMATIC REPAIR &amp; CONTINUOUS PROOF</text>
+              <text x="38" y="117" font-size="13.5" fill="#54493f">Code &amp; Certificate Scanner • Separate-Folder Code Updater (0 &rarr; 100) • 6-Step Emergency Test • Signed Insurer Bundles</text>
+
+              <rect x="20" y="142" width="780" height="52" rx="5" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="38" y="164" font-size="12" font-weight="700" fill="#3a2e26" letter-spacing="1.2">LAYER 2 • LIVE NETWORK, COMPACT SERVER IDS &amp; KEY STORAGE</text>
+              <text x="38" y="183" font-size="13.5" fill="#54493f">Dual-Method Connections • Paired-Fingerprint Tree IDs (-96.7%) • Zero-Code Wrapper • Read-Only Listener • Split-Key Vault</text>
+
+              <rect x="20" y="208" width="780" height="52" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="2" />
+              <text x="38" y="230" font-size="12" font-weight="700" fill="#9a4a22" letter-spacing="1.2">LAYER 1 • THREE INDEPENDENT MATH FAMILIES (ZERO OUTSIDE PACKAGES)</text>
+              <text x="38" y="249" font-size="13.5" fill="#211a16">Noisy Linear Equations (768 Sums) • Bit-Flip Error-Correcting Backup • One-Way 32-Byte Fingerprints • Fast Machine-Code Option</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px; margin:6px 0 0;"><strong>Why strict layers matter:</strong> Every layer speaks only to the layer directly beneath it through small, fixed functions—so changing a math rule never breaks the network layer or user interface.</p>
+      </div>
+      <div class="slide-foot"><span>Clean Separation of Concerns</span><span>Slide 2 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 3: DESIGN DECISION 1 — ZERO EXTERNAL PACKAGES + FAST BRIDGE -->
+    <section class="slide" data-notes="Explain why we wrote the core math cleanly from scratch in pure Python AND built an automatic fast-code bridge with equal-timing verification.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">02 • Design Decision #1 (Auditability vs. Speed)</p>
+          <h2>Easy-to-Read Reference Math + <em>Fast Machine-Code Bridge</em></h2>
+          <div class="board-sand" style="margin-bottom:10px;">
+            <strong>1. Zero External Packages by Default:</strong> Every math step runs in plain Python 3.12 standard tools—so any auditor or student can inspect every line with zero hidden third-party code.
+          </div>
+          <div class="board-sand" style="margin-bottom:10px;">
+            <strong>2. Automatic Fast Machine-Code Option:</strong> When a busy production server installs compiled math libraries, the bridge detects them, cross-checks exact byte-for-byte agreement, and switches seamlessly.
+          </div>
+          <div class="board-sand state-verified">
+            <strong>3. Equal-Timing Guard:</strong> Interleaves valid and 1-bit-tampered inputs to confirm both take equal time—preventing clock-watching key theft.
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/public_wire_exchange.jpg" alt="Architectural model of two endpoints exchanging public forward results over an exposed wire" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Auditable Reference + Production Speed</span><span>Slide 3 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 4: BYTE-LEVEL DATA STRUCTURES -->
+    <section class="slide" data-notes="Show the exact byte layouts side by side so engineers and leaders see why network size limits are physical math constraints, not coding bugs.">
+      <div>
+        <p class="kicker">03 • Exact Data Structures &amp; Byte Budgets</p>
+        <h2>Why Exact Byte Counts Shape the <em>Entire System Architecture</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 215" width="100%" role="img" aria-label="Horizontal byte comparison of 32-byte older key, 704-byte bit-flip key, 1184-byte noisy-equation key, and 2420-byte signature against the 1500-byte packet limit">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="28" font-size="12.5" font-weight="600" fill="#211a16">Older Curve Key (Vulnerable)</text>
+              <rect x="245" y="13" width="12" height="22" rx="2" fill="#8f7d69" />
+              <text x="266" y="29" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#54493f">32 B</text>
+
+              <text x="10" y="72" font-size="12.5" font-weight="600" fill="#211a16">Bit-Flip Backup Key</text>
+              <rect x="245" y="57" width="145" height="22" rx="2" fill="#54493f" />
+              <text x="400" y="73" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">704 B</text>
+
+              <text x="10" y="116" font-size="12.5" font-weight="600" fill="#211a16">Noisy-Equation Public Key</text>
+              <rect x="245" y="101" width="244" height="22" rx="2" fill="#3a2e26" />
+              <text x="498" y="117" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">1,184 B (37x larger)</text>
+
+              <text x="10" y="160" font-size="12.5" font-weight="600" fill="#211a16">Noisy-Equation Signature</text>
+              <rect x="245" y="145" width="498" height="22" rx="2" fill="#9a4a22" />
+              <text x="752" y="161" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#9a4a22" font-weight="700">2,420 B</text>
+
+              <line x1="554" y1="6" x2="554" y2="184" stroke="#3a2e26" stroke-dasharray="5 4" stroke-width="1.8" />
+              <text x="562" y="198" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3a2e26" font-weight="700">1,500 B SINGLE PACKET LIMIT</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px; margin:6px 0 0;">Because one signature is <strong>2,420 bytes</strong>, sending three signed server IDs overflows both the <strong>1,500-byte</strong> packet limit and the <strong>14,600-byte</strong> opening network burst—driving our tree-certificate design on the next slide.</p>
+      </div>
+      <div class="slide-foot"><span>Physical Byte Budgets</span><span>Slide 4 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 5: PAIRED-FINGERPRINT TREE DATA STRUCTURE -->
+    <section class="slide" data-notes="Explain the binary tree data structure clearly: pair 32-byte server fingerprints up to one signed root, so each server only sends 3 or 4 neighbor fingerprints (476 B total).">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Data Structure Deep Dive (Binary Fingerprint Tree)</p>
+          <h2>Sign <em>One Top Fingerprint</em> for Thousands of Servers</h2>
+          <div class="svg-card">
+            <svg viewBox="0 0 430 185" width="100%" role="img" aria-label="Binary tree showing four server IDs paired into two fingerprints and one signed top fingerprint">
+              <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+                <rect x="125" y="8" width="180" height="34" rx="4" fill="#3a2e26" />
+                <text x="215" y="29" font-size="12" font-weight="700" fill="#e3b98f">TOP FINGERPRINT (SIGNED ONCE)</text>
+
+                <line x1="175" y1="42" x2="110" y2="74" stroke="#3a2e26" stroke-width="1.8" />
+                <line x1="255" y1="42" x2="320" y2="74" stroke="#3a2e26" stroke-width="1.8" />
+
+                <rect x="45" y="74" width="130" height="30" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+                <text x="110" y="93" font-size="11.5" font-weight="600" fill="#211a16">Pair A+B (32 B)</text>
+                <rect x="255" y="74" width="130" height="30" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" />
+                <text x="320" y="93" font-size="11.5" font-weight="700" fill="#9a4a22">Neighbor C+D (32 B)</text>
+
+                <line x1="85" y1="104" x2="55" y2="138" stroke="#3a2e26" stroke-width="1.5" />
+                <line x1="135" y1="104" x2="165" y2="138" stroke="#3a2e26" stroke-width="1.5" />
+                <line x1="295" y1="104" x2="265" y2="138" stroke="#8f7d69" stroke-width="1.2" />
+                <line x1="345" y1="104" x2="375" y2="138" stroke="#8f7d69" stroke-width="1.2" />
+
+                <rect x="12" y="138" width="86" height="30" rx="4" fill="#3a2e26" />
+                <text x="55" y="157" font-size="11" font-weight="600" fill="#fbf7f0">Server A</text>
+                <rect x="122" y="138" width="86" height="30" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" />
+                <text x="165" y="157" font-size="11" font-weight="700" fill="#9a4a22">Neighbor B</text>
+                <rect x="222" y="138" width="86" height="30" rx="4" fill="#ece4d5" stroke="#8f7d69" />
+                <text x="265" y="157" font-size="11" fill="#54493f">Server C</text>
+                <rect x="332" y="138" width="86" height="30" rx="4" fill="#ece4d5" stroke="#8f7d69" />
+                <text x="375" y="157" font-size="11" fill="#54493f">Server D</text>
+              </g>
+            </svg>
+          </div>
+          <p style="font-size:14.5px; margin:6px 0 0;">To prove its identity, <strong>Server A</strong> sends only its two highlighted neighbor fingerprints (<strong>476 bytes total</strong> vs. 14,436 bytes — <strong>96.7% smaller</strong>). Any client recomputes the top fingerprint in under 1 millisecond.</p>
+        </div>
+        <div class="slide-img">
+          <img src="assets/merkle_tree_certificates.jpg" alt="Architectural model of paired fingerprint tree certificates" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>O(log N) Proof Size Regardless of Fleet Size</span><span>Slide 5 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 6: SIX CORE DESIGN PATTERNS -->
+    <section class="slide" data-notes="Summarize the 6 reusable software design patterns that make the platform resilient against crashes, human errors, and sudden math breaks.">
+      <div>
+        <p class="kicker">05 • Six Reusable Engineering Design Patterns</p>
+        <h2>Software Patterns That Prevent <em>Outages &amp; Key Loss</em></h2>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="board-sand"><strong>1. Policy-Driven Swapping</strong><p style="margin:4px 0 0; font-size:14px;">All connections read active math from a central policy—never hardcoded—so emergency switches take seconds.</p></div>
+          <div class="board-sand"><strong>2. Write-Ahead Counter Lock</strong><p style="margin:4px 0 0; font-size:14px;">Saves the next counter number to disk and an outside counter <em>before</em> signing, stopping crash-rollback key reuse.</p></div>
+          <div class="board-sand"><strong>3. Isolated Test-Copy Editing</strong><p style="margin:4px 0 0; font-size:14px;">Copies code to a temporary folder, edits, tests, and signs the patch before a human approves any change.</p></div>
+          <div class="board-sand"><strong>4. Transparent Wire Wrapping</strong><p style="margin:4px 0 0; font-size:14px;">Upgrades live connections in front of bought vendor servers without touching their uneditable binaries.</p></div>
+          <div class="board-sand"><strong>5. Fingerprint-Linked Logs</strong><p style="margin:4px 0 0; font-size:14px;">Each log row stores the 32-byte fingerprint of the previous row so silent tampering breaks the entire chain.</p></div>
+          <div class="board-sand"><strong>6. Multi-Person Approval (2-of-3)</strong><p style="margin:4px 0 0; font-size:14px;">Requires two independent signers using two unrelated math families before changing emergency rules.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Defensive Architecture Patterns</span><span>Slide 6 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 7: LIVE NETWORK PACKET FLOW -->
+    <section class="slide" data-notes="Show how a real connection travels through the Read-Only Listener, Zero-Code Wrapper, and Dual-Method Handshake without dropping traffic.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">06 • Live Network Flow (End to End)</p>
+          <h2>Inspect, Wrap &amp; Protect Traffic <em>Without Editing Old Apps</em></h2>
+          <div class="svg-card">
+            <svg viewBox="0 0 430 190" width="100%" role="img" aria-label="Flow diagram from Browser to Read-Only Listener to Zero-Code Wrapper to Bought Vendor Server">
+              <g font-family="Inter Tight, sans-serif">
+                <rect x="10" y="14" width="115" height="44" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+                <text x="67" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="#211a16">User Phone</text>
+
+                <line x1="125" y1="36" x2="158" y2="36" stroke="#3a2e26" stroke-width="2" />
+                <rect x="158" y="14" width="122" height="44" rx="4" fill="#3a2e26" />
+                <text x="219" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e3b98f">ZERO-CODE</text>
+                <text x="219" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f3ede2">WRAPPER</text>
+
+                <line x1="280" y1="36" x2="312" y2="36" stroke="#3a2e26" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="312" y="14" width="108" height="44" rx="4" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.5" />
+                <text x="366" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#211a16">Vendor</text>
+                <text x="366" y="50" text-anchor="middle" font-size="11.5" fill="#54493f">Old Server</text>
+
+                <line x1="142" y1="36" x2="142" y2="110" stroke="#9a4a22" stroke-width="1.8" stroke-dasharray="4 3" />
+                <rect x="42" y="110" width="346" height="62" rx="5" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5" />
+                <text x="215" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#9a4a22">READ-ONLY NETWORK LISTENER (ZERO TRAFFIC EDIT)</text>
+                <text x="215" y="152" text-anchor="middle" font-size="12" fill="#211a16">Flags old math + 1,500 B packet-split risk &rarr; recommends wrap or patch</text>
+              </g>
+            </svg>
+          </div>
+          <p style="font-size:14.5px; margin:6px 0 0;">The wrapper negotiates <strong>two 32-byte secrets</strong> (old + new) on the outside, blocks forced fallbacks and repeated packets, and talks privately to the uneditable vendor server inside.</p>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hybrid_lock_bridge.jpg" alt="Architectural model of two independent encryption mechanisms combined in series" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Closing the 82% Internal Server Gap</span><span>Slide 7 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 8: KEY STORAGE, SPLIT-KEY RECOVERY & ARCHIVE RE-WRAPPING -->
+    <section class="slide" data-notes="Explain how stored medical and financial records are upgraded without taking databases offline, and how 3-of-5 split-key recovery removes single-person key risk.">
+      <div>
+        <p class="kicker">07 • Stored Data &amp; Key Recovery Architecture</p>
+        <h2>Re-Scrambling Archives Safely &amp; <em>3-of-5 Split-Key Recovery</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Zero-Downtime Batches</span>
+            <h3>Verified Re-Wrapping</h3>
+            <p style="font-size:14.5px;">Reads stored records in small batches, unscrambles under the old key, re-scrambles under dual-method keys, and verifies the 32-byte fingerprint before and after so zero bytes are lost.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">No Single Key Holder</span>
+            <h3>3-of-5 Split-Key Math</h3>
+            <p style="font-size:14.5px;">Splits the master vault key into 5 shares held by 5 human custodians. Any 3 shares rebuild the key; 2 stolen shares reveal mathematically zero bits.</p>
+          </div>
+          <div class="board-sand state-verified">
+            <span class="stamp stamp-solid">Tamper-Proof History</span>
+            <h3>Signed Audit Log</h3>
+            <p style="font-size:14.5px;">Every rotation and monthly emergency-switch run is appended to a fingerprint-linked SQLite log and exported as an offline-verifiable proof bundle.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Long-Lived Data Protection (10–50 Years)</span><span>Slide 8 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 9: AUTOMATED VERIFICATION PYRAMID -->
+    <section class="slide" data-notes="Show our 4-tier automated quality system: unit math proofs, live network/HTTP tests, 12-point live doctor, and 18-file plain-English & visual guard.">
+      <div>
+        <p class="kicker">08 • Continuous Verification Architecture</p>
+        <h2>Four Automated Safety Nets Running on <em>Every Single Change</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 205" width="100%" role="img" aria-label="Four-tier verification stack from 128 unit tests up to 18-file plain-English and visual guard">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="210" y="10" width="400" height="38" rx="4" fill="#3a2e26" />
+              <text x="410" y="34" font-size="13" font-weight="700" fill="#e3b98f">18-FILE PLAIN-ENGLISH, ZERO-GREEN &amp; LINK GUARD</text>
+
+              <rect x="150" y="58" width="520" height="38" rx="4" fill="#54493f" />
+              <text x="410" y="82" font-size="13" font-weight="700" fill="#fbf7f0">12-POINT LIVE SELF-TEST (python -m cryptoshield doctor)</text>
+
+              <rect x="90" y="106" width="640" height="38" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+              <text x="410" y="130" font-size="13" font-weight="700" fill="#211a16">LIVE NETWORK, COMPACT TREE SERVER, AUTO CODE UPDATER &amp; 5-VECTOR ATTACK TESTS</text>
+
+              <rect x="30" y="154" width="760" height="38" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
+              <text x="410" y="178" font-size="13" font-weight="700" fill="#211a16">128 AUTOMATED TESTS • EXACT BYTE COUNTS • CROSS-BACKEND &amp; EQUAL-TIMING CHECKS</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Provable Engineering Reliability</span><span>Slide 9 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 10: AGENT-READY REPOSITORY MAP -->
+    <section class="slide" data-notes="Close with the clean agent-ready repo structure documented in AGENTS.md and ARCHITECTURE.md so humans and AI coding agents can ship safely on Day 1.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">09 • Agent-Ready Repository Organization</p>
+          <h2>Organized for Humans &amp; <em>Coding Agents on Day One</em></h2>
+          <div class="board-sand" style="margin-bottom:10px;">
+            <strong><code>AGENTS.md</code> &amp; <code>ARCHITECTURE.md</code>:</strong> Plain-English map of every folder, exact verification commands, zero-green palette rules, and non-negotiable safety boundaries.
+          </div>
+          <div class="board-sand" style="margin-bottom:12px;">
+            <strong>Clean Folder Ownership:</strong> Separate folders for <em>Math Core</em>, <em>Network Wrappers</em>, <em>Code Scanners</em>, <em>Auto-Updaters</em>, <em>Key Vaults</em>, <em>Build Logs</em>, <em>Self-Tests</em>, <em>Academy</em>, and <em>Tests</em>—each independently testable.
+          </div>
+          <p style="font-size:15px; margin:0;"><strong>One-Command Full Check:</strong> <code>python -m cryptoshield doctor</code></p>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hero_dual_clock_vault.jpg" alt="Architectural model of the dual-method encrypted vault" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield 2027 • Architecture Deck</span><span>Slide 10 / 10</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer">
+    <div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div>
+    <div id="notes-text"></div>
+  </div>
+
+  <footer class="deck-bar">
+    <div>
+      <button class="ctrl-btn" id="deck-prev">&larr; Prev</button>
+      <button class="ctrl-btn" id="deck-next">Next &rarr;</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 10 • Use &larr; / &rarr; keys</div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1);
+      if (e.key === 'ArrowLeft') renderSlide(idx - 1);
+      if (e.key.toLowerCase() === 'n') toggleNotes();
+    });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() {
+      const open = document.getElementById('notes-drawer').classList.toggle('open');
+      btnNotes.setAttribute('aria-pressed', String(open));
+    }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => {
+      const tech = document.body.classList.toggle('mode-tech');
+      btnLang.setAttribute('aria-pressed', String(tech));
+      btnLang.textContent = tech ? 'Technical codes' : 'Plain words';
+    });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+      btnTheme.setAttribute('aria-pressed', String(!dark));
+      btnTheme.textContent = dark ? 'Dark paper' : 'Cream paper';
+    });
+    renderSlide(0);
+  </script>
+</body>
+</html>
