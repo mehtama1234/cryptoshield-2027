@@ -9,9 +9,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN groupadd -r cs27 && useradd -r -g cs27 -u 10001 cs27
 
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md AGENTS.md ARCHITECTURE.md ./
 COPY cryptoshield ./cryptoshield
+COPY academy ./academy
 COPY web ./web
+COPY docs ./docs
 COPY sample_enterprise_repo ./sample_enterprise_repo
 
 RUN chown -R cs27:cs27 /app

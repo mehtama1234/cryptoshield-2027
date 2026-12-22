@@ -20,6 +20,8 @@ This repository is organized so both human engineers and automated coding agents
   - `architecture-deck.html` (10-slide architecture, data structures & design patterns deck)
   - `coffee-cream.css` (shared Sense-to-Silicon × Coffee & Cream tokens)
   - `assets/*.jpg` (6 bespoke 2.5D architectural illustrations)
+* `docs/` — Plain-English strategy, 2026 research/28-company guide, and 2027–2031 investor & community roadmap (`north-star.md`, `market-and-research-2026.md`, `outlook-2027-2031-investor-community.md`).
+* `examples/generated-reports/` — Sample generated audit outputs (readiness report, signed certificate, HTML dossier, CBOM, SARIF, SLSA, unified diff patch).
 * `web/index.html` — Coffee & Cream 16-tab interactive engineering workbench.
 * `tests/` — 128+ automated tests (including `test_academy_deliverables.py` guarding zero jargon, zero green, zero broken links, and zero undefined CSS variables).
 

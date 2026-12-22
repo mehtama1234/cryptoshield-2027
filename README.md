@@ -8,12 +8,13 @@ Built in response to Microsoft's December 18, 2026 announcement moving its criti
 
 ## Start Here (Plain-English Guides, Zero Assumed Background)
 
-* **Full First-Principles Whitepaper (Markdown):** [academy/WHITEPAPER-FIRST-PRINCIPLES-2027.md](academy/WHITEPAPER-FIRST-PRINCIPLES-2027.md)
-* **Editorial HTML Whitepaper (with custom charts, diagrams & 2.5D art):** `academy/whitepaper.html`
-* **Interactive 6-Module Course (with calculators & simulators):** `academy/course.html`
-* **12-Slide Conference Deck (arrow keys + `N` for speaker notes):** `academy/deck.html`
-* **2026 Research & 28-Company Market Guide:** [PQC-SOTA-AND-STARTUPS-ATLAS-2026.md](PQC-SOTA-AND-STARTUPS-ATLAS-2026.md)
-* **End-to-End Architecture Plan:** [NORTH-STAR-2027.md](NORTH-STAR-2027.md)
+* **Start Here Web Landing Page (Live 5-Part Demo):** `academy/index.html` (`http://127.0.0.1:8727/academy/`)
+* **Full First-Principles Whitepaper (Markdown & HTML):** [academy/WHITEPAPER-FIRST-PRINCIPLES-2027.md](academy/WHITEPAPER-FIRST-PRINCIPLES-2027.md) • `academy/whitepaper.html`
+* **Interactive 6-Module Course (with calculators & live checker):** `academy/course.html`
+* **Three Distributable Slide Decks:** `academy/deck.html` (14-slide Keynote) • `academy/investor-deck.html` (10-slide Investor & Buyer Pitch) • `academy/architecture-deck.html` (10-slide System Architecture)
+* **System Architecture & Agent Guide:** [ARCHITECTURE.md](ARCHITECTURE.md) • [AGENTS.md](AGENTS.md) • [SECURITY.md](SECURITY.md) • [CONTRIBUTING.md](CONTRIBUTING.md)
+* **Strategy, Market & 2027–2031 Guides:** [docs/north-star.md](docs/north-star.md) • [docs/market-and-research-2026.md](docs/market-and-research-2026.md) • [docs/outlook-2027-2031-investor-community.md](docs/outlook-2027-2031-investor-community.md)
+* **Sample Generated Audit Reports:** `examples/generated-reports/`
 
 ## What This Platform Does (In Plain Words)
 

@@ -122,12 +122,13 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
     for repo_md in (
         "README.md",
         "ARCHITECTURE.md",
-        "NORTH-STAR-2027.md",
-        "PQC-SOTA-AND-STARTUPS-ATLAS-2026.md",
-        "FUTURE-2027-2031-INVESTOR-AND-COMMUNITY.md",
-        "EXECUTIVE-2027-REPORT.md",
-        "CERTIFICATION-2027.md",
-        "PR-MIGRATION-2027.md",
+        "SECURITY.md",
+        "docs/north-star.md",
+        "docs/market-and-research-2026.md",
+        "docs/outlook-2027-2031-investor-community.md",
+        "examples/generated-reports/executive-readiness-report.md",
+        "examples/generated-reports/certification-2027.md",
+        "examples/generated-reports/pr-migration-summary.md",
     ):
         p = repo_root / repo_md
         if p.is_file():
