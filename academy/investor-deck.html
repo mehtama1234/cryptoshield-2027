@@ -10,6 +10,15 @@
     .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
     .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 36px 46px; box-shadow: 0 10px 30px rgba(43,38,34,0.08); overflow-y: auto; }
     .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
     .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
     .slide h2 { font-size: 31px; margin: 4px 0 12px; letter-spacing: -0.015em; }
     .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
@@ -18,10 +27,10 @@
     .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
     .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
     .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--rust); width: 10%; transition: width 0.25s ease; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 10%; transition: width 0.25s ease; }
     .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
     .notes-drawer.open { display: block; }
-    .big-stat { font-family: var(--font-display); font-size: 38px; font-weight: 600; color: var(--rust); line-height: 1.05; }
+    .big-stat { font-family: var(--font-display); font-size: 38px; font-weight: 400; color: var(--espresso); line-height: 1.05; }
     .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 12px 0; }
     @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } .slide h1 { font-size: 30px; } .slide h2 { font-size: 24px; } }
     @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
@@ -50,7 +59,7 @@
 
   <main class="deck-stage">
     <!-- SLIDE 1: COVER -->
-    <section class="slide active" data-notes="Open clearly: December 31, 2027 is a hard operational cutoff for internet encryption, and CryptoShield 2027 is the first end-to-end platform that finds old locks, fixes them automatically, and proves ongoing survival.">
+    <section class="slide slide-espresso active" data-notes="Open clearly: December 31, 2027 is a hard operational cutoff for internet encryption, and CryptoShield 2027 is the first end-to-end platform that finds old locks, fixes them automatically, and proves ongoing survival.">
       <div class="slide-split">
         <div>
           <p class="kicker">Investor, Buyer &amp; Community Deck • December 2026</p>

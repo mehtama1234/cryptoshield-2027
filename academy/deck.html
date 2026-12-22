@@ -10,6 +10,15 @@
     .deck-stage { height: calc(100vh - 50px - 48px); display: flex; align-items: center; justify-content: center; padding: 20px 32px; }
     .slide { display: none; width: 100%; max-width: 1180px; height: 100%; max-height: 680px; background: var(--card); border: 1.5px solid var(--rule-strong); border-radius: 8px; padding: 38px 46px; position: relative; overflow-y: auto; box-shadow: 0 10px 32px rgba(43, 38, 34, 0.08); }
     .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
     .slide h1 { font-size: 44px; margin: 8px 0 14px; letter-spacing: -0.02em; }
     .slide h2 { font-size: 32px; margin: 4px 0 12px; letter-spacing: -0.015em; }
     .slide-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; align-items: center; flex: 1; }
@@ -18,10 +27,10 @@
     .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
     .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
     .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--rust); width: 8.3%; transition: width 0.25s ease; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 8.3%; transition: width 0.25s ease; }
     .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
     .notes-drawer.open { display: block; }
-    .big-stat { font-family: var(--font-display); font-size: 42px; font-weight: 600; color: var(--rust); line-height: 1.05; }
+    .big-stat { font-family: var(--font-display); font-size: 42px; font-weight: 400; color: var(--espresso); line-height: 1.05; }
     .bullet-list { padding-left: 20px; margin: 10px 0; }
     .bullet-list li { margin-bottom: 10px; font-size: 16.5px; }
     .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 16px 18px; margin: 12px 0; }
@@ -51,7 +60,7 @@
 
   <main class="deck-stage">
     <!-- SLIDE 1: TITLE -->
-    <section class="slide active" data-notes="Open with zero jargon: anyone in the room—executive, doctor, or engineer—will leave understanding literally what computers compute and why December 2027 matters.">
+    <section class="slide slide-espresso active" data-notes="Open with zero jargon: anyone in the room—executive, doctor, or engineer—will leave understanding literally what computers compute and why December 2027 matters.">
       <div class="slide-split">
         <div>
           <p class="kicker">Conference Keynote • Zero Assumed Background • December 2026</p>
