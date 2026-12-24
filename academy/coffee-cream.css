@@ -51,6 +51,12 @@
 
 * { box-sizing: border-box; }
 
+/* Diagrams keep their text at 14px or more (tools/house_style/svg_text_floor.py sets a minimum width on each).
+   On a narrow screen a diagram scrolls sideways inside its own box; the page never does. */
+.cs-svg-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+svg.cs-wide-svg { display: block; }
+sup, sub { font-size: max(14px, 0.75em); }
+
 /* Form controls use the page's label face, never the browser's default. */
 button, select, input, textarea { font-family: var(--font-label); }
 
@@ -214,7 +220,7 @@ h2 em {
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.88em;
+  font-size: max(14px, 0.88em);
   background: var(--sand);
   padding: 1px 5px;
   border-radius: 3px;
@@ -422,3 +428,14 @@ body.mode-tech .tech-text { display: inline; }
   body { background: #fff; color: #111; }
   .board { break-inside: avoid; border-color: #333; }
 }
+
+/* Diagram captions and part cards (kept as HTML so text stays 14px+ and wraps) */
+.cs-svg-caption { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--muted); margin: 10px 0 0; }
+.cs-part-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.cs-part-cards li { background: var(--card); border: 1.5px solid var(--espresso); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.cs-part-cards li.is-focus { border: 2px solid var(--rust); }
+.cs-pc-num { font-family: var(--font-label); font-size: 14px; font-weight: 700; color: var(--rust); letter-spacing: 0.04em; }
+.cs-pc-title { font-family: var(--font-display); font-size: 15px; line-height: 1.25; color: var(--ink); }
+.cs-pc-desc { font-family: var(--font-body); font-size: 14px; line-height: 1.45; color: var(--muted); flex: 1; }
+.cs-pc-stat { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--rust); }
+@media (min-width: 761px) { .cs-part-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

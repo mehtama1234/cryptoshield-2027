@@ -34,6 +34,9 @@ body.cs-kit .hk-appbar :focus-visible{outline:2px solid var(--on-bar)}
 /* App bar buttons on the dark bar */
 .cs-barbtn{display:inline-flex;align-items:center;min-height:var(--hit);min-width:var(--hit);padding:0 var(--s15);border:1px solid var(--bar-line);border-radius:6px;background:transparent;color:var(--on-bar);font:400 var(--t-label)/1 var(--font-ui);cursor:pointer;white-space:nowrap}
 .cs-barbtn[aria-pressed=true]{background:var(--on-bar);color:var(--bar)}
+/* Mid widths: the links scroll inside the bar rather than pushing the page sideways */
+.hk-appbar__nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+@media (max-width:1180px){.hk-appbar__brand span{display:none}}
 @media (max-width:420px){.hk-appbar__brand b{font-size:var(--t-body)}.cs-barbtn{padding:0 var(--s1)}}
 
 /* Board pieces used here */

@@ -6,36 +6,36 @@
   <title>First-Principles Course — How Internet Encryption Works and Why It Changes by 2027</title>
   <link rel="stylesheet" href="coffee-cream.css" />
   <style>
-    .course-shell { display: grid; grid-template-columns: 270px 1fr; max-width: 1320px; margin: 0 auto; min-height: calc(100vh - 50px); }
+    .course-shell { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; min-height: calc(100vh - 50px); }
     .rail { background: var(--sand); border-right: 1px solid var(--rule-strong); padding: 20px 16px; position: sticky; top: 50px; height: calc(100vh - 50px); overflow-y: auto; }
-    .rail h3 { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+    .rail h3 { font-family: var(--font-label); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
     .mod-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 5px; padding: 10px 12px; margin-bottom: 6px; cursor: pointer; color: var(--ink); font-family: var(--font-body); font-size: 14.5px; display: block; }
     .mod-btn:hover { background: var(--card); border-color: var(--rule); }
     .mod-btn.active { background: var(--card); border: 1.5px solid var(--espresso); border-left: 4px solid var(--rust); }
-    .mod-btn small { display: block; font-family: var(--font-label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin-bottom: 2px; }
+    .mod-btn small { display: block; font-family: var(--font-label); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin-bottom: 2px; }
     .stage { padding: 28px 36px 64px; max-width: 960px; }
-    .step-strip { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .step-strip { font-family: var(--font-label); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
     .module-panel { display: none; }
     .module-panel.active { display: block; }
     .module-panel h1 { font-size: 36px; margin: 4px 0 12px; }
     .lead { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
     .lever-box { background: var(--sand); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 18px; margin: 18px 0; }
     .lever-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 10px; }
-    .lever-row label { font-family: var(--font-label); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; min-width: 210px; }
+    .lever-row label { font-family: var(--font-label); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; min-width: 210px; }
     input[type="range"] { flex: 1; accent-color: var(--rust); min-width: 180px; }
     .sim-readout { font-family: var(--font-mono); font-size: 14px; padding: 12px 14px; background: var(--card); border-radius: 4px; margin-top: 10px; }
     .worked-box { background: var(--sand); border: 1.5px solid var(--espresso); border-radius: 6px; padding: 16px 18px; margin: 16px 0; }
-    .worked-box .w-title { font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+    .worked-box .w-title { font-family: var(--font-label); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
     .icon-row { display: flex; align-items: flex-start; gap: 12px; }
     .icon-badge { flex-shrink: 0; width: 38px; height: 38px; border: 1.5px solid var(--espresso); border-radius: 5px; display: flex; align-items: center; justify-content: center; background: var(--paper); }
     .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule-strong); }
-    .nav-footer button { font-family: var(--font-label); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 18px; border-radius: 4px; cursor: pointer; min-height: 44px; }
+    .nav-footer button { font-family: var(--font-label); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 18px; border-radius: 4px; cursor: pointer; min-height: 44px; }
     .btn-next { background: var(--espresso); color: var(--card); border: 1px solid var(--espresso); }
     .btn-prev { background: var(--card); color: var(--espresso); border: 1px solid var(--rule-strong); }
     .quiz-opt { display: block; width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px; background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 4px; font-family: var(--font-body); font-size: 15px; cursor: pointer; min-height: 44px; color: var(--ink); }
     .quiz-opt:hover { background: var(--sand); }
     @media (max-width: 860px) {
-      .course-shell { grid-template-columns: 1fr; }
+      .course-shell { grid-template-columns: minmax(0, 1fr); }
       .rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule-strong); display: flex; overflow-x: auto; gap: 8px; padding: 12px; }
       .rail h3 { display: none; }
       .mod-btn { min-width: 190px; margin: 0; }
@@ -91,8 +91,8 @@
         <div class="worked-box">
           <p class="w-title">Check This 4-Step Pattern Yourself (3 × 5 = 15)</p>
           <p style="margin:0 0 10px; font-size:15px;">Today's bank encryption multiplies two 300-digit prime numbers into one 600-digit public number. Here is why quantum waves break it, shown with tiny product <strong>15</strong>:</p>
-          <svg viewBox="0 0 780 110" width="100%" role="img" aria-label="Powers of 2 divided by 15 leaving remainders 2, 4, 8, 1, repeating every 4 steps">
-            <g font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+          <div class="cs-svg-scroll"><svg style="min-width:780px" class="cs-wide-svg" viewBox="0 0 780 110" width="100%" role="img" aria-label="Powers of 2 divided by 15 leaving remainders 2, 4, 8, 1, repeating every 4 steps">
+            <g font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle">
               <rect x="10" y="12" width="120" height="52" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
               <text x="70" y="34" fill="#5a5047">2¹ ÷ 15</text><text x="70" y="54" font-weight="700" fill="#9a4a22">rem = 2</text>
               <rect x="155" y="12" width="120" height="52" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
@@ -105,7 +105,7 @@
               <text x="677" y="34" fill="#9a4a22" font-weight="700">2⁵ ÷ 15 → rem = 2</text><text x="677" y="54" fill="#9a4a22">REPEATS EVERY 4</text>
             </g>
             <text x="10" y="92" font-family="Source Serif 4, serif" font-size="14" fill="#2b2622">Repeat length = 4 → divide by 2 (= 2) → 2² − 1 = 3 and 2² + 1 = 5 → exact secret prime numbers 3 and 5.</text>
-          </svg>
+          </svg></div>
         </div>
 
         <div class="board">
@@ -323,7 +323,7 @@
           <p class="kicker">Interactive Live Tester</p>
           <h3>Paste Any Server Config or Code Snippet to Check Readiness</h3>
           <p style="font-size:15px;">Paste a short server config or encryption snippet below (when served locally via <code>python -m cryptoshield serve</code>) to scan it live for older encryption.</p>
-          <textarea id="snippet-input" rows="4" style="width:100%; font-family:var(--font-mono); font-size:13px; padding:10px; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:4px;">ssl_protocols TLSv1.2;
+          <textarea id="snippet-input" rows="4" style="width:100%; font-family:var(--font-mono); font-size: 14px; padding:10px; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:4px;">ssl_protocols TLSv1.2;
 ssl_ecdh_curve prime256v1;</textarea>
           <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
             <button class="ctrl-btn" id="btn-check-snippet" type="button">Check Snippet Live</button>
