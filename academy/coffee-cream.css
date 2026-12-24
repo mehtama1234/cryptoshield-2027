@@ -1,4 +1,4 @@
-/* CryptoShield 2027 Academy — Sense-to-Silicon × Coffee & Cream Editorial Design System
+/* CryptoShield 2027 Academy — Coffee & Cream Editorial Design System
  * Primarily Coffee (#3a2e26 / #211a16), Cream (#f3ede2 / #fbf7f0), Sand (#ece4d5), and Warm Oat (#e3b98f).
  * Rust (#9a4a22) reserved very occasionally for critical/conflict emphasis only. Zero green anywhere.
  */
@@ -180,7 +180,7 @@ html, body {
   margin: 28px 0;
 }
 
-/* Typography — Sense-to-Silicon weight-400 Fraunces + Inter Tight restraint */
+/* Typography — drawing-set weight-400 Fraunces + Inter Tight restraint */
 h1, h2, h3 {
   font-family: var(--font-display);
   color: var(--ink);
