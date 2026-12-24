@@ -11,14 +11,14 @@ This repository is organized so both human engineers and automated coding agents
 * `cryptoshield/supplychain/` — Signed software-build logs (`attest.py`) and crash-safe numbered device-software signing (`stateful_lms.py`).
 * `cryptoshield/audit/` — 5-test attack checks (`adversarial.py`), 6-step emergency switch drill (`wargame.py`), scheduled continuous readiness proof (`continuous_assurance.py`), Coffee & Cream printable dossier (`html_report.py`), and 12-point live self-test (`doctor.py`).
 * `cryptoshield/cli.py`, `cryptoshield/server.py`, `cryptoshield/openapi.py` — Command-line runner, HTTP server (`49` documented endpoints), and OpenAPI 3.1 schema.
-* `academy/` — Sense-to-Silicon × Coffee & Cream zero-background web suite:
+* `academy/` — Coffee & Cream zero-background web suite:
   - `index.html` (Start Here Landing Page + live 5-part backend console)
   - `course.html` (6-module interactive course)
   - `whitepaper.html` (printable Steps 0–6 editorial whitepaper)
   - `deck.html` (14-slide conference keynote deck)
   - `investor-deck.html` (10-slide investor, buyer & community deck)
   - `architecture-deck.html` (10-slide architecture, data structures & design patterns deck)
-  - `coffee-cream.css` (shared Sense-to-Silicon × Coffee & Cream tokens)
+  - `coffee-cream.css` (shared Coffee & Cream tokens)
   - `assets/*.jpg` (6 bespoke 2.5D architectural illustrations)
   - `house-kit/` (the house design kit, MIT, copied from the shared kit: tokens, components, drawing styles, served fonts)
   - `house-style.css` (this repo's layer on the kit: Coffee & Cream light palette, page layout; written partly by the build script)
