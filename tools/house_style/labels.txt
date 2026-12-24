@@ -1,7 +1,13 @@
-# Evidence labels for CryptoShield 2027 figures (proposed 2026-12-24; waiting for the owner to approve).
-# Measured here: this repository's own code produced the number when it was run.
-# Illustrative: a drawing of how parts fit together; not a measurement.
+# Evidence labels for CryptoShield 2027 figures: the five agreed labels, plus "Illustrative" for drawings only.
+# Measured: this repository's own code produced the number when it was run.
+# Simulated: produced by a simulation, not by the real system.
+# Planning estimate: a figure used for planning; not measured.
 # Assumed: a value the page states but nobody here measured.
-Measured here
-Illustrative
+# Not known: nobody has the number yet.
+# Illustrative: a drawing of how parts fit together; never a number. Drawings only.
+Measured
+Simulated
+Planning estimate
 Assumed
+Not known
+Illustrative
