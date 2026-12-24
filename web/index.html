@@ -4,122 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CryptoShield 2027 — PQC & Crypto-Agility Workbench</title>
-  <style>
-    :root {
-      --bg: #f3ede2;
-      --panel: #fbf7f0;
-      --panel-2: #ece4d5;
-      --border: #c9bba8;
-      --text: #2b2622;
-      --muted: #5a5047;
-      --accent: #9a4a22;
-      --ok: #3a2e26;
-      --warn: #8b5a2b;
-      --danger: #9a4a22;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: Georgia, 'Source Serif 4', serif;
-      --ui: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
-      line-height: 1.55;
-    }
-    header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 18px 28px; background: var(--panel); border-bottom: 1.5px solid var(--border);
-    }
-    .brand h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; color: var(--text); }
-    .brand p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
-    .header-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--ui); }
-    .pill {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
-    }
-    .pill.ok { border-color: #3a2e26; background: #3a2e26; color: #fbf7f0; }
-    .pill.warn { border-color: #8b5a2b; background: #ece4d5; color: #5c3a1a; }
-    .pill.danger { border-color: #9a4a22; background: #f6e7df; color: #9a4a22; }
-    main { max-width: 1220px; margin: 24px auto; padding: 0 20px 48px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; font-family: var(--ui); }
-    .tab-btn {
-      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px;
-    }
-    .tab-btn.active { background: #3a2e26; color: #fbf7f0; border-color: #3a2e26; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
-      padding: 20px; margin-bottom: 18px;
-    }
-    .card h2 { margin: 0 0 8px; font-size: 19px; color: var(--text); }
-    .card p.sub { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-    .stat {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 14px;
-    }
-    .stat .label { font-family: var(--ui); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-    .stat .value { font-size: 26px; font-weight: 700; margin-top: 4px; color: #3a2e26; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-    input[type="text"], select, textarea {
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 6px; padding: 9px 12px; font-size: 13px; font-family: var(--ui);
-    }
-    input[type="text"], textarea { flex: 1; min-width: 220px; }
-    button.primary {
-      background: #3a2e26; color: #fbf7f0; border: none; border-radius: 6px;
-      padding: 9px 16px; font-weight: 700; font-size: 13px; font-family: var(--ui); cursor: pointer;
-    }
-    button.secondary {
-      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 6px; padding: 9px 14px; font-weight: 600; font-size: 13px; font-family: var(--ui); cursor: pointer;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-family: var(--ui); color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
-    code, pre { font-family: var(--mono); font-size: 12px; }
-    pre {
-      background: #2b2622; color: #f3ede2; border: 1px solid #3a2e26; border-radius: 6px;
-      padding: 14px; overflow-x: auto; max-height: 320px;
-    }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-family: var(--ui); font-size: 11px; font-weight: 700; }
-    .badge.CRITICAL, .badge.COMPROMISED { background: #f6e7df; color: #9a4a22; border: 1px solid #9a4a22; }
-    .badge.HIGH { background: #ece4d5; color: #7a4b1f; border: 1px solid #8b5a2b; }
-    .badge.INFO, .badge.SURVIVED { background: #3a2e26; color: #fbf7f0; }
-  </style>
+  <link rel="icon" href="/academy/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/academy/house-kit/fonts.css" />
+  <link rel="stylesheet" href="/academy/house-kit/tokens.css" />
+  <link rel="stylesheet" href="/academy/house-kit/components.css" />
+  <link rel="stylesheet" href="/academy/house-kit/drawkit/drawkit.css" />
+  <link rel="stylesheet" href="/academy/house-kit/premium.css" />
+  <link rel="stylesheet" href="/academy/house-style.css" />
+  <link rel="stylesheet" href="/academy/workbench.css" />
+  <script src="/academy/house-kit/premium.js"></script>
 </head>
-<body>
-  <header>
-    <div class="brand">
-      <h1>CryptoShield 2027</h1>
-      <p>Hybrid Post-Quantum Cryptography, CycloneDX CBOM &amp; AI-Break Crypto-Agility Workbench</p>
-    </div>
-    <div class="header-meta">
-      <span class="pill warn" id="deadline-pill">Microsoft SFI Target: Dec 31, 2027</span>
-      <select id="policy-select" title="Active Crypto-Agility Policy"></select>
-      <span class="pill ok" id="policy-status">Hybrid PQC Active</span>
+<body class="cs-kit cs-wb">
+  <a class="hk-skip" href="#main">Skip to the workbench</a>
+  <header class="hk-appbar">
+    <a class="hk-appbar__brand" href="/"><b>CryptoShield 2027</b><span>Workbench</span></a>
+    <nav class="hk-appbar__nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Workbench</a>
+      <a href="/academy/index.html">Start Here</a>
+      <a href="/academy/course.html">Course</a>
+      <a href="/academy/whitepaper.html">Whitepaper</a>
+    </nav>
+    <div class="hk-appbar__end">
+      <button class="cs-barbtn" id="btn-theme" type="button" aria-pressed="false">Dark paper</button>
     </div>
   </header>
 
-  <main>
-    <div class="card" style="background: #f3ede2; color: #2b2622; border: 1px solid #c9bba8; margin-bottom: 18px;">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-        <div>
-          <strong style="font-size:15px; color:#9a4a22;">New here? Start in plain everyday words (zero background needed).</strong>
-          <p style="margin:4px 0 0; font-size:13.5px; color:#3a2e26;">
-            This workbench lets engineers run live encryption tests. For a step-by-step plain-English guide starting from bits, bytes, and simple arithmetic (<code>3 × 5 = 15</code>), open the Coffee &amp; Cream Academy.
-          </p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="/academy/index.html" style="padding:8px 14px; border-radius:6px; background:#9a4a22; color:#fbf7f0; text-decoration:none; font-size:12.5px; font-weight:700;">Start Here (Landing Page)</a>
-          <a href="/academy/course.html" style="padding:8px 14px; border-radius:6px; background:#3a2e26; color:#fbf7f0; text-decoration:none; font-size:12.5px; font-weight:700;">6-Module Course</a>
-          <a href="/academy/whitepaper.html" style="padding:8px 14px; border-radius:6px; background:#3a2e26; color:#fbf7f0; text-decoration:none; font-size:12.5px; font-weight:700;">Whitepaper</a>
-          <a href="/academy/deck.html" style="padding:8px 14px; border-radius:6px; background:#3a2e26; color:#fbf7f0; text-decoration:none; font-size:12.5px; font-weight:700;">14-Slide Deck</a>
-          <a href="/academy/investor-deck.html" style="padding:8px 14px; border-radius:6px; background:#9a4a22; color:#fbf7f0; text-decoration:none; font-size:12.5px; font-weight:700;">Investor Deck</a>
+  <div class="cs-wb-status" aria-label="Policy and deadline">
+    <span class="pill warn" id="deadline-pill">Microsoft SFI Target: Dec 31, 2027</span>
+    <label class="cs-wb-status__sel"><span class="hk-sr">Active Crypto-Agility Policy</span><select id="policy-select" title="Active Crypto-Agility Policy"></select></label>
+    <span class="pill ok" id="policy-status">Hybrid PQC Active</span>
+  </div>
+
+  <main id="main">
+    <section class="cs-wb-top" aria-labelledby="wb-h">
+      <div class="cs-wb-intro">
+        <p class="hk-kicker"><span>Engineering workbench</span><span>16 live tabs</span></p>
+        <h1 id="wb-h" class="hk-board__head">CryptoShield 2027 <em>workbench</em></h1>
+        <p class="cs-lede">Hybrid Post-Quantum Cryptography, CycloneDX CBOM &amp; AI-Break Crypto-Agility Workbench</p>
+        <aside class="hk-here">
+          <span class="hk-here__k">New here? Start in plain everyday words (zero background needed).</span>
+          <p>This workbench lets engineers run live encryption tests. For a step-by-step plain-English guide starting from bits, bytes, and simple arithmetic (<code>3 × 5 = 15</code>), open the Coffee &amp; Cream Academy.</p>
+        </aside>
+        <div class="cs-actions">
+          <a href="/academy/index.html" class="hk-btn">Start Here (Landing Page)</a>
+          <a href="/academy/course.html" class="hk-btn hk-btn--ghost">6-Module Course</a>
+          <a href="/academy/whitepaper.html" class="hk-btn hk-btn--ghost">Whitepaper</a>
+          <a href="/academy/deck.html" class="hk-btn hk-btn--ghost">14-Slide Deck</a>
+          <a href="/academy/investor-deck.html" class="hk-btn hk-btn--ghost">Investor Deck</a>
         </div>
       </div>
-    </div>
+      <div class="cs-wb-fig">
+        <h2 class="hk-panel__sub">Why compact server IDs matter <span>· connection size</span></h2>
+<!--HK:FIG:connection--><figure class="hk-figure cs-chart" aria-label="Connection size: 19,239 bytes with a three-file chain, 4,909 bytes with a compact server ID. The first burst holds 14,600 bytes."><div class="cs-chart__body"><div class="cs-bar"><p class="cs-bar__name"><b>With a three-file chain</b><span class="hk-mono">19,239 bytes</span></p><svg class="dk cs-bar__svg" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><rect class="cs-bar__track" x="0" y="6" width="1000" height="24"/><rect class="cs-bar__fill" x="0" y="6" width="1000.0" height="24"/><line class="cs-bar__limit" x1="758.9" y1="0" x2="758.9" y2="36"/></svg><p class="cs-bar__note">Over the first burst: the connection must wait for a reply.</p></div><div class="cs-bar"><p class="cs-bar__name"><b>With a compact server ID</b><span class="hk-mono">4,909 bytes</span></p><svg class="dk cs-bar__svg" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><rect class="cs-bar__track" x="0" y="6" width="1000" height="24"/><rect class="cs-bar__fill cs-bar__fill--focus" x="0" y="6" width="255.2" height="24"/><line class="cs-bar__limit" x1="758.9" y1="0" x2="758.9" y2="36"/></svg><p class="cs-bar__note">Inside the first burst; 74.5% smaller.</p></div><p class="cs-chart__key"><svg class="cs-chart__keyline" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/></svg>Dashed line: the first burst a new connection may send, 14,600 bytes.</p></div><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Both bars use one scale. The numbers come from running the code.</span><span class="hk-pill hk-label" data-hk-label>Measured here</span></figcaption></figure><!--/HK:FIG:connection-->
+      </div>
+    </section>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="cbom">1. CBOM &amp; 2027 Readiness</button>
@@ -432,6 +370,7 @@
       </div>
     </section>
   </main>
+  <footer class="cs-foot"><p>Figure 1 numbers come from running <code>compare_live_x509_vs_mtc_tls13()</code>; rebuild with <code>python tools/house_style/build.py</code>. Drawing kit: MIT licence (academy/house-kit/LICENSE).</p></footer>
 
   <script>
     let lastCbom = null;
@@ -589,7 +528,7 @@
         <div class="stat"><div class="label">Wire Traffic</div><div class="value">${data.total_wire_bytes} B</div></div>
         <div class="stat"><div class="label">HNDL Wiretap Result</div><div class="value"><span class="badge ${hndlClass}">${hndl.status}</span></div></div>
       `;
-      document.getElementById('tls-hndl-box').innerHTML = `<div class="stat"><div class="label">Passive Wiretapper Outcome (${hndl.oracle})</div><div style="font-size:13px;margin-top:6px;">${hndl.detail}${hndl.recovered_app_data ? '<br><code style="color:#fca5a5;">Recovered Wire Payload: ' + hndl.recovered_app_data + '</code>' : ''}</div></div>`;
+      document.getElementById('tls-hndl-box').innerHTML = `<div class="stat"><div class="label">Passive Wiretapper Outcome (${hndl.oracle})</div><div style="font-size:13px;margin-top:6px;">${hndl.detail}${hndl.recovered_app_data ? '<br><code>Recovered Wire Payload: ' + hndl.recovered_app_data + '</code>' : ''}</div></div>`;
       document.getElementById('tls-json').textContent = JSON.stringify(data, null, 2);
     });
 
@@ -846,6 +785,16 @@
     loadPolicies();
     runScan();
     loadKmsStatus();
+  </script>
+  <script>
+    (function () {
+      const root = document.documentElement, btn = document.getElementById('btn-theme');
+      const isDark = () => root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const show = () => { const d = isDark(); btn.setAttribute('aria-pressed', String(d)); btn.textContent = d ? 'Cream paper' : 'Dark paper'; };
+      show();
+      btn.addEventListener('click', () => { root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); show(); });
+    })();
   </script>
 </body>
 </html>

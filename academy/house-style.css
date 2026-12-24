@@ -1,0 +1,109 @@
+/* CryptoShield 2027 house-style layer, loaded after the house kit (academy/house-kit/, MIT, version in VERSION).
+   1. Light palette: the repo's own Coffee & Cream values (AGENTS.md rule 2), which are also the kit's src/tokens.css values.
+      Dark mode keeps the kit's dark tokens untouched (its selectors are more specific than this :root block).
+   2. Page layout for the pages built from the kit. Every value is a token; no raw colours outside :root, no raw font sizes.
+   Rust is for the one thing in focus on a page. No green anywhere. */
+
+:root{
+  --paper:#f3ede2;          /* page */
+  --card:#fbf7f0;           /* raised sheet */
+  --sand:#ece4d5;           /* quiet band */
+  --espresso:#3a2e26;       /* dark blocks */
+  --ink:#211a16;            /* text and edges */
+  --rust:#9a4a22;           /* the one thing in focus */
+  --bar:#3a2e26;            /* app bar */
+  --side:#ece4d5;           /* board side column */
+  --wax:#3a2e26;
+}
+
+/* Reset the older academy sheet where it reaches the kit pages */
+body.cs-kit{font:400 var(--t-read)/1.6 var(--font-read);background:var(--paper);color:var(--ink)}
+body.cs-kit h1,body.cs-kit h2,body.cs-kit h3{color:var(--ink);font-family:var(--font-display);font-weight:400}
+body.cs-kit h2{font-size:var(--t-h2)}
+body.cs-kit h3{font-size:var(--t-h3)}
+body.cs-kit h1 em,body.cs-kit h2 em{color:inherit;font-style:italic}
+body.cs-kit code{font:400 var(--t-label)/1.4 var(--font-mono);background:var(--sand);color:var(--ink);padding:1px var(--s0);border-radius:4px}
+body.cs-kit :focus-visible{outline:var(--ring);outline-offset:var(--ring-off)}
+body.cs-kit .hk-appbar :focus-visible{outline:2px solid var(--on-bar)}
+
+/* App bar buttons on the dark bar */
+.cs-barbtn{display:inline-flex;align-items:center;min-height:var(--hit);min-width:var(--hit);padding:0 var(--s15);border:1px solid var(--bar-line);border-radius:6px;background:transparent;color:var(--on-bar);font:400 var(--t-label)/1 var(--font-ui);cursor:pointer;white-space:nowrap}
+.cs-barbtn[aria-pressed=true]{background:var(--on-bar);color:var(--bar)}
+@media (max-width:420px){.hk-appbar__brand b{font-size:var(--t-body)}.cs-barbtn{padding:0 var(--s1)}}
+
+/* Board pieces used here */
+.cs-lede{font:400 var(--t-read)/1.6 var(--font-read);max-width:60ch;margin:0 0 var(--s2)}
+.cs-actions{display:flex;flex-wrap:wrap;gap:var(--s15);margin:var(--s1) 0 0}
+.cs-actions .hk-btn{text-decoration:none;border-radius:6px}
+.hk-btn{font:600 var(--t-body)/1 var(--font-ui);background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.hk-btn--ghost{background:transparent;color:var(--ink);border:1.25px solid var(--ink)}
+.cs-side-list .hk-rows a{font:600 var(--t-body)/1.35 var(--font-ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair-2);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:var(--hit)}
+.cs-side-list .hk-rows p{margin:0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute);max-width:none}
+.cs-side-list .hk-rows>li{grid-template-columns:auto minmax(0,1fr)}
+.hk-board__lead .hk-figure{margin:var(--s2) 0 0}
+
+/* Sections under the board */
+.cs-sections{max-width:1180px;margin:0 auto;padding:var(--s5) var(--s4) var(--s6);display:flex;flex-direction:column;gap:var(--s5)}
+.cs-sec{display:flex;flex-direction:column;gap:var(--s2)}
+.cs-sec>h2{margin:0}
+.cs-sec>p{margin:0}
+.cs-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s4);align-items:start}
+.cs-parts{margin:0;padding-left:var(--s3);font:400 var(--t-read)/1.6 var(--font-read)}
+.cs-parts li{margin-bottom:var(--s15)}
+
+/* Word helper */
+.cs-terms{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.cs-terms .term-pill{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s2);border:1.25px solid var(--hair-2);border-radius:999px;background:var(--card);color:var(--ink);font:500 var(--t-label)/1 var(--font-ui);cursor:pointer}
+.cs-terms .term-pill:hover{border-color:var(--ink)}
+.cs-terms .term-pill.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cs-answer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s2) var(--s3);font:400 var(--t-read)/1.6 var(--font-read)}
+
+/* Live console */
+.cs-console .hk-panel__acts{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.cs-console .hk-panel__acts .hk-btn{width:auto;flex:1 1 260px;justify-content:flex-start;text-align:left;padding:var(--s1) var(--s2);line-height:1.3}
+.cs-console .cs-answer{margin-top:var(--s2)}
+.cs-console [hidden]{display:none}
+
+/* Photo plates (the repo's own illustrations) */
+.cs-plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s2)}
+.cs-plate{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cs-plate img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.cs-plate figcaption{padding:var(--s15) var(--s2);font:400 var(--t-body)/1.5 var(--font-ui);color:var(--ink)}
+.cs-plate figcaption b{display:block;font:500 var(--t-label)/1.4 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--mute);margin-bottom:var(--s0)}
+.cs-plate--one{max-width:none}
+.cs-plate figcaption .hk-label{display:inline-flex;margin-top:var(--s1)}
+
+.cs-foot{border-top:1px solid var(--line);padding:var(--s3) var(--s4);font:400 var(--t-label)/1.5 var(--font-ui);color:var(--mute)}
+.cs-foot p{margin:0 auto;max-width:1180px}
+
+@media (max-width:980px){
+  .cs-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .cs-sections{padding:var(--s4) var(--gutter) var(--s5);gap:var(--s4)}
+  .cs-foot{padding:var(--s3) var(--gutter)}
+}
+
+/* Landing: words beside the drawing, so both are in the first screen at 1440 */
+.cs-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s4);align-items:start;margin-top:var(--s2)}
+.cs-hero .cs-lede{font-size:var(--t-body);line-height:1.6}
+.cs-hero .hk-board__lead .hk-stage{width:100%;min-width:0}
+.cs-hero .hk-board__lead .hk-figure{margin:0}
+@media (max-width:1180px){.cs-hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Connection-size chart: written by tools/house_style/build.py from cryptoshield/audit/house_figures.py. Do not edit by hand. */
+/*HK:FIGCSS*/
+.cs-chart{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s3)}
+.cs-chart__body{display:flex;flex-direction:column;gap:var(--s3)}
+.cs-bar__name{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1);margin:0 0 var(--s1);max-width:none;font:400 var(--t-body)/1.35 var(--font-ui)}
+.cs-bar__name b{font-weight:600}
+.cs-bar__svg{display:block;width:100%;height:36px;overflow:visible}
+.cs-bar__track{fill:var(--sand)}
+.cs-bar__fill{fill:var(--line-strong);stroke:var(--ink);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.cs-bar__fill--focus{fill:var(--rust-wash);stroke:var(--rust)}
+.cs-bar__limit,.cs-chart__keyline line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.cs-bar__note{margin:var(--s1) 0 0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute)}
+.cs-chart__key{display:flex;align-items:center;gap:var(--s1);margin:0;max-width:none;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute)}
+.cs-chart__keyline{width:24px;height:24px;flex:none}
+.cs-chart .hk-figplate{margin-top:var(--s3)}
+/*/HK:FIGCSS*/

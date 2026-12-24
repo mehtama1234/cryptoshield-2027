@@ -4,234 +4,181 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CryptoShield 2027 — Plain-English Guide, Course, Whitepaper &amp; Deck</title>
+  <meta name="description" content="Start here: how internet encryption works, why it must change by December 2027, and where to read more." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="coffee-cream.css" />
-  <style>
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; margin-bottom: 28px; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
-    .hero-title { font-family: var(--font-display); font-size: clamp(32px, 4.2vw, 46px); font-weight: 400; line-height: 1.08; margin: 10px 0 14px; }
-    .hero-title em { font-style: italic; color: var(--oat); font-weight: 400; }
-    .term-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-    .term-pill {
-      font-family: var(--font-label); font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase;
-      padding: 7px 14px; border: 1.5px solid var(--rule-strong); background: var(--card); color: var(--ink);
-      border-radius: 999px; cursor: pointer; font-weight: 600; transition: all 0.15s ease;
-    }
-    .term-pill:hover, .term-pill.active { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
-    .term-answer {
-      padding: 16px 18px; background: var(--sand); border-left: 3.5px solid var(--espresso);
-      border-radius: 0 4px 4px 0; font-size: 15.5px; line-height: 1.55; margin-top: 8px;
-    }
-    .path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 20px 0; }
-    .path-card {
-      background: var(--card); border: 1.5px solid var(--rule); border-top: 3px solid var(--espresso); border-radius: 6px; padding: 22px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    }
-    .path-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 6px 0 8px; }
-    .path-link {
-      display: inline-block; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.04em;
-      text-transform: uppercase; font-weight: 600; text-decoration: none;
-      padding: 10px 16px; border-radius: 6px; background: var(--espresso); color: var(--paper); text-align: center;
-      border: 1.5px solid var(--espresso);
-    }
-    .path-link.oat { background: var(--oat); color: var(--ink); border-color: var(--oat); }
-    .path-link.ghost { background: transparent; color: var(--paper); border-color: #c9b8a2; }
-    .path-link.rust { background: var(--rust); color: #fbf7f0; border-color: var(--rust); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
-    .plate-card { background: var(--card); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
-    .plate-card img { width: 100%; height: 175px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
-    .plate-card .plate-cap { padding: 12px 14px; font-size: 13.5px; line-height: 1.45; }
-    .plate-card .plate-num { font-family: var(--font-label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); font-weight: 700; display: block; margin-bottom: 4px; }
-  </style>
+  <link rel="stylesheet" href="house-kit/fonts.css" />
+  <link rel="stylesheet" href="house-kit/tokens.css" />
+  <link rel="stylesheet" href="house-kit/components.css" />
+  <link rel="stylesheet" href="house-kit/drawkit/drawkit.css" />
+  <link rel="stylesheet" href="house-kit/premium.css" />
+  <link rel="stylesheet" href="house-style.css" />
+  <script src="house-kit/premium.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-brand">
-      <strong>CryptoShield 2027</strong>
-      <span>Start Here • Zero Background</span>
-    </div>
-    <nav class="topbar-nav" aria-label="Main navigation">
-      <a href="index.html" class="active">Start Here</a>
+<body class="cs-kit">
+<!--HK:DEFS--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg><!--/HK:DEFS-->
+  <a class="hk-skip" href="#main">Skip to the page</a>
+
+  <header class="hk-appbar">
+    <a class="hk-appbar__brand" href="index.html"><b>CryptoShield 2027</b><span>Start here</span></a>
+    <nav class="hk-appbar__nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Start Here</a>
       <a href="course.html">Course</a>
       <a href="whitepaper.html">Whitepaper</a>
       <a href="deck.html">Keynote</a>
       <a href="investor-deck.html">Investor</a>
       <a href="architecture-deck.html">Architecture</a>
     </nav>
-    <div class="topbar-controls">
-      <button class="ctrl-btn" id="btn-lang" aria-pressed="false" title="Switch between everyday words and standard technical names">Plain words</button>
-      <button class="ctrl-btn" id="btn-theme" aria-pressed="false" title="Switch between warm cream paper and dark espresso paper">Dark paper</button>
+    <div class="hk-appbar__end">
+      <button class="cs-barbtn" id="btn-lang" type="button" aria-pressed="false" title="Switch between everyday words and standard technical names">Plain words</button>
+      <button class="cs-barbtn" id="btn-theme" type="button" aria-pressed="false" title="Switch between cream paper and dark paper">Dark paper</button>
     </div>
   </header>
 
-  <main class="page-wrap" style="max-width: 1120px;">
-    <!-- HERO — Sense-to-Silicon Dark Espresso Editorial Band -->
-    <section class="hero-espresso">
-      <div class="hero-grid" style="margin-bottom:0;">
-        <div>
-          <p class="kicker">Zero Background Assumed • Zero Analogies • Real Verified Numbers</p>
-          <h1 class="hero-title">How Internet Encryption Works—And Why It Must Change by <em>December 2027</em></h1>
-          <p class="lead" style="font-size: 17px; line-height: 1.55;">
-            Every bank transfer, medical record, and login crosses public Wi-Fi and fiber cables that outside machines can copy. In 2025–2026, two breakthroughs—a <strong>20-times drop</strong> in quantum-breaking requirements and <strong>AI-discovered math shortcuts</strong>—pushed Microsoft to move its upgrade deadline forward by two years to <strong>December 31, 2027</strong>.
+  <nav class="hk-where" aria-label="You are here">
+    <span class="hk-where__k">You are at</span>
+    <b class="hk-where__now">Start here <span>· page 1 of 6</span></b>
+    <ol class="hk-where__stops">
+      <li aria-current="step"><a href="index.html" aria-current="step"><span>1</span><span class="hk-sr">Start here, you are here</span></a></li>
+      <li><a href="course.html"><span>2</span><span class="hk-sr">Course</span></a></li>
+      <li><a href="whitepaper.html"><span>3</span><span class="hk-sr">Whitepaper</span></a></li>
+      <li><a href="deck.html"><span>4</span><span class="hk-sr">Keynote deck</span></a></li>
+      <li><a href="investor-deck.html"><span>5</span><span class="hk-sr">Investor deck</span></a></li>
+      <li><a href="architecture-deck.html"><span>6</span><span class="hk-sr">Architecture deck</span></a></li>
+    </ol>
+    <span class="hk-where__go">
+      <a href="course.html" rel="next" aria-label="On to the course">&rarr; <span>Course</span></a>
+    </span>
+  </nav>
+
+  <main id="main">
+    <div class="hk-board">
+      <div class="hk-board__body">
+        <section aria-labelledby="board-h">
+          <div class="hk-board__top">
+            <div>
+              <p class="hk-kicker"><span>Zero background assumed</span><span>Zero analogies</span><span>Real verified numbers</span></p>
+              <h1 id="board-h" class="hk-board__head">How Internet Encryption Works—And Why It Must Change by <em>December 2027</em></h1>
+            </div>
+          </div>
+          <div class="cs-hero">
+          <div class="cs-hero__text">
+          <p class="cs-lede">
+            Every bank transfer, medical record, and login crosses public Wi-Fi and fiber cables that outside machines can copy. In 2025–2026 came two breakthroughs: a <strong>20-times drop</strong> in quantum-breaking requirements and <strong>AI-discovered math shortcuts</strong>. They pushed Microsoft to move its upgrade deadline forward by two years, to <strong>December 31, 2027</strong>.
           </p>
-          <p style="font-size: 15.5px; margin-bottom: 20px;">
-            Everything on this site starts from <strong>Step 0</strong> (bits, bytes, servers, and simple arithmetic like <code>3 × 5 = 15</code> and <code>2x + 3y = 13</code>) so any reader—technical or not—can verify the math, understand the 2027 risk, and inspect the complete five-part solution.
+          <p class="cs-lede">
+            Everything on this site starts from <strong>Step 0</strong>: bits, bytes, servers, and simple arithmetic like <code>3 × 5 = 15</code> and <code>2x + 3y = 13</code>. So any reader, technical or not, can verify the math, understand the 2027 risk, and inspect the complete five-part solution.
           </p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="course.html" class="path-link oat">Start 6-Module Course &rarr;</a>
-            <a href="whitepaper.html" class="path-link ghost">Printable Whitepaper</a>
-            <a href="deck.html" class="path-link ghost">14-Slide Deck</a>
-            <a href="investor-deck.html" class="path-link ghost">Investor Pitch Deck</a>
+          <div class="cs-actions">
+            <a href="course.html" class="hk-btn">Start 6-Module Course &rarr;</a>
+            <a href="whitepaper.html" class="hk-btn hk-btn--ghost">Printable Whitepaper</a>
           </div>
-        </div>
-        <figure class="illus-frame" style="margin:0;">
-          <img src="assets/hero_dual_clock_vault.jpg" alt="Architectural model of a dual-method encrypted vault" />
-          <figcaption class="illus-caption">
-            <span>Upgrading from single-method math to two independent encryption methods before December 2027.</span>
-            <span>Bespoke 2.5D Plate</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+          </div>
+          <div class="hk-board__lead">
+<!--HK:FIG:landing--><figure class="hk-figure hk-drawn " data-hk-loupe data-hk-first><div class="hk-stage" style="--ar:1.451"><svg class="dk" viewBox="-319.92 -261.00 613.87 423.00" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The four layers of CryptoShield 2027, lifted apart. Each layer only talks to the layer below it."><title>The four layers of CryptoShield 2027, lifted apart. Each layer only talks to the layer below it.</title><polygon class="sh" points="0.0,21.0 129.9,96.0 26.0,156.0 -103.9,81.0"/><path class="dash" d="M-103.9 52.5L-103.9 -183.0"/><path class="dash" d="M26.0 127.5L26.0 -108.0"/><path class="dash" d="M129.9 67.5L129.9 -168.0"/><g data-sp="layer 1, three math families"><polygon class="ft e" points="0.0,-7.5 129.9,67.5 26.0,127.5 -103.9,52.5"/><polygon class="fl e" points="-103.9,60.0 26.0,135.0 26.0,127.5 -103.9,52.5"/><polygon class="fr e" points="129.9,75.0 26.0,135.0 26.0,127.5 129.9,67.5"/></g><g data-sp="layer 1, three math families"><polygon class="ft e" points="-52.0,19.5 -23.4,36.0 -49.4,51.0 -77.9,34.5"/><polygon class="fl e" points="-77.9,55.5 -49.4,72.0 -49.4,51.0 -77.9,34.5"/><polygon class="fr e" points="-23.4,57.0 -49.4,72.0 -49.4,51.0 -23.4,36.0"/></g><g data-sp="layer 1, three math families"><path class="ln" d="M-44.8 23.6L-70.8 38.6"/></g><g data-sp="layer 1, three math families"><path class="ln" d="M-37.7 27.8L-63.7 42.8"/></g><g data-sp="layer 1, three math families"><path class="ln" d="M-30.5 31.9L-56.5 46.9"/></g><g data-sp="layer 1, three math families"><polygon class="fr e" points="-27.5,57.8 -27.2,56.1 -26.6,54.5 -25.5,52.9 -24.0,51.5 -22.1,50.2 -19.9,49.2 -17.4,48.3 -14.8,47.7 -12.0,47.3 -9.1,47.1 -6.2,47.3 -3.4,47.7 -0.8,48.3 1.7,49.2 3.9,50.2 5.8,51.5 7.3,52.9 8.4,54.5 9.1,56.1 9.3,57.8 9.3,78.8 9.1,80.4 8.4,82.0 7.3,83.6 5.8,85.0 3.9,86.2 1.7,87.3 -0.8,88.2 -3.4,88.8 -6.2,89.2 -9.1,89.4 -12.0,89.2 -14.8,88.8 -17.4,88.2 -19.9,87.3 -22.1,86.2 -24.0,85.0 -25.5,83.6 -26.6,82.0 -27.2,80.4 -27.5,78.8"/><polygon class="ft e" points="3.9,65.2 1.7,66.3 -0.8,67.2 -3.4,67.8 -6.2,68.2 -9.1,68.4 -12.0,68.2 -14.8,67.8 -17.4,67.2 -19.9,66.3 -22.1,65.2 -24.0,64.0 -25.5,62.6 -26.6,61.0 -27.2,59.4 -27.5,57.8 -27.2,56.1 -26.6,54.5 -25.5,52.9 -24.0,51.5 -22.1,50.2 -19.9,49.2 -17.4,48.3 -14.8,47.7 -12.0,47.3 -9.1,47.1 -6.2,47.3 -3.4,47.7 -0.8,48.3 1.7,49.2 3.9,50.2 5.8,51.5 7.3,52.9 8.4,54.5 9.1,56.1 9.3,57.8 9.1,59.4 8.4,61.0 7.3,62.6 5.8,64.0"/><polygon class="ln" points="-1.9,61.9 -3.2,62.5 -4.5,62.9 -6.0,63.3 -7.5,63.5 -9.1,63.6 -10.7,63.5 -12.2,63.3 -13.7,62.9 -15.0,62.5 -16.2,61.9 -17.3,61.2 -18.1,60.4 -18.7,59.6 -19.1,58.7 -19.2,57.8 -19.1,56.8 -18.7,55.9 -18.1,55.1 -17.3,54.3 -16.2,53.6 -15.0,53.0 -13.7,52.6 -12.2,52.2 -10.7,52.0 -9.1,51.9 -7.5,52.0 -6.0,52.2 -4.5,52.6 -3.2,53.0 -1.9,53.6 -0.9,54.3 -0.1,55.1 0.5,55.9 0.9,56.8 1.0,57.8 0.9,58.7 0.5,59.6 -0.1,60.4 -0.9,61.2"/></g><g data-sp="layer 1, three math families"><polygon class="ft e" points="28.6,66.0 52.0,79.5 26.0,94.5 2.6,81.0"/><polygon class="fl e" points="2.6,102.0 26.0,115.5 26.0,94.5 2.6,81.0"/><polygon class="fr e" points="52.0,100.5 26.0,115.5 26.0,94.5 52.0,79.5"/></g><g data-sp="layer 1, three math families"><polygon class="fd" points="6.5,99.0 22.1,108.0 22.1,97.5 6.5,88.5"/></g><g data-sp="layer 2, two-method connections"><g class="focus"><polygon class="ft e" points="0.0,-88.5 129.9,-13.5 26.0,46.5 -103.9,-28.5"/><polygon class="fl e" points="-103.9,-21.0 26.0,54.0 26.0,46.5 -103.9,-28.5"/><polygon class="fr e" points="129.9,-6.0 26.0,54.0 26.0,46.5 129.9,-13.5"/></g></g><g data-sp="layer 2 parts"><polygon class="fr e" points="-64.4,-48.0 -64.1,-49.8 -63.4,-51.6 -62.2,-53.3 -60.5,-54.9 -58.5,-56.2 -56.0,-57.4 -53.3,-58.4 -50.4,-59.1 -47.3,-59.5 -44.2,-59.7 -41.0,-59.5 -37.9,-59.1 -35.0,-58.4 -32.3,-57.4 -29.9,-56.2 -27.8,-54.9 -26.2,-53.3 -24.9,-51.6 -24.2,-49.8 -24.0,-48.0 -24.0,-24.0 -24.2,-22.2 -24.9,-20.4 -26.2,-18.7 -27.8,-17.1 -29.9,-15.8 -32.3,-14.6 -35.0,-13.6 -37.9,-12.9 -41.0,-12.5 -44.2,-12.3 -47.3,-12.5 -50.4,-12.9 -53.3,-13.6 -56.0,-14.6 -58.5,-15.8 -60.5,-17.1 -62.2,-18.7 -63.4,-20.4 -64.1,-22.2 -64.4,-24.0"/><polygon class="ft e" points="-29.9,-39.8 -32.3,-38.6 -35.0,-37.6 -37.9,-36.9 -41.0,-36.5 -44.2,-36.3 -47.3,-36.5 -50.4,-36.9 -53.3,-37.6 -56.0,-38.6 -58.5,-39.8 -60.5,-41.1 -62.2,-42.7 -63.4,-44.4 -64.1,-46.2 -64.4,-48.0 -64.1,-49.8 -63.4,-51.6 -62.2,-53.3 -60.5,-54.9 -58.5,-56.2 -56.0,-57.4 -53.3,-58.4 -50.4,-59.1 -47.3,-59.5 -44.2,-59.7 -41.0,-59.5 -37.9,-59.1 -35.0,-58.4 -32.3,-57.4 -29.9,-56.2 -27.8,-54.9 -26.2,-53.3 -24.9,-51.6 -24.2,-49.8 -24.0,-48.0 -24.2,-46.2 -24.9,-44.4 -26.2,-42.7 -27.8,-41.1"/><polygon class="ln" points="-37.0,-43.9 -38.2,-43.3 -39.6,-42.8 -41.0,-42.5 -42.6,-42.2 -44.2,-42.2 -45.7,-42.2 -47.3,-42.5 -48.8,-42.8 -50.1,-43.3 -51.3,-43.9 -52.3,-44.6 -53.2,-45.4 -53.8,-46.2 -54.1,-47.1 -54.3,-48.0 -54.1,-48.9 -53.8,-49.8 -53.2,-50.6 -52.3,-51.4 -51.3,-52.1 -50.1,-52.7 -48.8,-53.2 -47.3,-53.5 -45.7,-53.8 -44.2,-53.8 -42.6,-53.8 -41.0,-53.5 -39.6,-53.2 -38.2,-52.7 -37.0,-52.1 -36.0,-51.4 -35.2,-50.6 -34.6,-49.8 -34.2,-48.9 -34.1,-48.0 -34.2,-47.1 -34.6,-46.2 -35.2,-45.4 -36.0,-44.6"/></g><g data-sp="layer 2 parts"><polygon class="ft e" points="-26.0,-34.5 7.8,-15.0 0.0,-10.5 -33.8,-30.0"/><polygon class="fl e" points="-33.8,-22.5 0.0,-3.0 0.0,-10.5 -33.8,-30.0"/><polygon class="fr e" points="7.8,-7.5 0.0,-3.0 0.0,-10.5 7.8,-15.0"/></g><g data-sp="layer 2 parts"><polygon class="fr e" points="-2.0,-12.0 -1.8,-13.8 -1.0,-15.6 0.2,-17.3 1.8,-18.9 3.9,-20.2 6.3,-21.4 9.0,-22.4 11.9,-23.1 15.0,-23.5 18.2,-23.7 21.4,-23.5 24.4,-23.1 27.4,-22.4 30.1,-21.4 32.5,-20.2 34.5,-18.9 36.2,-17.3 37.4,-15.6 38.1,-13.8 38.4,-12.0 38.4,12.0 38.1,13.8 37.4,15.6 36.2,17.3 34.5,18.9 32.5,20.2 30.1,21.4 27.4,22.4 24.4,23.1 21.4,23.5 18.2,23.7 15.0,23.5 11.9,23.1 9.0,22.4 6.3,21.4 3.9,20.2 1.8,18.9 0.2,17.3 -1.0,15.6 -1.8,13.8 -2.0,12.0"/><polygon class="ft e" points="32.5,-3.8 30.1,-2.6 27.4,-1.6 24.4,-0.9 21.3,-0.5 18.2,-0.3 15.0,-0.5 11.9,-0.9 9.0,-1.6 6.3,-2.6 3.9,-3.8 1.8,-5.1 0.2,-6.7 -1.0,-8.4 -1.8,-10.2 -2.0,-12.0 -1.8,-13.8 -1.0,-15.6 0.2,-17.3 1.8,-18.9 3.9,-20.2 6.3,-21.4 9.0,-22.4 11.9,-23.1 15.0,-23.5 18.2,-23.7 21.3,-23.5 24.4,-23.1 27.4,-22.4 30.1,-21.4 32.5,-20.2 34.5,-18.9 36.2,-17.3 37.4,-15.6 38.1,-13.8 38.4,-12.0 38.1,-10.2 37.4,-8.4 36.2,-6.7 34.5,-5.1"/><polygon class="ln" points="25.3,-7.9 24.1,-7.3 22.8,-6.8 21.3,-6.5 19.8,-6.2 18.2,-6.2 16.6,-6.2 15.1,-6.5 13.6,-6.8 12.2,-7.3 11.0,-7.9 10.0,-8.6 9.2,-9.4 8.6,-10.2 8.2,-11.1 8.1,-12.0 8.2,-12.9 8.6,-13.8 9.2,-14.6 10.0,-15.4 11.0,-16.1 12.2,-16.7 13.6,-17.2 15.1,-17.5 16.6,-17.8 18.2,-17.8 19.8,-17.8 21.3,-17.5 22.8,-17.2 24.1,-16.7 25.3,-16.1 26.4,-15.4 27.2,-14.6 27.8,-13.8 28.2,-12.9 28.3,-12.0 28.2,-11.1 27.8,-10.2 27.2,-9.4 26.4,-8.6"/></g><g data-sp="layer 3, scan, repair and prove"><polygon class="ft e" points="0.0,-169.5 129.9,-94.5 26.0,-34.5 -103.9,-109.5"/><polygon class="fl e" points="-103.9,-102.0 26.0,-27.0 26.0,-34.5 -103.9,-109.5"/><polygon class="fr e" points="129.9,-87.0 26.0,-27.0 26.0,-34.5 129.9,-94.5"/></g><g data-sp="layer 3, scan, repair and prove"><polygon class="ft e" points="-44.2,-150.0 2.6,-123.0 -31.2,-103.5 -77.9,-130.5"/><polygon class="fl e" points="-77.9,-106.5 -31.2,-79.5 -31.2,-103.5 -77.9,-130.5"/><polygon class="fr e" points="2.6,-99.0 -31.2,-79.5 -31.2,-103.5 2.6,-123.0"/></g><g data-sp="layer 3, scan, repair and prove"><polygon class="win" points="-3.9,-101.2 -24.7,-89.2 -24.7,-101.2 -3.9,-113.2"/></g><g data-sp="layer 3, scan, repair and prove"><polygon class="ft e" points="15.6,-90.3 57.2,-66.3 26.0,-48.3 -15.6,-72.3"/><polygon class="fl e" points="-15.6,-70.5 26.0,-46.5 26.0,-48.3 -15.6,-72.3"/><polygon class="fr e" points="57.2,-64.5 26.0,-46.5 26.0,-48.3 57.2,-66.3"/></g><g data-sp="layer 3, scan, repair and prove"><path class="ln" d="M14.3 -83.7L45.5 -65.7"/></g><g data-sp="layer 3, scan, repair and prove"><path class="ln" d="M6.5 -79.2L37.7 -61.2"/></g><g data-sp="layer 3, scan, repair and prove"><path class="ln" d="M-1.3 -74.7L18.2 -63.5"/></g><g data-sp="layer 4, pages and workbench"><polygon class="ft e" points="0.0,-250.5 129.9,-175.5 26.0,-115.5 -103.9,-190.5"/><polygon class="fl e" points="-103.9,-183.0 26.0,-108.0 26.0,-115.5 -103.9,-190.5"/><polygon class="fr e" points="129.9,-168.0 26.0,-108.0 26.0,-115.5 129.9,-175.5"/></g><g data-sp="layer 4, pages and workbench"><polygon class="ft e" points="-39.0,-255.0 39.0,-210.0 33.8,-207.0 -44.2,-252.0"/><polygon class="fl e" points="-44.2,-204.0 33.8,-159.0 33.8,-207.0 -44.2,-252.0"/><polygon class="fr e" points="39.0,-162.0 33.8,-159.0 33.8,-207.0 39.0,-210.0"/></g><g data-sp="layer 4, pages and workbench"><polygon class="win" points="-39.0,-207.0 28.6,-168.0 28.6,-204.0 -39.0,-243.0"/></g><g data-sp="layer 4, pages and workbench"><polygon class="ft e" points="28.6,-162.0 49.4,-150.0 23.4,-135.0 2.6,-147.0"/><polygon class="fl e" points="2.6,-135.0 23.4,-123.0 23.4,-135.0 2.6,-147.0"/><polygon class="fr e" points="49.4,-138.0 23.4,-123.0 23.4,-135.0 49.4,-150.0"/></g><path class="co-l" d="M77.9 -142.5L137.9 -148.5"/><circle class="co-d" cx="77.9" cy="-142.5" r="2.6"/><path class="co-l co-f" d="M77.9 19.5L137.9 25.5"/><circle class="co-d co-f" cx="77.9" cy="19.5" r="2.6"/><path class="co-l" d="M-103.9 -106.5L-163.9 -106.5"/><circle class="co-d" cx="-103.9" cy="-106.5" r="2.6"/><path class="co-l" d="M-103.9 55.5L-163.9 63.5"/><circle class="co-d" cx="-103.9" cy="55.5" r="2.6"/><path class="co-l" d="M52.0 -46.5L112.0 -46.5"/><circle class="co-d" cx="52.0" cy="-46.5" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="right" style="--x:74.59%;--y:26.60%"><span class="hk-co__k" aria-hidden="true">4</span><b>Pages and workbench</b><span class="hk-co__v">what you use</span></span><span class="hk-co" data-side="right" data-state="focus" style="--x:74.59%;--y:67.73%"><span class="hk-co__k" aria-hidden="true">2</span><b>Two-method connections</b><span class="hk-co__v">must change</span></span><span class="hk-co" data-side="left" style="--x:25.41%;--y:36.52%"><span class="hk-co__k" aria-hidden="true">3</span><b>Scan, repair, prove</b></span><span class="hk-co" data-side="left" style="--x:25.41%;--y:76.71%"><span class="hk-co__k" aria-hidden="true">1</span><b>Three math families</b><span class="hk-co__v">independent</span></span><span class="hk-co" data-side="right" data-state="notrun" style="--x:70.35%;--y:50.71%"><span class="hk-co__k" aria-hidden="true">D</span><b>Live demo</b><span class="hk-co__v">Not run here</span></span></div></div><ul class="hk-sr"><li>4: Pages and workbench, what you use</li><li>2: Two-method connections, must change</li><li>3: Scan, repair, prove</li><li>1: Three math families, independent</li><li>D: Live demo, Not run here</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Four layers; each talks only to the one below</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure><!--/HK:FIG:landing-->
+          </div>
+          </div>
+        </section>
 
-    <!-- ZERO-BACKGROUND INTERACTIVE WORD HELPER -->
-    <section class="board">
-      <p class="kicker">Step 0 • New to Computers or Security? Tap Any Word Below</p>
-      <h2>Eight Everyday Building Blocks—<em>Explained in One Sentence Each</em></h2>
-      <p style="font-size:15.5px; margin-bottom:10px;">Tap any button to see the exact physical meaning—no metaphors, no insider terms.</p>
-      <div class="term-pills" id="term-pills">
-        <button class="term-pill active" data-term="bit">Bit &amp; Byte</button>
-        <button class="term-pill" data-term="server">Server</button>
-        <button class="term-pill" data-term="packet">Packet (1,500 B)</button>
-        <button class="term-pill" data-term="firewall">Firewall</button>
-        <button class="term-pill" data-term="source">Source Code</button>
-        <button class="term-pill" data-term="cert">Digital Certificate</button>
-        <button class="term-pill" data-term="qbit">Quantum Bit</button>
-        <button class="term-pill" data-term="outer">Outer Traffic Server</button>
+        <dl class="hk-counts" aria-label="The key numbers on this page">
+          <div><dt>Upgrade deadline</dt><dd><b class="hk-fig">2027</b><span>December 31, moved forward by two years</span></dd></div>
+          <div><dt>Compact server ID</dt><dd><b class="hk-fig">476</b><span>bytes, against 14,436-byte chains</span></dd></div>
+          <div><dt>Solution</dt><dd><b class="hk-fig">5</b><span>practical parts, end to end</span></dd></div>
+          <div data-state="notrun" id="live-count"><dt>Live demo</dt><dd><b class="hk-fig">Not run</b><span>press a button below to run it</span></dd></div>
+        </dl>
       </div>
-      <div class="term-answer" id="term-answer">
-        <strong>Bit &amp; Byte:</strong> Everything in a computer is stored as <code>0</code>s and <code>1</code>s. One <code>0</code> or <code>1</code> is a <strong>bit</strong>; eight bits together make <strong>1 byte</strong> (enough to store one typed letter like <code>A</code>). A short text message takes about 100 bytes.
-      </div>
-    </section>
 
-    <!-- CHOOSE YOUR PATH -->
-    <section class="board">
-      <p class="kicker">Three Ways to Explore the Complete Guide</p>
-      <h2>Choose the Format That Fits Your <em>Role and Time</em></h2>
-      <div class="path-grid">
-        <div class="path-card">
-          <div>
-            <span class="stamp stamp-solid">Interactive • 15 Mins</span>
-            <h3>6-Module Guided Course</h3>
-            <p style="font-size:14.5px;">Walk step-by-step from bits and <code>3 × 5 = 15</code> through interactive secret-lifespan sliders, live failure tests, a mastery quiz, and a live pasted-settings readiness checker.</p>
+      <aside class="hk-board__side" aria-label="Choose a format">
+        <section class="hk-panel cs-side-list" aria-labelledby="paths-h">
+          <div class="hk-panel__head">
+            <p class="hk-kicker">Three ways to explore the complete guide</p>
           </div>
-          <a href="course.html" class="path-link rust">Open Course &rarr;</a>
-        </div>
-        <div class="path-card">
-          <div>
-            <span class="stamp stamp-solid">Deep Dive • Print to PDF</span>
-            <h3>Editorial Whitepaper</h3>
-            <p style="font-size:14.5px;">Full written reference from Step 0 to Step 5 with all 6 bespoke 2.5D illustrations, worked arithmetic, custom SVG charts, and the complete five-part platform architecture.</p>
-          </div>
-          <a href="whitepaper.html" class="path-link">Read Whitepaper &rarr;</a>
-        </div>
-        <div class="path-card">
-          <div>
-            <span class="stamp stamp-solid">Keynote • 14 Slides</span>
-            <h3>Conference Slide Deck</h3>
-            <p style="font-size:14.5px;">Presentation-ready 14-slide talk with arrow-key navigation, presenter notes drawer (press <code>N</code>), worked number visuals, and print-to-PDF slide export.</p>
-          </div>
-          <a href="deck.html" class="path-link">Launch Conference Deck &rarr;</a>
-        </div>
-        <div class="path-card">
-          <div>
-            <span class="stamp stamp-conflict">Marketing &amp; Pitch • 10 Slides</span>
-            <h3>Investor &amp; Buyer Deck</h3>
-            <p style="font-size:14.5px;">Distributable 10-slide pitch deck covering the 2027–2031 outlook, 82% server gap, 3-tier pricing model, open-source community flywheel, and live proof.</p>
-          </div>
-          <a href="investor-deck.html" class="path-link">Open Investor Deck &rarr;</a>
-        </div>
-        <div class="path-card">
-          <div>
-            <span class="stamp stamp-solid">System Design • 10 Slides</span>
-            <h3>Architecture &amp; Patterns Deck</h3>
-            <p style="font-size:14.5px;">Plain-English walkthrough of all four system layers, byte-level data structures, binary fingerprint trees, six engineering patterns, and live packet flows.</p>
-          </div>
-          <a href="architecture-deck.html" class="path-link">Open Architecture Deck &rarr;</a>
-        </div>
-      </div>
-    </section>
+          <h2 id="paths-h" class="hk-panel__title">Choose the format that fits your <em>role and time.</em></h2>
+          <ol class="hk-rows" aria-label="Formats">
+            <li><span class="hk-disc" aria-hidden="true">1</span><div><a href="course.html">6-Module Guided Course</a><p>Interactive, 15 minutes. Walk step-by-step from bits and <code>3 × 5 = 15</code> through secret-lifespan sliders, live failure tests, a mastery quiz, and a live pasted-settings readiness checker.</p></div></li>
+            <li><span class="hk-disc" aria-hidden="true">2</span><div><a href="whitepaper.html">Editorial Whitepaper</a><p>Deep dive, print to PDF. Full written reference from Step 0 to Step 5. It has all 6 bespoke 2.5D illustrations, worked arithmetic, custom SVG charts, and the complete five-part platform architecture.</p></div></li>
+            <li><span class="hk-disc" aria-hidden="true">3</span><div><a href="deck.html">Conference Slide Deck</a><p>Keynote, 14 slides. Arrow-key navigation, presenter notes drawer (press <code>N</code>), worked number visuals, and print-to-PDF slide export.</p></div></li>
+            <li><span class="hk-disc" aria-hidden="true">4</span><div><a href="investor-deck.html">Investor &amp; Buyer Deck</a><p>Marketing and pitch, 10 slides. The 2027–2031 outlook, 82% server gap, 3-tier pricing model, open-source community flywheel, and live proof.</p></div></li>
+            <li><span class="hk-disc" aria-hidden="true">5</span><div><a href="architecture-deck.html">Architecture &amp; Patterns Deck</a><p>System design, 10 slides. All four system layers, byte-level data structures, binary fingerprint trees, six engineering patterns, and live packet flows.</p></div></li>
+          </ol>
+        </section>
+      </aside>
+    </div>
 
-    <!-- FIVE-PART PLATFORM SUMMARY -->
-    <section class="board">
-      <p class="kicker">The Complete Solution • 127/127 Automated Checks Passing</p>
-      <h2>Five Practical Parts That Finish the <em>2027 Upgrade End to End</em></h2>
-      <div class="hero-grid" style="margin-top:16px; margin-bottom:0;">
-        <div>
-          <ol style="padding-left:20px; line-height:1.7; font-size:15.5px; margin:0;">
+    <div class="cs-sections">
+      <!-- ZERO-BACKGROUND INTERACTIVE WORD HELPER -->
+      <section class="cs-sec" aria-labelledby="terms-h">
+        <p class="hk-kicker"><span>Step 0</span><span>New to computers or security? Tap any word below</span></p>
+        <h2 id="terms-h">Eight Everyday Building Blocks—<em>Explained in One Sentence Each</em></h2>
+        <p>Tap any button to see the exact physical meaning—no metaphors, no insider terms.</p>
+        <div class="cs-terms" id="term-pills">
+          <button class="term-pill active" type="button" data-term="bit">Bit &amp; Byte</button>
+          <button class="term-pill" type="button" data-term="server">Server</button>
+          <button class="term-pill" type="button" data-term="packet">Packet (1,500 B)</button>
+          <button class="term-pill" type="button" data-term="firewall">Firewall</button>
+          <button class="term-pill" type="button" data-term="source">Source Code</button>
+          <button class="term-pill" type="button" data-term="cert">Digital Certificate</button>
+          <button class="term-pill" type="button" data-term="qbit">Quantum Bit</button>
+          <button class="term-pill" type="button" data-term="outer">Outer Traffic Server</button>
+        </div>
+        <div class="cs-answer" id="term-answer" aria-live="polite">
+          <strong>Bit &amp; Byte:</strong> Everything in a computer is stored as <code>0</code>s and <code>1</code>s. One <code>0</code> or <code>1</code> is a <strong>bit</strong>; eight bits together make <strong>1 byte</strong> (enough to store one typed letter like <code>A</code>). A short text message takes about 100 bytes.
+        </div>
+      </section>
+
+      <!-- FIVE-PART PLATFORM SUMMARY -->
+      <section class="cs-sec" aria-labelledby="parts-h">
+        <p class="hk-kicker"><span>The complete solution</span><span>127/127 automated checks passing</span></p>
+        <h2 id="parts-h">Five Practical Parts That Finish the <em>2027 Upgrade End to End</em></h2>
+        <div class="cs-two">
+          <ol class="cs-parts">
             <li><strong>Fast, Leak-Free Math Engine:</strong> Uses fast processor-ready code when installed and verifies equal timing on valid vs. tampered inputs.</li>
             <li><strong>Read-Only Network Listener:</strong> Quietly reads opening network messages untouched to spot un-upgraded vendor servers.</li>
             <li><strong>Automatic Code Updater:</strong> Copies code into a separate test folder, updates old encryption lines (<code>0/100 &rarr; 100/100</code>), and drafts a human-reviewable change.</li>
             <li><strong>Compact Server-ID Issuer:</strong> Replaces expiring internal server IDs automatically with 476-byte paired-fingerprint proofs (<strong>96.7% smaller</strong> than 14,436-byte chains).</li>
             <li><strong>Scheduled Emergency-Switch Proof:</strong> Runs monthly 6-step emergency tests and exports signed proof files that auditors and insurers can check offline.</li>
           </ol>
+          <figure class="cs-plate cs-plate--one">
+            <img src="assets/platform_five_pillars.jpg" alt="Architectural model of the five-part CryptoShield 2027 platform" loading="lazy" />
+            <figcaption><b>Plate 06 · Step 5</b>All five parts working together on one unified system. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
+          </figure>
         </div>
-        <figure class="illus-frame" style="margin:0;">
-          <img src="assets/platform_five_pillars.jpg" alt="Architectural model of the five-part CryptoShield 2027 platform" />
-          <figcaption class="illus-caption">
-            <span>All five parts working together on one unified system.</span>
-            <span>Bespoke 2.5D Plate</span>
-          </figcaption>
-        </figure>
-      </div>
 
-      <!-- LIVE BACKEND-CONNECTED INTERACTIVE CONSOLE -->
-      <div style="margin-top:22px; padding:20px; background:var(--sand); border:1.5px solid var(--rule-strong); border-radius:6px;">
-        <p class="kicker" style="margin-bottom:6px;">Live Backend Demo • Click Any Part to Run It Right Now</p>
-        <p style="font-size:14.5px; margin:0 0 12px;">Connected directly to the running CryptoShield 2027 server. Click any button to execute real math, live traffic inspection, automatic code updates, compact server-ID issuance, or a signed readiness certificate:</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="ctrl-btn" type="button" data-live="native">1. Run Fast-Math Timing Check</button>
-          <button class="ctrl-btn" type="button" data-live="sniff">2. Inspect Live Opening Message</button>
-          <button class="ctrl-btn" type="button" data-live="prbot">3. Run Auto Code Update (0 &rarr; 100)</button>
-          <button class="ctrl-btn" type="button" data-live="acme">4. Issue Compact Server ID (-96.7%)</button>
-          <button class="ctrl-btn" type="button" data-live="assure">5. Generate Signed Proof &amp; Badge</button>
-        </div>
-        <div id="live-demo-summary" class="term-answer" style="display:none; margin-top:12px;"></div>
-        <div id="live-demo-badge" style="margin-top:12px;"></div>
-      </div>
-    </section>
+        <!-- LIVE BACKEND-CONNECTED INTERACTIVE CONSOLE -->
+        <section class="hk-panel cs-console" aria-labelledby="live-h">
+          <div class="hk-panel__head"><p class="hk-kicker">Live backend demo</p></div>
+          <h3 id="live-h" class="hk-panel__sub">Click any part to run it right now</h3>
+          <p>Connected directly to the running CryptoShield 2027 server. Click any button to execute real math, live traffic inspection, automatic code updates, compact server-ID issuance, or a signed readiness certificate:</p>
+          <div class="hk-panel__acts">
+            <button class="hk-btn hk-btn--ghost" type="button" data-live="native">1. Run Fast-Math Timing Check</button>
+            <button class="hk-btn hk-btn--ghost" type="button" data-live="sniff">2. Inspect Live Opening Message</button>
+            <button class="hk-btn hk-btn--ghost" type="button" data-live="prbot">3. Run Auto Code Update (0 &rarr; 100)</button>
+            <button class="hk-btn hk-btn--ghost" type="button" data-live="acme">4. Issue Compact Server ID (-96.7%)</button>
+            <button class="hk-btn hk-btn--ghost" type="button" data-live="assure">5. Generate Signed Proof &amp; Badge</button>
+          </div>
+          <div class="hk-zone" id="live-demo-empty"><span><b>Not run.</b> No live check has run on this page yet.</span></div>
+          <div id="live-demo-summary" class="cs-answer" aria-live="polite" hidden></div>
+          <div id="live-demo-badge"></div>
+        </section>
+      </section>
 
-    <!-- GALLERY OF ALL 6 BESPOKE 2.5D PLATES -->
-    <section class="board">
-      <p class="kicker">Bespoke Visual Atlas • Coffee &amp; Cream Editorial Series</p>
-      <h2>Six Custom 2.5D Architectural Illustrations</h2>
-      <div class="gallery-grid">
-        <div class="plate-card">
-          <img src="assets/public_wire_exchange.jpg" alt="Public wire and private dials" />
-          <div class="plate-cap"><span class="plate-num">Plate 01 • Step 0</span>Public cables expose every byte; one-way math keeps the secret calculation inside each endpoint.</div>
+      <!-- GALLERY OF ALL 6 BESPOKE 2.5D PLATES -->
+      <section class="cs-sec" aria-labelledby="plates-h">
+        <p class="hk-kicker"><span>Bespoke visual atlas</span><span>Coffee &amp; Cream editorial series</span></p>
+        <h2 id="plates-h">Six Custom 2.5D Architectural Illustrations</h2>
+        <div class="cs-plates">
+          <figure class="cs-plate"><img src="assets/public_wire_exchange.jpg" alt="Public wire and private dials" loading="lazy" /><figcaption><b>Plate 01 · Step 0</b>Public cables expose every byte; one-way math keeps the secret calculation inside each endpoint. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>
+          <figure class="cs-plate"><img src="assets/hero_dual_clock_vault.jpg" alt="Dual-clock encrypted vault" loading="lazy" /><figcaption><b>Plate 02 · Step 1</b>Why 2025 quantum gains and 2026 AI shortcuts moved the upgrade cutoff to December 2027. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>
+          <figure class="cs-plate"><img src="assets/lattice_city_grid.jpg" alt="Noisy linear equations model" loading="lazy" /><figcaption><b>Plate 03 · Step 2</b>Adding tiny +1 / -1 errors across 768 simple sums defeats both school algebra and quantum waves. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>
+          <figure class="cs-plate"><img src="assets/merkle_tree_certificates.jpg" alt="Paired fingerprint tree certificates" loading="lazy" /><figcaption><b>Plate 04 · Step 3</b>Paired 32-byte fingerprint trees cut connection size from 19,239 bytes to 4,909 bytes (-74.5%). <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>
+          <figure class="cs-plate"><img src="assets/hybrid_lock_bridge.jpg" alt="Two independent secrets combined" loading="lazy" /><figcaption><b>Plate 05 · Step 4</b>Mixing two independent 32-byte secrets ensures breaking either method never exposes the key. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>
+          <figure class="cs-plate"><img src="assets/platform_five_pillars.jpg" alt="Five-part production platform" loading="lazy" /><figcaption><b>Plate 06 · Step 5</b>Five connected parts from fast leak-free math to scheduled emergency-switch proof. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>
         </div>
-        <div class="plate-card">
-          <img src="assets/hero_dual_clock_vault.jpg" alt="Dual-clock encrypted vault" />
-          <div class="plate-cap"><span class="plate-num">Plate 02 • Step 1</span>Why 2025 quantum gains and 2026 AI shortcuts moved the upgrade cutoff to December 2027.</div>
-        </div>
-        <div class="plate-card">
-          <img src="assets/lattice_city_grid.jpg" alt="Noisy linear equations model" />
-          <div class="plate-cap"><span class="plate-num">Plate 03 • Step 2</span>Adding tiny +1 / -1 errors across 768 simple sums defeats both school algebra and quantum waves.</div>
-        </div>
-        <div class="plate-card">
-          <img src="assets/merkle_tree_certificates.jpg" alt="Paired fingerprint tree certificates" />
-          <div class="plate-cap"><span class="plate-num">Plate 04 • Step 3</span>Paired 32-byte fingerprint trees cut connection size from 19,239 bytes to 4,909 bytes (-74.5%).</div>
-        </div>
-        <div class="plate-card">
-          <img src="assets/hybrid_lock_bridge.jpg" alt="Two independent secrets combined" />
-          <div class="plate-cap"><span class="plate-num">Plate 05 • Step 4</span>Mixing two independent 32-byte secrets ensures breaking either method never exposes the key.</div>
-        </div>
-        <div class="plate-card">
-          <img src="assets/platform_five_pillars.jpg" alt="Five-part production platform" />
-          <div class="plate-cap"><span class="plate-num">Plate 06 • Step 5</span>Five connected parts from fast leak-free math to scheduled emergency-switch proof.</div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
+
+  <footer class="cs-foot"><p>Figure 1 is a drawing of how the parts fit together; it is not a measurement. The drawing kit is MIT licensed (see house-kit/LICENSE).</p></footer>
 
   <script>
     const TERMS = {
@@ -258,20 +205,33 @@
       btnLang.setAttribute('aria-pressed', String(tech));
       btnLang.textContent = tech ? 'Technical codes' : 'Plain words';
     });
+    const root = document.documentElement;
     const btnTheme = document.getElementById('btn-theme');
+    const isDark = () => root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const showTheme = () => {
+      const dark = isDark();
+      btnTheme.setAttribute('aria-pressed', String(dark));
+      btnTheme.textContent = dark ? 'Cream paper' : 'Dark paper';
+    };
+    showTheme();
     btnTheme.addEventListener('click', () => {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
-      btnTheme.setAttribute('aria-pressed', String(!dark));
-      btnTheme.textContent = dark ? 'Dark paper' : 'Cream paper';
+      root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+      showTheme();
     });
 
     const liveSummary = document.getElementById('live-demo-summary');
     const liveBadge = document.getElementById('live-demo-badge');
+    const liveEmpty = document.getElementById('live-demo-empty');
     document.querySelectorAll('[data-live]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const mode = btn.dataset.live;
-        liveSummary.style.display = 'block';
+        liveSummary.hidden = false;
+        liveEmpty.hidden = true;
+        const cnt = document.getElementById('live-count');
+        cnt.removeAttribute('data-state');
+        cnt.querySelector('.hk-fig').textContent = 'Running';
+        cnt.querySelector('span').textContent = 'see the result below';
         liveBadge.innerHTML = '';
         liveSummary.innerHTML = 'Running live check against the CryptoShield 2027 backend...';
         try {
@@ -303,7 +263,12 @@
             liveSummary.innerHTML = `<strong>Scheduled Emergency Proof:</strong> Status <strong>${data.run.status}</strong> • Offline proof verified = <code>${data.bundle_verified}</code> • Tamper-proof log valid = <code>${data.ledger.valid}</code>.`;
             liveBadge.innerHTML = data.badge_svg;
           }
+          document.querySelector('#live-count .hk-fig').textContent = 'Ran';
         } catch (err) {
+          const cnt = document.getElementById('live-count');
+          cnt.setAttribute('data-state', 'notrun');
+          cnt.querySelector('.hk-fig').textContent = 'Not run';
+          cnt.querySelector('span').textContent = 'the local server is not running';
           liveSummary.innerHTML = 'Start the local server with <code>python -m cryptoshield serve --port 8727</code> to run live backend demos here.';
         }
       });
