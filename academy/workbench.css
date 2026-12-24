@@ -1,0 +1,71 @@
+/* Workbench page (web/index.html), on top of the house kit and house-style.css. Tokens only.
+   The older class names the page script writes (card, stat, pill, badge, primary, secondary) are restyled here,
+   so the script did not need to change. Rust is kept for the one focus bar in FIG. 1. */
+.cs-wb{--bg:var(--paper);--panel:var(--card);--panel-2:var(--sand);--border:var(--line);--text:var(--ink);--muted:var(--mute);--accent:var(--ink);--mono:var(--font-mono)}
+
+.cs-wb-status{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s15);padding:var(--s1) var(--s4);border-bottom:1px solid var(--line);background:var(--paper)}
+.cs-wb-status__sel{display:inline-flex;min-width:0;max-width:100%}
+.cs-wb main{max-width:1240px;margin:0 auto;padding:var(--s4) var(--s4) var(--s6)}
+
+.cs-wb-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:start;margin-bottom:var(--s4)}
+.cs-wb-intro{display:flex;flex-direction:column;gap:var(--s2)}
+.cs-wb-intro .hk-board__head{margin:0}
+.cs-wb-intro .cs-lede,.cs-wb-intro .hk-here{margin:0}
+.cs-wb-fig{display:flex;flex-direction:column;gap:var(--s15)}
+.cs-wb-fig .hk-panel__sub{margin:0}
+
+/* pills in the status strip: shape and words carry the state, never a colour */
+.cs-wb .pill{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s15);border:1.25px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:500 var(--t-label)/1.2 var(--font-ui)}
+.cs-wb .pill.ok{background:var(--ink);color:var(--paper)}
+.cs-wb .pill.warn{border-style:dashed}
+.cs-wb .pill.danger{border-style:double;border-width:3px}
+
+/* tabs */
+.cs-wb .tabs{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s3)}
+.cs-wb .tab-btn{min-height:var(--hit);padding:0 var(--s15);border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--mute);font:500 var(--t-label)/1.2 var(--font-ui);cursor:pointer;text-align:left}
+.cs-wb .tab-btn:hover{border-color:var(--ink);color:var(--ink)}
+.cs-wb .tab-btn.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cs-wb .tab-panel{display:none}
+.cs-wb .tab-panel.active{display:block}
+
+/* cards and figures from the script */
+.cs-wb .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s3);margin-bottom:var(--s3);box-shadow:var(--shadow-lift)}
+.cs-wb .card h2{margin:0 0 var(--s1);font:400 var(--t-panel)/1.2 var(--font-display)}
+.cs-wb .card h3{font:600 var(--t-body)/1.35 var(--font-ui)}
+.cs-wb .card p,.cs-wb .card .sub{max-width:none}
+.cs-wb .card p.sub{margin:0 0 var(--s2);font:400 var(--t-body)/1.5 var(--font-read);color:var(--mute)}
+.cs-wb .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s15)}
+.cs-wb .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--s2)}
+.cs-wb .stat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:var(--s15) var(--s2);min-width:0;overflow-wrap:anywhere}
+.cs-wb .stat .label{font:500 var(--t-label)/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cs-wb .stat .value{margin-top:var(--s0);font:400 var(--t-h3)/1.2 var(--font-display);color:var(--ink)}
+/* the script writes small inline sizes; hold every line at the 14px floor */
+.cs-wb [style*="font-size"]{font-size:var(--t-label)!important}
+.cs-wb [style*="color:var(--accent)"],.cs-wb [style*="color: var(--accent)"]{color:var(--ink)!important}
+.cs-wb .row{display:flex;flex-wrap:wrap;gap:var(--s15);align-items:center;margin-bottom:var(--s2)}
+.cs-wb .row label{display:inline-flex;align-items:center;gap:var(--s1);min-height:var(--hit)}
+.cs-wb input[type=text],.cs-wb select,.cs-wb textarea{min-height:var(--hit);max-width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;padding:var(--s1) var(--s15);font:400 var(--t-label)/1.4 var(--font-ui)}
+.cs-wb input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.cs-wb input[type=text],.cs-wb textarea{flex:1 1 220px;min-width:0}
+.cs-wb button.primary,.cs-wb button.secondary{min-height:var(--hit);padding:0 var(--s2);border-radius:6px;font:600 var(--t-label)/1.2 var(--font-ui);cursor:pointer}
+.cs-wb button.primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+.cs-wb button.secondary{background:transparent;color:var(--ink);border:1.25px solid var(--ink)}
+.cs-wb button[disabled]{border-style:dashed;color:var(--quiet);cursor:default}
+.cs-wb table{width:100%;border-collapse:collapse;font:400 var(--t-label)/1.45 var(--font-ui)}
+.cs-wb th,.cs-wb td{text-align:left;padding:var(--s1);border-bottom:1px solid var(--line);vertical-align:top}
+.cs-wb th{font:500 var(--t-label)/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cs-wb [style*="overflow-x"]{max-width:100%}
+.cs-wb code,.cs-wb pre{font-family:var(--font-mono);font-size:var(--t-label)}
+.cs-wb pre{background:var(--espresso);color:var(--on-dark);border-radius:8px;padding:var(--s2);overflow-x:auto;max-height:320px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* badges: a word, with the line style saying how serious; never a colour alone */
+.cs-wb .badge{display:inline-block;padding:1px var(--s1);border:1.25px solid var(--ink);border-radius:4px;font:600 var(--t-label)/1.4 var(--font-ui);color:var(--ink);background:var(--card)}
+.cs-wb .badge.CRITICAL,.cs-wb .badge.COMPROMISED{border-style:double;border-width:3px}
+.cs-wb .badge.HIGH{border-style:dashed}
+.cs-wb .badge.INFO,.cs-wb .badge.SURVIVED{background:var(--ink);color:var(--paper)}
+
+@media (max-width:980px){.cs-wb-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .cs-wb main{padding:var(--s3) var(--gutter) var(--s5)}
+  .cs-wb-status{padding:var(--s1) var(--gutter)}
+  .cs-wb .card{padding:var(--s2)}
+}

@@ -1,0 +1,7 @@
+# Evidence labels for CryptoShield 2027 figures (proposed 2026-12-24; waiting for the owner to approve).
+# Measured here: this repository's own code produced the number when it was run.
+# Illustrative: a drawing of how parts fit together; not a measurement.
+# Assumed: a value the page states but nobody here measured.
+Measured here
+Illustrative
+Assumed

@@ -1,0 +1,72 @@
+# Generated from BANNED_PLAIN_ENGLISH_TERMS in tests/test_academy_deliverables.py. Do not edit here.
+locksmith
+paint can
+lamp post
+postcard
+shredder
+skybridge
+doorway
+passport
+war-game
+fire drill
+kill-switch
+bleeding
+crown-jewel
+sci-fi
+hype
+mod 3329
+modulo
+polynomial
+gaussian
+syndrome
+preimage
+periodicity
+monotonic
+iw10
+mtu
+hndl
+paiq
+cbom
+sarif
+kms
+pki
+mtc
+cnsa
+ietf
+fips
+ml-kem
+ml-dsa
+slh-dsa
+hqc
+x25519
+sha3-256
+tls 1.3
+sidecar
+proxy
+stateless
+auto-probe
+passive tap
+diff proof
+refactoring
+webhook
+sandbox
+pull request
+pull-request
+pr bot
+regression
+c/rust
+assembly
+middleware
+firmware
+sdk
+constant-time
+symmetric
+elliptic
+hash-chained
+downgrade
+replay
+workload
+3-socket
+loopback
+sniffer
+speed bridge

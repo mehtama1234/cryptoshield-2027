@@ -2,80 +2,756 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>CryptoShield 2027 — Executive Readiness Dossier (CS27-CERT-20261221-045216)</title>
-  <style>
-    body { font-family: Georgia, 'Source Serif 4', serif; background: #f3ede2; color: #2b2622; margin: 0; padding: 32px; line-height: 1.55; }
-    .wrap { max-width: 980px; margin: 0 auto; background: #fbf7f0; border: 1.5px solid #c9bba8; border-radius: 8px; padding: 36px; box-shadow: 0 6px 24px rgba(58,46,38,0.08); }
-    h1 { margin: 0 0 6px; font-size: 28px; color: #2b2622; letter-spacing: -0.015em; }
-    .sub { color: #5a5047; margin: 0 0 18px; font-size: 14px; }
-    .plain-box { background: #ece4d5; border-left: 3.5px solid #9a4a22; padding: 14px 16px; border-radius: 0 4px 4px 0; margin-bottom: 24px; font-size: 14.5px; color: #3a2e26; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
-    .kpi { background: #ece4d5; border: 1px solid #c9bba8; border-radius: 6px; padding: 14px; }
-    .kpi .lbl { font-family: system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #5a5047; font-weight: 700; }
-    .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; color: #9a4a22; }
-    h2 { font-size: 19px; border-bottom: 2px solid #c9bba8; padding-bottom: 6px; margin-top: 28px; color: #3a2e26; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #ddd2c2; }
-    th { font-family: system-ui, sans-serif; color: #5a5047; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 4px; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
-    .badge.pass { background: #3a2e26; color: #fbf7f0; }
-    code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #ece4d5; color: #3a2e26; padding: 2px 5px; border-radius: 4px; }
-    footer { margin-top: 32px; font-size: 12.5px; color: #5a5047; border-top: 1.5px solid #c9bba8; padding-top: 14px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>CryptoShield 2027 — Executive Readiness Dossier (CS27-CERT-20261224-095629)</title>
+  <style>/* house-kit tokens.css: colour (light and dark), type, spacing, motion. Link this FIRST; everything else reads from it.
+   Palette: warm paper, a lighter card, espresso, ink, sand, and rust. No green anywhere (guards/token_guard.py fails on it).
+   Rust marks the ONE thing in focus on a page or drawing, and nothing else. Never use it as a status or result colour.
+   Fonts are NOT bundled. Each stack names a face, then safe fallbacks; self-host the faces you license, or accept the fallbacks. */
+
+:root{
+  /* ---- colour: light = warm paper ---- */
+  --paper:#f4ede1;          /* the page */
+  --card:#fbf8f2;           /* a raised sheet: cards, dialogs, figure plates */
+  --sand:#ece3d3;           /* a quiet band or ground */
+  --espresso:#2a1f19;       /* dark blocks, stamps, the rail */
+  --ink:#211a16;            /* text and edges */
+  --mute:#54493f;           /* secondary text */
+  --quiet:#6b5f54;          /* captions, notes (still 4.5:1 on paper) */
+  --line:#dccfba;           /* hairlines */
+  --line-strong:#b9a98f;    /* stronger rules, dark fills in drawings */
+  --rust:#9b4019;           /* the one thing in focus */
+  --rust-wash:#f6e9dc;      /* a pale ground for a rust hatch */
+  --on-dark:#f4ede1;        /* text on espresso */
+  --hair:color-mix(in srgb,var(--ink) 14%,transparent);
+  --hair-2:color-mix(in srgb,var(--ink) 28%,transparent);
+  --hatch-line:#7d7268;     /* "not known / not run" hatch */
+  --hatch-ground:#efe7da;
+  --face-top:#fbf8f2;--face-left:#ebe3d6;--face-right:#ddd3c4;   /* drawing face tones */
+  --shadow-sheet:0 1px 0 rgba(42,31,25,.05),0 24px 48px -26px rgba(42,31,25,.38);
+  --shadow-lift:0 1px 0 rgba(42,31,25,.06),0 6px 14px -8px rgba(42,31,25,.35);   /* v2: a callout label, a lens */
+  --bar:#2a1f19;            /* v2: the app bar: espresso */
+  --on-bar:#f4ede1;--on-bar-mute:#cdbfad;--bar-line:#4a3a30;
+  --side:#ece3d3;           /* v2: the board's right-hand column */
+  --wax:#2a1f19;            /* v2: a seal is pressed in espresso wax, never rust */
+  --hatch-w:1.25px;         /* v2: hatch line width (wider in dark so it survives on near-black) */
+  color-scheme:light;
+
+  /* ---- type ---- */
+  --font-display:"Source Serif 4","Iowan Old Style",Charter,"Bitstream Charter","Palatino Linotype",Georgia,serif;   /* headlines, answers, display figures */
+  --font-read:"Source Serif 4","Iowan Old Style",Charter,"Bitstream Charter",Georgia,serif;                         /* reading text */
+  --font-ui:Inter,"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;                                     /* labels, buttons, pills, rows */
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;           /* title blocks, scale ticks, part numbers */
+  /* one scale; nothing else sets a font size. rem, so the reader's setting still works */
+  --t-label:.875rem;        /* 14px: the smallest text; never go under it */
+  --t-body:1rem;            /* 16px: UI, notes, captions */
+  --t-read:1.125rem;        /* 18px: reading text */
+  --t-lede:1.3125rem;       /* 21px */
+  --t-h3:1.375rem;
+  --t-h2:clamp(1.625rem,1.2rem + 1.4vw,2.125rem);
+  --t-h1:clamp(2.125rem,1.4rem + 3vw,3.5rem);
+  --t-num:clamp(2.5rem,1.6rem + 4vw,4.5rem);   /* an answer numeral */
+  --t-board:clamp(1.875rem,1.15rem + 2.3vw,2.875rem);   /* v2: a board's headline (one line at 1440) */
+  --t-panel:clamp(1.5rem,1.2rem + .9vw,2rem);           /* v2: a card panel's title */
+  --t-display:clamp(2.5rem,1.9rem + 1.9vw,3.5rem);      /* v2: a display figure in a count row */
+  --track-kicker:.16em;                                 /* v2: letter spacing of mono capitals (kickers, count labels) */
+  --measure:62ch;
+
+  /* ---- spacing: an 8px scale, with a half step ---- */
+  --s0:4px;--s1:8px;--s15:12px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --gutter:16px;            /* the page's side gutter on a phone; never less */
+  --page-w:1040px;
+  --hit:44px;               /* minimum tap target, both ways */
+  --r:6px;
+  --bar-h:56px;             /* v2: the dark app bar */
+  --side-w:400px;           /* v2: a board's right-hand panel at desktop */
+
+  /* ---- focus ---- */
+  --ring:2px solid var(--ink);--ring-off:3px;
+
+  /* ---- motion: six named motions use these (see README, "Motion") ---- */
+  --t1:160ms;--t2:320ms;--t3:640ms;--t-press:80ms;
+  --ease:cubic-bezier(.16,1,.3,1);          /* arrive */
+  --ease-in:cubic-bezier(.7,0,.84,0);       /* leave, press */
+  --ease-pen:cubic-bezier(.45,0,.55,1);     /* a steady pen: drawing a line */
+  --stagger:40ms;
+}
+
+/* ---- dark = an instrument panel. Rust stays rust (a darker burnt orange, never coral): the same hue, lifted only enough to read on near-black.
+        Hatching gets a lighter, wider line so it stays visible on near-black. By the reader's system setting, unless the page pins light with data-theme=light;
+        or pinned dark with data-theme=dark. The two blocks below must stay identical. ---- */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --paper:#0f0b09;--card:#1a1411;--sand:#221a16;--espresso:#2a211b;--ink:#f1e6d6;--mute:#cdbfad;--quiet:#ab9d8b;
+  --line:#3b3029;--line-strong:#5a4a3e;--rust:#c8622f;--rust-wash:#33200f;--on-dark:#f1e6d6;
+  --hatch-line:#9a8d7e;--hatch-ground:#1f1813;--hatch-w:1.5px;
+  --face-top:#41362c;--face-left:#2e251e;--face-right:#1f1814;
+  --shadow-sheet:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px #000,0 30px 70px -30px rgba(0,0,0,.9);
+  --shadow-lift:0 0 0 1px #000,0 8px 18px -8px rgba(0,0,0,.8);
+  --bar:#060403;--on-bar:#f1e6d6;--on-bar-mute:#ab9d8b;--bar-line:#3b3029;--side:#15100d;--wax:#f1e6d6;
+  color-scheme:dark}}
+:root[data-theme=dark]{
+  --paper:#0f0b09;--card:#1a1411;--sand:#221a16;--espresso:#2a211b;--ink:#f1e6d6;--mute:#cdbfad;--quiet:#ab9d8b;
+  --line:#3b3029;--line-strong:#5a4a3e;--rust:#c8622f;--rust-wash:#33200f;--on-dark:#f1e6d6;
+  --hatch-line:#9a8d7e;--hatch-ground:#1f1813;--hatch-w:1.5px;
+  --face-top:#41362c;--face-left:#2e251e;--face-right:#1f1814;
+  --shadow-sheet:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px #000,0 30px 70px -30px rgba(0,0,0,.9);
+  --shadow-lift:0 0 0 1px #000,0 8px 18px -8px rgba(0,0,0,.8);
+  --bar:#060403;--on-bar:#f1e6d6;--on-bar-mute:#ab9d8b;--bar-line:#3b3029;--side:#15100d;--wax:#f1e6d6;
+  color-scheme:dark}
+
+/* ---- base: the page itself ---- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scrollbar-color:var(--hair-2) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-read)/1.6 var(--font-read);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:var(--ring);outline-offset:var(--ring-off)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;text-wrap:balance;margin:0 0 var(--s15)}
+h1{font-size:var(--t-h1);line-height:1.05}
+h2{font-size:var(--t-h2);line-height:1.15}
+h3{font-size:var(--t-h3);line-height:1.25}
+p{margin:0 0 var(--s2);text-wrap:pretty;max-width:var(--measure)}
+a{color:inherit;text-decoration-color:var(--hair-2);text-underline-offset:4px}
+a:hover{text-decoration-color:var(--ink)}
+img,svg{max-width:100%}
+
+/* ---- reduced motion: every last frame is the resting picture ---- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* house-kit components.css: generic, token-only components. Needs tokens.css first. Every class is prefixed hk-.
+   Each works without script (components.js only adds behaviour), in light and dark, at 390px with no sideways scroll,
+   with 44px targets and a visible focus ring. Rust appears only on .hk-focus things: the one thing in focus. */
+
+/* ---------- layout ---------- */
+.hk-wrap{max-width:var(--page-w);margin:0 auto;padding:0 var(--gutter)}
+.hk-section{padding-block:var(--s5) 0}
+.hk-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hk-skip{position:absolute;left:var(--gutter);top:-100px;background:var(--ink);color:var(--paper);padding:var(--s1) var(--s2);min-height:var(--hit);display:inline-flex;align-items:center;z-index:60}
+.hk-skip:focus{top:var(--s1)}
+.hk-eyebrow{font:500 var(--t-body)/1.4 var(--font-ui);letter-spacing:.01em;color:var(--quiet);margin:0 0 var(--s1)}
+.hk-lede{font-size:var(--t-lede);line-height:1.5;max-width:46ch}
+.hk-answer{font:300 var(--t-num)/.95 var(--font-display);letter-spacing:-.03em;margin:0}
+.hk-answer em{font-style:italic}
+
+/* ---------- bar and button ---------- */
+.hk-bar{display:flex;align-items:center;gap:var(--s2);padding-block:var(--s1);border-bottom:1px solid var(--line)}
+.hk-bar b{font:400 var(--t-lede) var(--font-display);margin-right:auto}
+.hk-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;min-width:var(--hit);padding:0 var(--s3);border-radius:0;
+  font:600 var(--t-body)/1.1 var(--font-ui);background:var(--ink);color:var(--paper);border:1.25px solid var(--ink);cursor:pointer;text-decoration:none;
+  box-shadow:0 2px 0 0 color-mix(in srgb,var(--ink) 40%,transparent);
+  transition:background var(--t1) var(--ease),box-shadow var(--t1) var(--ease),transform var(--t1) var(--ease)}
+.hk-btn:hover{background:color-mix(in srgb,var(--ink) 88%,var(--paper))}
+.hk-btn:active{transform:translateY(2px);box-shadow:none;transition-duration:var(--t-press);transition-timing-function:var(--ease-in)}
+.hk-btn--ghost{background:transparent;color:var(--ink);box-shadow:0 2px 0 0 var(--hair-2)}
+.hk-btn--ghost:hover{background:var(--sand)}
+.hk-btn[disabled],.hk-btn[aria-disabled=true]{cursor:default;background:transparent;color:var(--quiet);border:1.25px dashed var(--hair-2);box-shadow:none}
+.hk-icon-btn{min-width:var(--hit);padding:0 var(--s15)}
+
+/* ---------- pill and stamp ---------- */
+/* A pill is a small status or evidence label. Shape and words carry the meaning; colour never does alone. */
+.hk-pill{display:inline-flex;align-items:center;gap:var(--s0);padding:2px var(--s15);border:1px solid var(--hair-2);border-radius:999px;
+  font:500 var(--t-label)/1.6 var(--font-ui);letter-spacing:.01em;background:var(--card);color:var(--ink);white-space:nowrap}
+.hk-pill--notrun{border-style:dashed;background:var(--hatch-ground);color:var(--mute)}      /* not known / not run: dashed, never blank, never zero */
+.hk-pill--focus{border-color:var(--rust);color:var(--rust)}                                 /* the one thing in focus */
+.hk-pill-btn{display:inline-flex;align-items:center;min-height:var(--hit);min-width:var(--hit);background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.hk-pill-btn:hover .hk-pill{border-color:var(--ink)}
+/* A stamp is pressed once on something a reader has done or seen. Ink, never rust. */
+.hk-stamp{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 var(--s1);border:2px double var(--ink);border-radius:50%;
+  font:600 var(--t-label)/1 var(--font-ui);color:var(--ink);transform:rotate(-6deg);background:transparent}
+.hk-stamp--rect{border-radius:2px;letter-spacing:.06em;text-transform:uppercase;padding:var(--s0) var(--s15);height:auto}
+.hk-stamp.is-pressed{animation:hk-press var(--t1) var(--ease-in) both}
+@keyframes hk-press{from{transform:rotate(-6deg) scale(1.25);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+
+/* ---------- the unknown marker: a hatched dash and the word ---------- */
+.hk-unknown{display:inline-flex;align-items:center;gap:var(--s1);font-style:italic;color:var(--mute)}
+.hk-unknown::before{content:"";width:24px;height:10px;background:repeating-linear-gradient(135deg,var(--hatch-line) 0 1px,transparent 1px 5px),var(--hatch-ground);border:1px dashed var(--hair-2)}
+
+/* ---------- the fold (details) ---------- */
+.hk-fold{border-top:1px solid var(--line);margin:0}
+.hk-fold:last-of-type{border-bottom:1px solid var(--line)}
+.hk-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s1);min-height:var(--hit);padding:var(--s1) 0;
+  font:500 var(--t-body)/1.3 var(--font-ui);-webkit-tap-highlight-color:transparent}
+.hk-fold>summary::-webkit-details-marker{display:none}
+.hk-fold>summary::before{content:"[+";color:var(--quiet);transition:margin var(--t1) var(--ease)}
+.hk-fold>summary::after{content:"]";color:var(--quiet);margin-left:auto;transition:margin var(--t1) var(--ease)}
+.hk-fold[open]>summary::before{content:"[\2212"}
+.hk-fold>summary:hover::before{margin-right:2px}.hk-fold>summary:hover::after{margin-right:2px}
+.hk-fold>summary:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hair-2)}
+.hk-fold>summary:active{transform:translateY(1px)}
+.hk-fold__body{padding:0 0 var(--s2)}
+.hk-fold__body>:last-child{margin-bottom:0}
+
+/* ---------- the title block: DWG / REV / SCALE / STATUS ---------- */
+.hk-title-block{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:var(--s2) 0;border:1.25px solid var(--ink);background:var(--card);font-family:var(--font-mono)}
+.hk-title-block>div{padding:var(--s1) var(--s15);border-left:1px solid var(--ink);min-width:0}
+.hk-title-block>div:first-child{border-left:0}
+.hk-title-block dt{font-size:var(--t-label);letter-spacing:.08em;color:var(--quiet);margin:0}
+.hk-title-block dd{margin:0;font-size:var(--t-body);font-weight:500;overflow-wrap:anywhere}
+@media (max-width:620px){
+  .hk-title-block{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hk-title-block>div:nth-child(odd){border-left:0}
+  .hk-title-block>div:nth-child(n+3){border-top:1px solid var(--ink)}
+}
+
+/* ---------- figure: a drawing on a plate, with a caption ---------- */
+.hk-figure{margin:var(--s3) 0}
+.hk-plate{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:var(--s2);box-shadow:var(--shadow-sheet)}
+.hk-plate svg{display:block;width:100%;height:auto;max-height:340px}
+.hk-figure figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s15);margin-top:var(--s15);font:400 var(--t-body)/1.4 var(--font-ui);color:var(--mute)}
+.hk-figure figcaption b{font-family:var(--font-mono);font-weight:500;color:var(--ink);font-size:var(--t-label)}
+
+/* ---------- the "This section" note and the margin note ---------- */
+.hk-here{margin:var(--s3) 0;padding:var(--s15) var(--s2);background:var(--sand);border-top:3px double var(--ink);max-width:var(--measure)}
+.hk-here__k{display:block;font:600 var(--t-label)/1.4 var(--font-ui);letter-spacing:.02em;color:var(--ink);margin-bottom:var(--s0)}
+.hk-here p{margin:0;font:400 var(--t-body)/1.5 var(--font-ui);color:var(--mute)}
+.hk-prose{max-width:var(--measure);position:relative}
+.hk-prose::after{content:"";display:block;clear:both}
+.hk-margin{margin:var(--s2) 0;padding:var(--s1) 0 var(--s1) var(--s15);border-left:2px solid var(--line-strong);font:400 var(--t-body)/1.45 var(--font-ui);color:var(--mute)}
+.hk-margin b{color:var(--ink);font-weight:600}
+@media (min-width:1100px){
+  .hk-margin{float:right;clear:right;width:230px;margin:0 -270px var(--s2) var(--s2);padding-block:0}
+}
+
+/* ---------- the dialog ---------- */
+.hk-dialog{width:min(560px,calc(100vw - 2*var(--gutter)));max-height:calc(100dvh - 2*var(--gutter));padding:0;border:1.25px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);box-shadow:var(--shadow-sheet)}
+.hk-dialog::backdrop{background:color-mix(in srgb,var(--paper) 55%,black 45%);opacity:.6}
+.hk-dialog__head{display:flex;align-items:flex-start;gap:var(--s2);padding:var(--s2) var(--s3) var(--s1);border-bottom:1px solid var(--line)}
+.hk-dialog__head h2{font-size:var(--t-h3);margin:0;flex:1}
+.hk-dialog__head h2:focus{outline:none}
+.hk-dialog__body{padding:var(--s2) var(--s3) var(--s3);overflow:auto}
+.hk-dialog[open]{animation:hk-rise var(--t2) var(--ease) both}
+/* without script a trigger link (href="#id") shows the dialog's words in the page */
+.hk-dialog:target:not([open]){display:block;position:static;margin:var(--s3) auto;width:auto}
+@keyframes hk-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- the step rail: where you are in a short sequence ---------- */
+.hk-steps{display:flex;list-style:none;margin:var(--s3) 0;padding:0;gap:0;counter-reset:hk-step}
+.hk-steps>li{flex:1 1 0;min-width:0;position:relative;counter-increment:hk-step;padding:var(--s1) var(--s1) 0 0}
+.hk-steps>li::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid var(--hair-2)}
+.hk-steps a,.hk-steps .hk-steps__i{display:flex;flex-direction:column;gap:2px;min-height:var(--hit);text-decoration:none;padding:var(--s0) var(--s1) var(--s0) 0;color:var(--mute);font:400 var(--t-body)/1.25 var(--font-ui)}
+.hk-steps a::before,.hk-steps .hk-steps__i::before{content:counter(hk-step,decimal-leading-zero);font:500 var(--t-label)/1.2 var(--font-mono);color:var(--quiet)}
+.hk-steps li[data-state=here]::before{border-top:3px solid var(--ink)}
+.hk-steps li[data-state=here] a,.hk-steps li[data-state=here] .hk-steps__i{color:var(--ink);font-weight:600}
+.hk-steps li[data-state=done] a::after{content:"seen";font:500 var(--t-label)/1 var(--font-ui);color:var(--quiet)}
+@media (max-width:620px){
+  .hk-steps{flex-direction:column}
+  .hk-steps>li{padding-right:0}
+  .hk-steps a,.hk-steps .hk-steps__i{flex-direction:row;align-items:center;gap:var(--s15)}
+}
+
+/* ---------- the tour rail: a strip at the foot of the page, drawn like a drafting sheet's title strip ----------
+   Built by components.js from the sections marked data-hk-stop; with no script there is no rail (the page reads straight through). */
+.hk-tour{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--espresso);color:var(--on-dark);border-top:2px solid var(--ink);
+  padding:var(--s1) var(--gutter) calc(var(--s1) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:var(--s2);container-type:inline-size}
+.hk-tour[hidden]{display:none}
+.hk-tour__title{font:500 var(--t-label)/1.2 var(--font-mono);letter-spacing:.08em;border:1px solid var(--on-dark);padding:var(--s0) var(--s1);white-space:nowrap}
+.hk-tour__stops{display:flex;gap:var(--s0);list-style:none;margin:0;padding:0;flex:0 1 auto}
+.hk-tour__stops button{min-width:var(--hit);min-height:var(--hit);padding:0 var(--s1);background:transparent;color:var(--on-dark);border:1px solid color-mix(in srgb,var(--on-dark) 45%,transparent);
+  font:500 var(--t-label)/1 var(--font-mono);cursor:pointer;position:relative}
+.hk-tour__stops button[aria-current=step]{background:var(--on-dark);color:var(--espresso);border-color:var(--on-dark)}
+.hk-tour__stops button[data-seen]{border-color:var(--on-dark);border-width:2px}
+.hk-tour__stops button[data-seen]::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border:2px double currentColor;border-radius:50%}
+.hk-tour__now{flex:1 1 0;min-width:0;font:400 var(--t-body)/1.3 var(--font-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hk-tour__ctl{display:flex;gap:var(--s1);margin-left:auto}
+.hk-tour button.hk-tour__b{min-width:var(--hit);min-height:var(--hit);padding:0 var(--s15);background:transparent;color:var(--on-dark);border:1px solid var(--on-dark);font:600 var(--t-body)/1 var(--font-ui);cursor:pointer}
+.hk-tour button.hk-tour__b:hover{background:color-mix(in srgb,var(--on-dark) 14%,transparent)}
+.hk-tour button:focus-visible{outline:2px solid var(--on-dark);outline-offset:3px}
+.hk-tour button[disabled]{opacity:.5;cursor:default}
+html.hk-tour-on body{padding-bottom:calc(var(--hit) + var(--s3) + var(--s2))}
+@media (max-width:700px){
+  .hk-tour{gap:var(--s1)}
+  .hk-tour__title,.hk-tour__stops{display:none}
+  .hk-tour__now{order:2}
+  .hk-tour__ctl{display:contents}
+  .hk-tour [data-act=back]{order:1}.hk-tour [data-act=next]{order:3}.hk-tour [data-act=leave]{order:4}
+}
+.hk-start{display:none}
+html.hk-js .hk-start{display:inline-flex}
+
+/* ---------- motion: reveal on first sight, once; the resting picture is the unscripted one ---------- */
+html.hk-js.hk-motion .hk-reveal:not(.is-in){opacity:0;transform:translateY(8px)}
+html.hk-js.hk-motion .hk-reveal{transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease);transition-delay:calc(var(--i,0) * var(--stagger))}
+@media print{.hk-tour,.hk-start,.hk-bar button{display:none!important}.hk-dialog{display:none}}
+
+/* house-kit premium.css (v2): the board layout and the premium pieces. Needs tokens.css and components.css first.
+   Every class is prefixed hk-. Tokens only: no colour or font size is typed here. Each piece works without script
+   (premium.js only adds behaviour), in light and dark, at 390px with no sideways scroll, with 44px targets.
+   Rust is used in one place only: a callout or part marked as the one thing in focus (drawkit.css). Nothing here is rust. */
+
+/* ---------- shared small parts ---------- */
+.hk-kicker{margin:0;font:500 var(--t-label)/1.4 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--mute)}
+.hk-kicker>span+span::before{content:"\00b7";margin:0 .6em;color:var(--quiet)}
+.hk-flag{display:inline-flex;align-items:center;padding:var(--s0) var(--s15);border-radius:4px;background:var(--sand);color:var(--mute);font:400 var(--t-label)/1.5 var(--font-mono);white-space:nowrap}
+.hk-mono{font:400 var(--t-label)/1.5 var(--font-mono);color:var(--mute);letter-spacing:.02em}
+.hk-disc{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 var(--t-label)/1 var(--font-mono)}
+.hk-disc--open{background:transparent;color:var(--ink);border:1.25px dashed var(--ink)}
+.hk-disc--ring{background:transparent;color:var(--ink);border:1.25px solid var(--ink)}
+.hk-hatch{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--hatch-line) 38%,transparent) 6px calc(6px + var(--hatch-w))),var(--hatch-ground)}
+
+/* ---------- app bar: dark, one line; the phone keeps the brand and one button ---------- */
+.hk-appbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:var(--s3);min-height:var(--bar-h);padding:0 var(--s3);background:var(--bar);color:var(--on-bar)}
+.hk-appbar a{color:inherit;text-decoration:none}
+.hk-appbar__brand{display:inline-flex;align-items:baseline;gap:var(--s15);min-height:var(--hit);align-items:center;white-space:nowrap}
+.hk-appbar__brand b{font:italic 400 var(--t-lede)/1 var(--font-display);letter-spacing:.005em}
+.hk-appbar__brand span{font:500 var(--t-label)/1 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--on-bar-mute)}
+.hk-appbar__nav{display:flex;align-self:stretch;gap:var(--s1)}
+.hk-appbar__nav a{display:inline-flex;align-items:center;min-height:var(--bar-h);padding:0 var(--s15);font:400 var(--t-body)/1 var(--font-ui);color:var(--on-bar-mute);box-shadow:inset 0 -2px 0 transparent}
+.hk-appbar__nav a:hover{color:var(--on-bar)}
+.hk-appbar__nav a[aria-current]{color:var(--on-bar);box-shadow:inset 0 -2px 0 var(--on-bar)}
+.hk-appbar__end{display:flex;align-items:center;gap:var(--s15);margin-left:auto}
+.hk-seg{display:inline-flex;border:1px solid var(--bar-line);border-radius:6px;overflow:hidden}
+.hk-seg button,.hk-seg a{min-height:var(--hit);min-width:var(--hit);padding:0 var(--s15);border:0;border-left:1px solid var(--bar-line);background:transparent;color:var(--on-bar-mute);font:400 var(--t-body)/1 var(--font-ui);cursor:pointer;display:inline-flex;align-items:center}
+.hk-seg>:first-child{border-left:0}
+.hk-seg [aria-pressed=true],.hk-seg [aria-current]{background:var(--on-bar);color:var(--bar)}
+.hk-appbar__icon{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-width:var(--hit);min-height:var(--hit);padding:0 var(--s15);border:1px solid var(--bar-line);border-radius:6px;background:transparent;color:var(--on-bar);font:400 var(--t-label)/1 var(--font-mono);cursor:pointer}
+.hk-appbar__icon kbd{font:inherit;color:var(--on-bar-mute)}
+.hk-appbar .hk-appbar__act{display:inline-flex;align-items:center;gap:var(--s1);min-height:var(--hit);padding:0 var(--s2);border-radius:6px;background:var(--on-bar);color:var(--bar);font:600 var(--t-body)/1 var(--font-ui);white-space:nowrap}
+.hk-appbar :focus-visible{outline:2px solid var(--on-bar);outline-offset:2px}
+.hk-appbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1100px){.hk-appbar__nav a{padding:0 var(--s1)}.hk-appbar .hk-seg{display:none}}
+@media (max-width:760px){
+  .hk-appbar{gap:var(--s15);padding:0 var(--gutter)}
+  .hk-appbar__nav,.hk-appbar__brand span,.hk-appbar__icon kbd{display:none}
+  .hk-appbar__act{padding:0 var(--s15)}
+}
+
+/* ---------- "You are here" strip: where the reader stands in a sequence; one line on a phone ---------- */
+.hk-where{display:flex;align-items:center;gap:var(--s2);min-height:52px;padding:0 var(--s3);border-bottom:1px solid var(--line);background:var(--paper);position:relative}
+.hk-where__k{font:500 var(--t-label)/1 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.hk-where__now{font:600 var(--t-body)/1.3 var(--font-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hk-where__now span{font-weight:400;color:var(--mute)}
+.hk-where__stops{display:flex;gap:var(--s0);list-style:none;margin:0 0 0 var(--s1);padding:0;counter-reset:hk-st}
+.hk-where__stops a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--hit);min-height:var(--hit);text-decoration:none}
+.hk-where__stops a>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.25px solid var(--ink);font:500 var(--t-label)/1 var(--font-mono);color:var(--ink)}
+.hk-where__stops [data-state=done] a>span:first-child{background:var(--ink);color:var(--paper)}
+.hk-where__stops [aria-current] a>span:first-child{box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--ink)}
+.hk-where__stops [data-state=notrun] a>span:first-child{border-style:dashed;color:var(--mute)}
+.hk-where__go{display:flex;gap:var(--s1);margin-left:auto}
+.hk-where__go a{display:inline-flex;align-items:center;gap:var(--s0);min-height:var(--hit);min-width:var(--hit);padding:0 var(--s1);font:500 var(--t-body)/1 var(--font-ui);text-decoration:none;color:var(--ink)}
+.hk-where__go a:hover span{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){
+  .hk-where{gap:var(--s1);padding:0 var(--s1) 0 var(--gutter);min-height:48px}
+  .hk-where__stops,.hk-where__go a span{display:none}
+  .hk-where__k::after{content:"\00a0\00b7"}
+}
+@media (max-width:480px){.hk-where__k{display:none}}
+
+/* ---------- sliver: a thin progress bar of steps; it sits on the strip's lower edge or alone ---------- */
+.hk-sliver{display:flex;gap:3px;list-style:none;margin:0;padding:0;height:6px}
+.hk-where>.hk-sliver{position:absolute;left:0;right:0;bottom:-1px;height:4px;gap:2px}
+.hk-sliver>li{flex:1 1 0;position:relative;background:var(--line);overflow:hidden}
+.hk-sliver>li[data-state=done]{background:var(--ink)}
+.hk-sliver>li[data-state=here]::before{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,.5))}
+.hk-sliver>li[data-state=notrun]{background:repeating-linear-gradient(135deg,var(--hatch-ground) 0 3px,var(--hatch-line) 3px 4px);outline:1px dashed var(--hatch-line);outline-offset:-1px}
+html.hk-motion .hk-sliver>li::before{transition:transform var(--t1) linear}
+
+/* ---------- board: the page as one sheet; a lead drawing on the left, a card panel on the right ---------- */
+.hk-board{display:grid;grid-template-columns:minmax(0,1fr) var(--side-w);min-height:calc(100dvh - var(--bar-h) - 52px)}
+.hk-board__body{padding:var(--s3) var(--s4) var(--s4);min-width:0;display:flex;flex-direction:column;gap:var(--s2)}
+.hk-board__side{background:var(--side);border-left:1px solid var(--line);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.hk-board__top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start}
+.hk-board__head{margin:var(--s1) 0 0;font:400 var(--t-board)/1.08 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.hk-board__head em{font-style:italic}
+.hk-board__meta{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s1)}
+.hk-board__lead{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.hk-board__lead .hk-stage{margin:0 auto;width:min(100%,1000px,calc((100dvh - var(--board-chrome,410px)) * var(--ar,1.5)));min-width:min(100%,520px)}
+.hk-board__lead .hk-figplate{justify-content:flex-start;margin-top:0}
+.hk-board__foot{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+@media (max-width:1100px){
+  .hk-board{grid-template-columns:minmax(0,1fr)}
+  .hk-board__side{border-left:0;border-top:1px solid var(--line);background:var(--paper)}
+}
+@media (max-width:760px){
+  .hk-board__body{padding:var(--s3) var(--gutter)}
+  .hk-board__side{padding:var(--s2) var(--gutter) var(--s5)}
+  .hk-board__top{grid-template-columns:minmax(0,1fr)}
+  .hk-board__meta{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .hk-board__lead{padding-top:var(--s4)}
+}
+
+/* ---------- card panel: kicker, a title, ruled rows with discs and pills, then actions ---------- */
+.hk-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s3);box-shadow:var(--shadow-lift)}
+.hk-panel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s2)}
+.hk-panel__head .hk-panel__sub{margin:0}
+.hk-panel__title{margin:var(--s1) 0 var(--s2);font:400 var(--t-panel)/1.12 var(--font-display);letter-spacing:-.01em}
+.hk-panel__title em{font-style:italic}
+.hk-panel__sub{margin:var(--s2) 0 var(--s1);font:600 var(--t-body)/1.3 var(--font-ui)}
+.hk-panel__sub span{font-weight:400;color:var(--mute)}
+.hk-panel .hk-stamp--rect{transform:none;border-width:1.25px;border-style:solid;font-family:var(--font-mono);letter-spacing:.1em}
+.hk-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hk-rows>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s15) var(--s2);align-items:center;padding:var(--s15) 0;border-bottom:1px dashed var(--hair-2)}
+.hk-rows>li:last-child{border-bottom:0}
+.hk-rows b{display:block;font:600 var(--t-body)/1.35 var(--font-ui)}
+.hk-rows .hk-mono{display:block}
+.hk-rows>li[data-state=notrun]{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--hatch-line) 30%,transparent) 6px calc(6px + var(--hatch-w)));margin:0 calc(-1 * var(--s1));padding-inline:var(--s1)}
+.hk-panel__acts{display:grid;gap:var(--s1)}
+.hk-panel__acts .hk-btn{width:100%;border-radius:8px}
+.hk-panel__acts .hk-btn--line{background:transparent;color:var(--ink);border:1.25px dashed var(--ink);box-shadow:none}
+.hk-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s3);margin:var(--s15) 0 0}
+.hk-kv>div{display:flex;justify-content:space-between;gap:var(--s1);padding:var(--s1) 0;border-bottom:1px dotted var(--hair-2)}
+.hk-kv dt{font:400 var(--t-label)/1.4 var(--font-ui);color:var(--mute)}
+.hk-kv dd{margin:0;font:400 var(--t-label)/1.4 var(--font-mono)}
+@media (max-width:420px){.hk-kv{grid-template-columns:minmax(0,1fr)}.hk-panel{padding:var(--s2)}}
+
+/* ---------- count row: five counts with display figures; a not-run count is hatched and says so ---------- */
+.hk-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.hk-counts>div{padding:var(--s2) var(--s2) var(--s2) var(--s3);border-left:1px solid var(--line);min-width:0}
+.hk-counts>div:first-child{border-left:0}
+.hk-counts dt{font:500 var(--t-label)/1.3 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--mute)}
+.hk-counts dd{margin:0}
+.hk-fig{display:block;margin:var(--s0) 0 var(--s0);font:400 var(--t-display)/1 var(--font-display);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.hk-counts dd>span{font:400 var(--t-label)/1.4 var(--font-ui);color:var(--mute)}
+.hk-counts>div[data-state=notrun]{background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--hatch-line) 30%,transparent) 7px calc(7px + var(--hatch-w))),var(--hatch-ground)}
+.hk-counts>div[data-state=notrun] .hk-fig{font-style:italic;color:var(--mute);font-size:var(--t-panel);line-height:var(--t-display);white-space:nowrap}
+@media (max-width:760px){
+  .hk-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hk-counts>div{border-left:0;border-top:1px solid var(--line);padding:var(--s15) var(--s2)}
+  .hk-counts>div:nth-child(even){border-left:1px solid var(--line)}
+  .hk-counts>div:nth-child(-n+2){border-top:0}
+  .hk-counts>div:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* ---------- hatched not-run zone: a gap drawn as a gap ---------- */
+.hk-zone{display:flex;align-items:center;justify-content:center;gap:var(--s1);min-height:96px;padding:var(--s2);border:1.25px dashed var(--mute);border-radius:6px;color:var(--mute);font:500 var(--t-body)/1.4 var(--font-ui);text-align:center;
+  background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--hatch-line) 42%,transparent) 7px calc(7px + var(--hatch-w))),var(--hatch-ground)}
+.hk-zone b{color:var(--ink);font-weight:600}
+.hk-zone>span{background:var(--card);border:1px dashed var(--mute);border-radius:4px;padding:var(--s0) var(--s15)}
+
+/* ---------- table, and the table fold ---------- */
+.hk-table{width:100%;border-collapse:collapse;font:400 var(--t-body)/1.4 var(--font-ui)}
+.hk-table caption{text-align:left;padding:0 0 var(--s15);font:600 var(--t-body)/1.3 var(--font-ui)}
+.hk-table caption span{font-weight:400;color:var(--mute)}
+.hk-table th{text-align:left;font:500 var(--t-label)/1.3 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--mute);padding:var(--s1) var(--s15);border-bottom:1.25px solid var(--ink)}
+.hk-table td{padding:var(--s15);border-bottom:1px solid var(--line);vertical-align:middle}
+.hk-table td.hk-mono{white-space:nowrap}
+.hk-table tr[data-state=notrun] td{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--hatch-line) 26%,transparent) 6px calc(6px + var(--hatch-w)))}
+.hk-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hk-tfold{position:relative}
+html.hk-js .hk-tfold:not(.is-open) .hk-tfold__more{display:none}
+html.hk-js .hk-tfold:not(.is-open) .hk-tablewrap::after{content:"";position:absolute;left:0;right:0;bottom:var(--hit);height:48px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--card))}
+.hk-tfold__btn{display:none}
+html.hk-js .hk-tfold__btn{display:inline-flex;align-items:center;gap:var(--s1);min-height:var(--hit);margin-top:var(--s1);padding:0 var(--s1);border:0;background:none;color:var(--ink);font:500 var(--t-body)/1 var(--font-ui);cursor:pointer}
+.hk-tfold__btn::before{content:"[+";color:var(--quiet)}.hk-tfold__btn::after{content:"]";color:var(--quiet)}
+.hk-tfold.is-open .hk-tfold__btn::before{content:"[\2212"}
+.hk-tfold__btn:hover span{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:620px){
+  .hk-table--stack thead{display:none}
+  .hk-table--stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s0) var(--s2);padding:var(--s15) 0;border-bottom:1px solid var(--line)}
+  .hk-table--stack td{border:0;padding:0}
+  .hk-table--stack td:first-child{grid-column:1/-1;font-weight:600}
+}
+
+/* ---------- gate row: gates a thing must pass, open or shut by shape and word, never colour ---------- */
+.hk-gates{list-style:none;margin:0;padding:0;counter-reset:hk-g}
+.hk-gates>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s0) var(--s15);align-items:center;padding:var(--s15) 0;border-bottom:1px dashed var(--hair-2);counter-increment:hk-g}
+.hk-gates>li:last-child{border-bottom:0}
+.hk-gates>li::before{content:counter(hk-g);grid-row:span 2;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.25px dashed var(--ink);font:400 var(--t-body)/1 var(--font-mono)}
+.hk-gates>li[data-state=open]::before{content:counter(hk-g);border-style:solid;background:var(--ink);color:var(--paper)}
+.hk-gates b{font:600 var(--t-body)/1.3 var(--font-ui)}
+.hk-gates span{font:400 var(--t-label)/1.4 var(--font-ui);color:var(--mute)}
+.hk-gates--row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s2);position:relative}
+.hk-gates--row>li{grid-template-columns:auto minmax(0,1fr);border-bottom:0;border-top:1.25px solid var(--ink);padding-top:var(--s2)}
+.hk-gates--row>li:not([data-state=open]){border-top-style:dashed}
+
+/* ---------- since you were here: a slip for a returning reader, and a marker on what changed ---------- */
+.hk-since{margin:0;padding:var(--s15) var(--s3);background:var(--card);border-bottom:1px solid var(--line);border-top:3px double var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start}
+.hk-since[hidden]{display:none}
+.hk-since__k{margin:0;font:600 var(--t-body)/1.5 var(--font-ui)}
+.hk-since__k time{font-weight:400;color:var(--mute)}
+.hk-since ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:var(--s0) var(--s3)}
+.hk-since li{font:400 var(--t-body)/1.5 var(--font-ui);color:var(--mute)}
+.hk-since li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s1);border:1.25px solid var(--ink);transform:rotate(45deg) translateY(-1px)}
+.hk-since__acts{display:flex;gap:var(--s1)}
+.hk-since__acts button{min-height:var(--hit);padding:0 var(--s1);border:0;background:none;color:var(--ink);font:500 var(--t-label)/1 var(--font-ui);text-decoration:underline;text-decoration-color:var(--hair-2);text-underline-offset:4px;cursor:pointer}
+@media (max-width:760px){.hk-since{grid-template-columns:minmax(0,1fr);padding:var(--s15) var(--gutter)}.hk-since ul{flex-direction:column}}
+.hk-new{display:none}
+html.hk-js [data-hk-new] .hk-new,html.hk-js .hk-new[data-hk-new]{display:inline-flex}
+.hk-new{align-items:center;gap:var(--s0);margin-left:var(--s1);font:500 var(--t-label)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.hk-new::before{content:"";width:8px;height:8px;border:1.25px solid currentColor;transform:rotate(45deg)}
+
+/* ---------- fingerprint seal: a signed output, pressed in wax; a changed character breaks it ---------- */
+.hk-seal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s15) var(--s2);align-items:center;padding:var(--s2);border:1.25px solid var(--ink);border-radius:8px;background:var(--card)}
+.hk-seal__wax{width:64px;height:64px;color:var(--wax)}
+.hk-seal__wax .w{fill:currentColor}.hk-seal__wax .r{fill:none;stroke:var(--card);stroke-width:1.1;stroke-linecap:round}
+.hk-seal__hash{display:block;font:500 var(--t-label)/1.5 var(--font-mono);letter-spacing:.04em;overflow-wrap:anywhere}
+.hk-seal__note{margin:0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute)}
+.hk-seal[data-state=open]{border-style:dashed}
+.hk-seal[data-state=open] .hk-seal__wax{opacity:.35}
+.hk-seal[data-state=broken]{border-style:dashed;border-width:2px}
+.hk-seal[data-state=broken] .hk-seal__wax{transform:rotate(-8deg)}
+.hk-seal mark{background:none;color:inherit;font-weight:700;text-decoration:underline 2px;text-underline-offset:3px}
+html.hk-motion .hk-seal.is-pressed .hk-seal__wax{animation:hk-wax var(--t2) var(--ease-in) both}
+@keyframes hk-wax{from{transform:scale(1.3) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+
+/* freeze the job: choices while open; once frozen the choices are gone and only "start a new job from this one" is offered */
+.hk-freeze{display:grid;gap:var(--s15)}
+.hk-freeze fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s1);border-bottom:1px solid var(--line);padding-bottom:var(--s1)}
+.hk-freeze legend{float:left;font:600 var(--t-body)/1.3 var(--font-ui);padding:0}
+.hk-choice{display:inline-flex;border:1px solid var(--hair-2);border-radius:6px;overflow:hidden}
+.hk-choice label{position:relative;display:block;cursor:pointer;border-left:1px solid var(--hair-2)}
+.hk-choice label:first-child{border-left:0}
+.hk-choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.hk-choice span{display:flex;align-items:center;min-height:var(--hit);padding:0 var(--s15);font:400 var(--t-label)/1 var(--font-ui)}
+.hk-choice input:checked+span{background:var(--ink);color:var(--paper)}
+.hk-choice input:focus-visible+span{outline:2px solid var(--ink);outline-offset:-4px;box-shadow:inset 0 0 0 4px var(--paper)}
+.hk-choice input:disabled+span{cursor:default;opacity:.55}
+.hk-freeze[data-state=frozen] .hk-choice input:not(:checked)+span{display:none}
+.hk-freeze__out{margin:0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute)}
+
+/* ---------- loupe: a lens over a figure, off until the reader asks ---------- */
+.hk-loupe-bar{display:flex;gap:var(--s1)}
+.hk-loupe-bar button{min-height:var(--hit);min-width:var(--hit);padding:0 var(--s15);border:1px solid var(--hair-2);border-radius:6px;background:var(--card);color:var(--ink);font:500 var(--t-label)/1 var(--font-ui);cursor:pointer}
+.hk-loupe-bar button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hk-loupe-bar button[hidden]{display:none}
+[data-hk-loupe]{position:relative}
+[data-hk-loupe].is-loupe .hk-stage{cursor:crosshair}
+.hk-lens{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:5;background:var(--paper);border:1.5px solid var(--ink);box-shadow:0 0 0 5px var(--card),0 0 0 6.5px var(--ink),var(--shadow-sheet)}
+.hk-lens[hidden]{display:none}
+.hk-lens>svg{position:absolute;max-width:none}
+.hk-lens__tag{position:absolute;z-index:6;transform:translateX(-50%);margin:0;padding:var(--s0) var(--s1);background:var(--card);border:1px solid var(--hair-2);border-radius:4px;font:400 var(--t-label)/1.4 var(--font-mono);color:var(--mute);white-space:nowrap;pointer-events:none}
+.hk-lens__tag[hidden]{display:none}
+@media (max-width:700px){.hk-lens{width:160px;height:160px;margin:-80px 0 0 -80px}}
+
+/* ---------- quiet first-view reveal: the drawing sets down once, on the first visit only ---------- */
+html.hk-first-run [data-hk-first].is-arm .dk>:not(title){opacity:0;transform:translateY(6px);transform-box:fill-box}
+html.hk-first-run [data-hk-first].is-arm .hk-co{opacity:0}
+html.hk-first-run [data-hk-first].is-in .dk>*{animation:hk-set var(--t2) var(--ease) both;animation-delay:calc(var(--i,0) * 14ms)}
+html.hk-first-run [data-hk-first].is-in .hk-co{animation:hk-arrive var(--t2) var(--ease) both;animation-delay:calc(var(--t2) + var(--i,0) * var(--stagger))}
+@keyframes hk-set{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hk-arrive{from{opacity:0}to{opacity:1}}
+
+/* ---------- command palette: Ctrl K or the search button; without script, a plain list of the same links ---------- */
+.hk-palette{width:min(620px,calc(100vw - 2*var(--gutter)));max-height:min(560px,calc(100dvh - 2*var(--gutter)));margin:12vh auto auto;padding:0;border:1.25px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);box-shadow:var(--shadow-sheet)}
+.hk-palette::backdrop{background:color-mix(in srgb,var(--paper) 50%,black 50%);opacity:.55}
+.hk-palette:target:not([open]){display:block;position:static;margin:var(--s3) auto}
+.hk-palette__in{display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2);border-bottom:1px solid var(--line)}
+.hk-palette__in svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.6;stroke-linecap:round}
+.hk-palette input{flex:1;min-width:0;min-height:56px;border:0;background:transparent;color:var(--ink);font:400 var(--t-read)/1 var(--font-ui);outline:none}
+.hk-palette__in:focus-within{box-shadow:inset 0 -2px 0 var(--ink)}
+.hk-palette ul{list-style:none;margin:0;padding:var(--s1);max-height:400px;overflow:auto}
+.hk-palette__g{padding:var(--s1) var(--s15) var(--s0);font:500 var(--t-label)/1.3 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--quiet)}
+.hk-palette [role=option] a,.hk-palette li>a{display:flex;align-items:center;gap:var(--s15);min-height:var(--hit);padding:0 var(--s15);border-radius:6px;color:var(--ink);text-decoration:none;font:400 var(--t-body)/1.3 var(--font-ui)}
+.hk-palette [role=option] a span{margin-left:auto;font:400 var(--t-label)/1 var(--font-mono);color:var(--mute)}
+.hk-palette [aria-selected=true] a{background:var(--sand);box-shadow:inset 3px 0 0 var(--ink)}
+.hk-palette [role=option][hidden]{display:none}
+.hk-palette__foot{display:flex;gap:var(--s2);padding:var(--s1) var(--s2);border-top:1px solid var(--line);font:400 var(--t-label)/1.4 var(--font-ui);color:var(--mute)}
+.hk-palette kbd{font:500 var(--t-label)/1 var(--font-mono);padding:2px var(--s0);border:1px solid var(--hair-2);border-radius:3px;color:var(--ink)}
+.hk-palette__none{padding:var(--s2);color:var(--mute);font:400 var(--t-body)/1.4 var(--font-ui)}
+
+/* ---------- phone tab bar: the board's own sections at the foot of a phone screen ---------- */
+.hk-tabbar{display:none}
+@media (max-width:760px){
+  .hk-tabbar{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .hk-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font:500 var(--t-label)/1.2 var(--font-ui)}
+  .hk-tabbar a[aria-current]{color:var(--ink);font-weight:600}
+  .hk-tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+}
+
+@media print{.hk-appbar,.hk-where,.hk-tabbar,.hk-loupe-bar,.hk-since,.hk-tfold__btn{display:none!important}html.hk-js .hk-tfold .hk-tfold__more{display:table-row!important}.hk-board{display:block}}
+@media (max-width:760px){.hk-appbar [data-hk-theme]{display:none}}
+
+/* CryptoShield 2027 house-style layer, loaded after the house kit (academy/house-kit/, MIT, version in VERSION).
+   1. Light palette: the repo's own Coffee & Cream values (AGENTS.md rule 2), which are also the kit's src/tokens.css values.
+      Dark mode keeps the kit's dark tokens untouched (its selectors are more specific than this :root block).
+   2. Page layout for the pages built from the kit. Every value is a token; no raw colours outside :root, no raw font sizes.
+   Rust is for the one thing in focus on a page. No green anywhere. */
+
+:root{
+  --paper:#f3ede2;          /* page */
+  --card:#fbf7f0;           /* raised sheet */
+  --sand:#ece4d5;           /* quiet band */
+  --espresso:#3a2e26;       /* dark blocks */
+  --ink:#211a16;            /* text and edges */
+  --rust:#9a4a22;           /* the one thing in focus */
+  --bar:#3a2e26;            /* app bar */
+  --side:#ece4d5;           /* board side column */
+  --wax:#3a2e26;
+}
+
+/* Reset the older academy sheet where it reaches the kit pages */
+body.cs-kit{font:400 var(--t-read)/1.6 var(--font-read);background:var(--paper);color:var(--ink)}
+body.cs-kit h1,body.cs-kit h2,body.cs-kit h3{color:var(--ink);font-family:var(--font-display);font-weight:400}
+body.cs-kit h2{font-size:var(--t-h2)}
+body.cs-kit h3{font-size:var(--t-h3)}
+body.cs-kit h1 em,body.cs-kit h2 em{color:inherit;font-style:italic}
+body.cs-kit code{font:400 var(--t-label)/1.4 var(--font-mono);background:var(--sand);color:var(--ink);padding:1px var(--s0);border-radius:4px}
+body.cs-kit :focus-visible{outline:var(--ring);outline-offset:var(--ring-off)}
+body.cs-kit .hk-appbar :focus-visible{outline:2px solid var(--on-bar)}
+
+/* App bar buttons on the dark bar */
+.cs-barbtn{display:inline-flex;align-items:center;min-height:var(--hit);min-width:var(--hit);padding:0 var(--s15);border:1px solid var(--bar-line);border-radius:6px;background:transparent;color:var(--on-bar);font:400 var(--t-label)/1 var(--font-ui);cursor:pointer;white-space:nowrap}
+.cs-barbtn[aria-pressed=true]{background:var(--on-bar);color:var(--bar)}
+@media (max-width:420px){.hk-appbar__brand b{font-size:var(--t-body)}.cs-barbtn{padding:0 var(--s1)}}
+
+/* Board pieces used here */
+.cs-lede{font:400 var(--t-read)/1.6 var(--font-read);max-width:60ch;margin:0 0 var(--s2)}
+.cs-actions{display:flex;flex-wrap:wrap;gap:var(--s15);margin:var(--s1) 0 0}
+.cs-actions .hk-btn{text-decoration:none;border-radius:6px}
+.hk-btn{font:600 var(--t-body)/1 var(--font-ui);background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.hk-btn--ghost{background:transparent;color:var(--ink);border:1.25px solid var(--ink)}
+.cs-side-list .hk-rows a{font:600 var(--t-body)/1.35 var(--font-ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair-2);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:var(--hit)}
+.cs-side-list .hk-rows p{margin:0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute);max-width:none}
+.cs-side-list .hk-rows>li{grid-template-columns:auto minmax(0,1fr)}
+.hk-board__lead .hk-figure{margin:var(--s2) 0 0}
+
+/* Sections under the board */
+.cs-sections{max-width:1180px;margin:0 auto;padding:var(--s5) var(--s4) var(--s6);display:flex;flex-direction:column;gap:var(--s5)}
+.cs-sec{display:flex;flex-direction:column;gap:var(--s2)}
+.cs-sec>h2{margin:0}
+.cs-sec>p{margin:0}
+.cs-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s4);align-items:start}
+.cs-parts{margin:0;padding-left:var(--s3);font:400 var(--t-read)/1.6 var(--font-read)}
+.cs-parts li{margin-bottom:var(--s15)}
+
+/* Word helper */
+.cs-terms{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.cs-terms .term-pill{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s2);border:1.25px solid var(--hair-2);border-radius:999px;background:var(--card);color:var(--ink);font:500 var(--t-label)/1 var(--font-ui);cursor:pointer}
+.cs-terms .term-pill:hover{border-color:var(--ink)}
+.cs-terms .term-pill.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cs-answer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s2) var(--s3);font:400 var(--t-read)/1.6 var(--font-read)}
+
+/* Live console */
+.cs-console .hk-panel__acts{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.cs-console .hk-panel__acts .hk-btn{width:auto;flex:1 1 260px;justify-content:flex-start;text-align:left;padding:var(--s1) var(--s2);line-height:1.3}
+.cs-console .cs-answer{margin-top:var(--s2)}
+.cs-console [hidden]{display:none}
+
+/* Photo plates (the repo's own illustrations) */
+.cs-plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s2)}
+.cs-plate{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cs-plate img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.cs-plate figcaption{padding:var(--s15) var(--s2);font:400 var(--t-body)/1.5 var(--font-ui);color:var(--ink)}
+.cs-plate figcaption b{display:block;font:500 var(--t-label)/1.4 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--mute);margin-bottom:var(--s0)}
+.cs-plate--one{max-width:none}
+.cs-plate figcaption .hk-label{display:inline-flex;margin-top:var(--s1)}
+
+.cs-foot{border-top:1px solid var(--line);padding:var(--s3) var(--s4);font:400 var(--t-label)/1.5 var(--font-ui);color:var(--mute)}
+.cs-foot p{margin:0 auto;max-width:1180px}
+
+@media (max-width:980px){
+  .cs-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .cs-sections{padding:var(--s4) var(--gutter) var(--s5);gap:var(--s4)}
+  .cs-foot{padding:var(--s3) var(--gutter)}
+}
+
+/* Landing: words beside the drawing, so both are in the first screen at 1440 */
+.cs-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s4);align-items:start;margin-top:var(--s2)}
+.cs-hero .cs-lede{font-size:var(--t-body);line-height:1.6}
+.cs-hero .hk-board__lead .hk-stage{width:100%;min-width:0}
+.cs-hero .hk-board__lead .hk-figure{margin:0}
+@media (max-width:1180px){.cs-hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Connection-size chart: written by tools/house_style/build.py from cryptoshield/audit/house_figures.py. Do not edit by hand. */
+/*HK:FIGCSS*/
+.cs-chart{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s3)}
+.cs-chart__body{display:flex;flex-direction:column;gap:var(--s3)}
+.cs-bar__name{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1);margin:0 0 var(--s1);max-width:none;font:400 var(--t-body)/1.35 var(--font-ui)}
+.cs-bar__name b{font-weight:600}
+.cs-bar__svg{display:block;width:100%;height:36px;overflow:visible}
+.cs-bar__track{fill:var(--sand)}
+.cs-bar__fill{fill:var(--line-strong);stroke:var(--ink);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.cs-bar__fill--focus{fill:var(--rust-wash);stroke:var(--rust)}
+.cs-bar__limit,.cs-chart__keyline line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.cs-bar__note{margin:var(--s1) 0 0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute)}
+.cs-chart__key{display:flex;align-items:center;gap:var(--s1);margin:0;max-width:none;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute)}
+.cs-chart__keyline{width:24px;height:24px;flex:none}
+.cs-chart .hk-figplate{margin-top:var(--s3)}
+/*/HK:FIGCSS*/
+
+
+.cs-report{padding:var(--s4) var(--gutter)}
+.cs-report__sheet{max-width:980px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s5);box-shadow:var(--shadow-sheet);display:flex;flex-direction:column;gap:var(--s3)}
+.cs-report h1{margin:0;font:400 var(--t-board)/1.1 var(--font-display)}
+.cs-report h2{margin:0 0 var(--s15);font:400 var(--t-h2)/1.2 var(--font-display)}
+.cs-report .hk-title-block,.cs-report .hk-here{margin:0;max-width:none}
+.cs-report .hk-counts .cs-verdict{font:500 var(--t-body)/1.4 var(--font-mono);overflow-wrap:anywhere;display:block;padding-top:var(--s1)}
+.cs-report__note{margin:0 0 var(--s1);font:400 var(--t-body)/1.5 var(--font-ui);color:var(--mute);max-width:none}
+.cs-report .badge{display:inline-block;margin-left:var(--s1);padding:0 var(--s1);border:1.25px dashed var(--ink);border-radius:4px;font:600 var(--t-label)/1.5 var(--font-ui);letter-spacing:.04em;color:var(--ink);vertical-align:baseline}
+.cs-report .badge.pass{border-style:solid;background:var(--ink);color:var(--paper)}
+.cs-report td .badge{margin-left:0}
+.cs-report .hk-gates>li>span{grid-column:2}
+.cs-report code{overflow-wrap:anywhere}
+.cs-report .hk-table{width:100%;border-collapse:collapse;font:400 var(--t-label)/1.5 var(--font-ui)}
+.cs-report .hk-table th,.cs-report .hk-table td{text-align:left;padding:var(--s1);border-bottom:1px solid var(--line);vertical-align:top}
+.cs-report__foot{border-top:1px solid var(--line);padding-top:var(--s2);font:400 var(--t-label)/1.5 var(--font-ui);color:var(--mute)}
+.cs-report__foot p{margin:0 0 var(--s0);max-width:none;overflow-wrap:anywhere}
+@media (max-width:760px){.cs-report{padding:0}.cs-report__sheet{border-radius:0;border-inline:0;padding:var(--s3) var(--gutter)}}
+@media print{.cs-report{padding:0}.cs-report__sheet{box-shadow:none;border:0}}
+</style>
 </head>
-<body>
-  <div class="wrap">
+<body class="cs-kit cs-report">
+  <main class="cs-report__sheet">
+    <p class="hk-kicker"><span>Executive readiness report</span><span>Generated by CryptoShield 2027</span></p>
     <h1>CryptoShield 2027 — Executive Readiness Report</h1>
-    <p class="sub">Certificate ID: <code>CS27-CERT-20261221-045216</code> | Generated: 2026-12-21T04:52:17.927536+00:00 | Target Upgrade Cutoff: December 31, 2027</p>
-    <div class="plain-box">
-      <strong>In Plain Words:</strong> This report proves—using live automated tests rather than a manual checklist—that connections stay private even if older encryption math breaks tomorrow, compact paired-fingerprint server IDs cut network connection size by <strong>74.5%</strong>, and a removed group member is locked out of future messages.
-    </div>
+    <dl class="hk-title-block">
+      <div><dt>CERTIFICATE ID</dt><dd>CS27-CERT-20261224-095629</dd></div>
+      <div><dt>GENERATED</dt><dd>2026-12-24T09:56:30.238498+00:00</dd></div>
+      <div><dt>TARGET UPGRADE CUTOFF</dt><dd>December 31, 2027</dd></div>
+      <div><dt>STAGES</dt><dd>6 of 6 passed</dd></div>
+    </dl>
+    <aside class="hk-here">
+      <span class="hk-here__k">In Plain Words</span>
+      <p>This report proves—using live automated tests rather than a manual checklist—that connections stay private even if older encryption math breaks tomorrow. It proves that compact paired-fingerprint server IDs cut network connection size by <strong>74.5%</strong>, and a removed group member is locked out of future messages.</p>
+    </aside>
 
-    <div class="kpis">
-      <div class="kpi"><div class="lbl">Overall Verdict</div><div class="val">CERTIFIED_2027_READY</div></div>
-      <div class="kpi"><div class="lbl">War-Game Stages</div><div class="val">6/6 PASS</div></div>
-      <div class="kpi"><div class="lbl">MTC-TLS 1.3 Wire Savings</div><div class="val">-74.5%</div></div>
-      <div class="kpi"><div class="lbl">FIPS 204 ML-DSA-44 Sig</div><div class="val">VERIFIED</div></div>
-    </div>
+    <dl class="hk-counts" aria-label="The key results">
+      <div><dt>Overall Verdict</dt><dd><b class="hk-fig cs-verdict">CERTIFIED_2027_READY</b><span>from the drill below</span></dd></div>
+      <div><dt>War-Game Stages</dt><dd><b class="hk-fig">6/6</b><span>PASS</span></dd></div>
+      <div><dt>MTC-TLS 1.3 Wire Savings</dt><dd><b class="hk-fig">-74.5%</b><span>see figure 1</span></dd></div>
+      <div><dt>FIPS 204 ML-DSA-44 Sig</dt><dd><b class="hk-fig cs-verdict">VERIFIED</b><span>signature check</span></dd></div>
+    </dl>
 
-    <h2>1. 6-Stage Zero-Day Cryptographic Incident Drill</h2>
-    <table>
-      <thead><tr><th>Stage</th><th>Status</th><th>Verified Evidence</th></tr></thead>
-      <tbody><tr><td><strong>1. Blast-Radius Detection</strong></td><td><span class='badge pass'>PASS</span></td><td>Detected 6 CRITICAL &amp; 6 HNDL assets (score 0/100) + classical RSA-2048 PEM upgraded to 3-tier Hybrid PKI.</td></tr>
-<tr><td><strong>2. Emergency Kill-Switch &amp; Hybrid Survival</strong></td><td><span class='badge pass'>PASS</span></td><td>Hot-swapped policy to ai-emergency-killswitch; verified classical-legacy COMPROMISED while hybrid-pqc-2027 SURVIVED.</td></tr>
-<tr><td><strong>3. Wire TLS 1.3, Hybrid JWT &amp; PQ-Ratchet Self-Healing</strong></td><td><span class='badge pass'>PASS</span></td><td>Live TCP TLS 1.3 HNDL_IMMUNE, forged admin JWT FORGERY_BLOCKED, and E2EE channel SELF_HEALED_PQ_RATCHET.</td></tr>
-<tr><td><strong>4. KMS Fleet Evacuation, 3-of-5 Ceremony &amp; CNSA 2.0 Vault</strong></td><td><span class='badge pass'>PASS</span></td><td>Vault rotated to 100.0% Hybrid PQC with verified signed ledger; 3-of-5 Shamir PQC ceremony &amp; ML-KEM-1024 file vault verified.</td></tr>
-<tr><td><strong>5. Automated PQC Codemod &amp; 5-Vector Adversarial Gauntlet</strong></td><td><span class='badge pass'>PASS</span></td><td>Codemod raised readiness 0 -&gt; 100/100 (0 CRITICAL); Adversarial Gauntlet 5/5 PASSED.</td></tr>
-<tr><td><strong>6. FIPS 204 ML-DSA-44 Board Readiness Certification</strong></td><td><span class='badge pass'>PASS</span></td><td>Issued CS27-CERT-20261221-045216 signed with FIPS 204 ML-DSA-44 (SHA3-256=9f7a38168ba7e60a..., verified=True).</td></tr></tbody>
-    </table>
+    <section class="cs-report__sec" aria-labelledby="fig-h">
+      <h2 id="fig-h">Connection size, from this run</h2>
+      <figure class="hk-figure cs-chart" aria-label="Connection size: 19,239 bytes with a three-file chain, 4,909 bytes with a compact server ID. The first burst holds 14,600 bytes."><div class="cs-chart__body"><div class="cs-bar"><p class="cs-bar__name"><b>With a three-file chain</b><span class="hk-mono">19,239 bytes</span></p><svg class="dk cs-bar__svg" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><rect class="cs-bar__track" x="0" y="6" width="1000" height="24"/><rect class="cs-bar__fill" x="0" y="6" width="1000.0" height="24"/><line class="cs-bar__limit" x1="758.9" y1="0" x2="758.9" y2="36"/></svg><p class="cs-bar__note">Over the first burst: the connection must wait for a reply.</p></div><div class="cs-bar"><p class="cs-bar__name"><b>With a compact server ID</b><span class="hk-mono">4,909 bytes</span></p><svg class="dk cs-bar__svg" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><rect class="cs-bar__track" x="0" y="6" width="1000" height="24"/><rect class="cs-bar__fill cs-bar__fill--focus" x="0" y="6" width="255.2" height="24"/><line class="cs-bar__limit" x1="758.9" y1="0" x2="758.9" y2="36"/></svg><p class="cs-bar__note">Inside the first burst; 74.5% smaller.</p></div><p class="cs-chart__key"><svg class="cs-chart__keyline" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/></svg>Dashed line: the first burst a new connection may send, 14,600 bytes.</p></div><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Both bars use one scale. The numbers come from running the code.</span><span class="hk-pill hk-label" data-hk-label>Measured here</span></figcaption></figure>
+    </section>
 
-    <h2>2. Live Wire-Level &amp; Group E2EE Cryptographic Proofs</h2>
-    <table>
-      <thead><tr><th>Protocol / Standard</th><th>Live Verification Result</th><th>Metric</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>MTC-TLS 1.3 (IETF PLANTS + RFC 10024)</strong></td>
-          <td><span class="badge pass">HNDL_IMMUNE &amp; IW10 FIT</span></td>
-          <td><code>4909 B</code> vs <code>19239 B</code> X.509 (<code>-14330 B</code>)</td>
-        </tr>
-        <tr>
-          <td><strong>RFC 9420 PQ-TreeKEM (8-Node Group)</strong></td>
-          <td><span class="badge pass">EVICTION LOCKOUT VERIFIED</span></td>
-          <td><code>3</code> X-Wing HPKE ops (O(log N)); evicted <code>node-03</code> blocked</td>
-        </tr>
-        <tr>
-          <td><strong>RFC 9180 X-Wing HPKE &amp; TLS ECH</strong></td>
-          <td><span class="badge pass">SNI HIDDEN ON WIRE</span></td>
-          <td>Outer <code>public-edge.cryptoshield.io</code> hides <code>treasury-swift.internal</code></td>
-        </tr>
-      </tbody>
-    </table>
+    <section class="cs-report__sec" aria-labelledby="drill-h">
+      <h2 id="drill-h">1. 6-Stage Zero-Day Cryptographic Incident Drill</h2>
+      <p class="cs-report__note">A filled circle is a stage that passed; a dashed circle is a stage that did not.</p>
+      <ol class="hk-gates"><li data-state="open"><div><b>1. Blast-Radius Detection</b> <span class='badge pass'>PASS</span></div><span>Detected 6 CRITICAL &amp; 6 HNDL assets (score 0/100) + classical RSA-2048 PEM upgraded to 3-tier Hybrid PKI.</span></li>
+<li data-state="open"><div><b>2. Emergency Kill-Switch &amp; Hybrid Survival</b> <span class='badge pass'>PASS</span></div><span>Hot-swapped policy to ai-emergency-killswitch; verified classical-legacy COMPROMISED while hybrid-pqc-2027 SURVIVED.</span></li>
+<li data-state="open"><div><b>3. Wire TLS 1.3, Hybrid JWT &amp; PQ-Ratchet Self-Healing</b> <span class='badge pass'>PASS</span></div><span>Live TCP TLS 1.3 HNDL_IMMUNE, forged admin JWT FORGERY_BLOCKED, and E2EE channel SELF_HEALED_PQ_RATCHET.</span></li>
+<li data-state="open"><div><b>4. KMS Fleet Evacuation, 3-of-5 Ceremony &amp; CNSA 2.0 Vault</b> <span class='badge pass'>PASS</span></div><span>Vault rotated to 100.0% Hybrid PQC with verified signed ledger; 3-of-5 Shamir PQC ceremony &amp; ML-KEM-1024 file vault verified.</span></li>
+<li data-state="open"><div><b>5. Automated PQC Codemod &amp; 5-Vector Adversarial Gauntlet</b> <span class='badge pass'>PASS</span></div><span>Codemod raised readiness 0 -&gt; 100/100 (0 CRITICAL); Adversarial Gauntlet 5/5 PASSED.</span></li>
+<li data-state="open"><div><b>6. FIPS 204 ML-DSA-44 Board Readiness Certification</b> <span class='badge pass'>PASS</span></div><span>Issued CS27-CERT-20261224-095629 signed with FIPS 204 ML-DSA-44 (SHA3-256=1b25e58e75f3b287..., verified=True).</span></li></ol>
+    </section>
 
-    <footer>
-      <strong>Cryptographic Binding:</strong> SHA3-256 <code>9f7a38168ba7e60a543f3245ca4146abe3b8ecd2077bf26662901fd0454c42e1</code> |
-      FIPS 204 ML-DSA-44 Challenge <code>43e5b6a4c79f48731fedd8701d5787b5...</code> |
-      Zero-Dependency Pure Python 3.12 CryptoShield 2027 Control Plane.
+    <section class="cs-report__sec" aria-labelledby="proof-h">
+      <h2 id="proof-h">2. Live Wire-Level &amp; Group E2EE Cryptographic Proofs</h2>
+      <div class="hk-tablewrap">
+      <table class="hk-table">
+        <thead><tr><th scope="col">Protocol / Standard</th><th scope="col">Live Verification Result</th><th scope="col">Metric</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>MTC-TLS 1.3 (IETF PLANTS + RFC 10024)</strong></td>
+            <td><span class="badge pass">HNDL_IMMUNE &amp; IW10 FIT</span></td>
+            <td><code>4909 B</code> vs <code>19239 B</code> X.509 (<code>-14330 B</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>RFC 9420 PQ-TreeKEM (8-Node Group)</strong></td>
+            <td><span class="badge pass">EVICTION LOCKOUT VERIFIED</span></td>
+            <td><code>3</code> X-Wing HPKE ops (O(log N)); evicted <code>node-03</code> blocked</td>
+          </tr>
+          <tr>
+            <td><strong>RFC 9180 X-Wing HPKE &amp; TLS ECH</strong></td>
+            <td><span class="badge pass">SNI HIDDEN ON WIRE</span></td>
+            <td>Outer <code>public-edge.cryptoshield.io</code> hides <code>treasury-swift.internal</code></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <footer class="cs-report__foot">
+      <p><strong>Cryptographic Binding:</strong> SHA3-256 <code>1b25e58e75f3b287b09e020092ab4739b92c2484d5b4837fd93583a6f2f91733</code></p>
+      <p>FIPS 204 ML-DSA-44 Challenge <code>9dcb31afe46f6c79dca1611d04dc2b09...</code></p>
+      <p>Zero-Dependency Pure Python 3.12 CryptoShield 2027 Control Plane. Figure 1 numbers come from this run.</p>
     </footer>
-  </div>
+  </main>
 </body>
 </html>
