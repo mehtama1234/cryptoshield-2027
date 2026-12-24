@@ -1,0 +1,13 @@
+/* Self-hosted faces the house kit asks for beyond its own serif (SIL Open Font Licence; licences beside the files).
+   Inter Tight carries labels, buttons and rows; JetBrains Mono carries kickers, title blocks and figures' numbers. */
+@font-face{font-family:'Inter Tight';src:url('inter-tight-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('jetbrains-mono-normal.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
+/* IBM Plex Mono: named inside the older academy pages' drawings, so it is served here too. */
+@font-face{font-family:'IBM Plex Mono';src:url('plex-mono-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('plex-mono-500.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap}
+/* IBM Plex Sans Condensed: named in the keynote deck. */
+@font-face{font-family:'IBM Plex Sans Condensed';src:url('plex-condensed-500.woff2') format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Condensed';src:url('plex-condensed-600.woff2') format('woff2');font-weight:600 800;font-style:normal;font-display:swap}
+/* Fraunces: named in the whitepaper's drawings. */
+@font-face{font-family:'Fraunces';src:url('fraunces-normal.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('fraunces-italic.woff2') format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
