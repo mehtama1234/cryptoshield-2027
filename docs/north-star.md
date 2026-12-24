@@ -17,5 +17,5 @@ Move any organization from **vulnerable older encryption** to **verified, zero-d
 
 ## Verified Status
 * **20 core milestones + 5 practical platform parts** (Fast, Leak-Free Math Engine, Read-Only Network Listener, Automatic Code Updater, Compact Server-ID Issuer cutting internal IDs by **96.7%**, and Scheduled Emergency-Switch Proof).
-* **127/127 passing automated tests** and **10/10 system health checks passing**.
+* **128/128 passing automated tests** and **10/10 system health checks passing**.
 * Full step-by-step plain-English whitepaper, interactive 6-module course, and 13-slide conference deck included in `academy/`.
