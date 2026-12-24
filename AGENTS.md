@@ -23,10 +23,11 @@ This repository is organized so both human engineers and automated coding agents
   - `house-kit/` (the house design kit, MIT, copied from the shared kit: tokens, components, drawing styles, served fonts)
   - `house-style.css` (this repo's layer on the kit: Coffee & Cream light palette, page layout; written partly by the build script)
   - `workbench.css` (the workbench page's styles on the kit)
+  - `fonts/` (self-hosted Inter Tight, JetBrains Mono, IBM Plex Mono, IBM Plex Sans Condensed and Fraunces, SIL Open Font Licence; no page asks an outside server for a font)
 * `docs/` — Plain-English strategy, 2026 research/28-company guide, and 2027–2031 investor & community roadmap (`north-star.md`, `market-and-research-2026.md`, `outlook-2027-2031-investor-community.md`).
 * `examples/generated-reports/` — Sample generated audit outputs (readiness report, signed certificate, HTML dossier, CBOM, SARIF, SLSA, unified diff patch).
 * `web/index.html` — Coffee & Cream 16-tab interactive engineering workbench.
-* `tools/house_style/build.py` — Writes the house-style figures into `academy/index.html` and `web/index.html` and regenerates the sample report. Never edit the markup between `<!--HK:...-->` markers by hand; change the script and rerun it. `labels.txt` holds the evidence labels a figure may carry; `banned-terms.txt` is generated from the test's banned list. `tools/drawkit/` is the kit's drawing library (MIT).
+* `tools/house_style/build.py` — Writes the house-style figures into `academy/index.html` and `web/index.html` and regenerates the sample report. Never edit the markup between `<!--HK:...-->` markers by hand; change the script and rerun it. `labels.txt` holds the evidence labels a figure may carry (Measured, Simulated, Planning estimate, Assumed, Not known; Illustrative for drawings only); `banned-terms.txt` is generated from the test's banned list. `tools/drawkit/` is the kit's drawing library (MIT).
 * `cryptoshield/audit/house_figures.py` — The connection-size chart, built from a live run, shared by the report and the workbench.
 * `tests/` — 128+ automated tests (including `test_academy_deliverables.py` guarding zero jargon, zero green, zero broken links, and zero undefined CSS variables).
 

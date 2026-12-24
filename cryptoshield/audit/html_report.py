@@ -10,6 +10,7 @@ into a print-to-PDF-ready standalone HTML dossier.
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import html
 from pathlib import Path
@@ -46,10 +47,30 @@ _REPORT_CSS = """
 """
 
 
+# The faces, embedded so a saved or printed report never falls back to another font.
+_FONTS = (
+    ("Source Serif 4", "house-kit/fonts/source-serif-4-latin-wght-normal.woff2", "200 900", "normal"),
+    ("Source Serif 4", "house-kit/fonts/source-serif-4-latin-wght-italic.woff2", "200 900", "italic"),
+    ("Inter Tight", "fonts/inter-tight-normal.woff2", "100 900", "normal"),
+    ("JetBrains Mono", "fonts/jetbrains-mono-normal.woff2", "100 800", "normal"),
+)
+
+
+def _font_faces() -> str:
+    out = []
+    for family, rel, weight, style in _FONTS:
+        f = _ACADEMY / rel
+        if f.is_file():
+            data = base64.b64encode(f.read_bytes()).decode("ascii")
+            out.append(f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{data}) format('woff2');"
+                       f"font-weight:{weight};font-style:{style};font-display:swap}}")
+    return "\n".join(out)
+
+
 def _report_css() -> str:
     """The kit CSS plus the report's own layout. If the academy folder is not beside the package, the report still
     renders with the figure and layout rules alone (without the kit's colours it falls back to the browser's)."""
-    parts = []
+    parts = [_font_faces()]
     for rel in _KIT_FILES:
         f = _ACADEMY / rel
         if f.is_file():
@@ -105,7 +126,7 @@ def generate_executive_html_dossier(
     </dl>
     <aside class="hk-here">
       <span class="hk-here__k">In Plain Words</span>
-      <p>This report proves—using live automated tests rather than a manual checklist—that connections stay private even if older encryption math breaks tomorrow. It proves that compact paired-fingerprint server IDs cut network connection size by <strong>{mtc_comp['wire_reduction_pct']}%</strong>, and a removed group member is locked out of future messages.</p>
+      <p>This report proves—using live automated tests rather than a manual checklist—that connections stay private even if older encryption math breaks tomorrow, compact paired-fingerprint server IDs cut network connection size by <strong>{mtc_comp['wire_reduction_pct']}%</strong>, and a removed group member is locked out of future messages.</p>
     </aside>
 
     <dl class="hk-counts" aria-label="The key results">
@@ -117,7 +138,7 @@ def generate_executive_html_dossier(
 
     <section class="cs-report__sec" aria-labelledby="fig-h">
       <h2 id="fig-h">Connection size, from this run</h2>
-      {connection_size_figure(mtc_comp, n=1, label="Measured here")}
+      {connection_size_figure(mtc_comp, n=1, label="Measured")}
     </section>
 
     <section class="cs-report__sec" aria-labelledby="drill-h">

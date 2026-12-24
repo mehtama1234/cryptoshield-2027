@@ -9,16 +9,16 @@
     .paper-wrap { max-width: 920px; margin: 32px auto 72px; padding: 0 24px; }
     .hero-title { font-size: 42px; margin: 6px 0 12px; letter-spacing: -0.02em; }
     .hero-lead { font-size: 18.5px; color: var(--muted); margin: 0 0 22px; max-width: 72ch; }
-    .meta-strip { display: flex; flex-wrap: wrap; gap: 18px; padding: 12px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); font-family: var(--font-label); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 18px; padding: 12px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); font-family: var(--font-label); font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .diagram-box { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 18px 20px; margin: 18px 0; }
-    .diagram-box h4 { font-family: var(--font-label); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--espresso); margin: 0 0 12px; }
+    .diagram-box h4 { font-family: var(--font-label); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--espresso); margin: 0 0 12px; }
     .step0-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; }
     .step0-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 5px; padding: 14px; }
-    .step0-card .num { font-family: var(--font-label); font-size: 12px; font-weight: 700; color: var(--rust); letter-spacing: 0.08em; text-transform: uppercase; }
+    .step0-card .num { font-family: var(--font-label); font-size: 14px; font-weight: 700; color: var(--rust); letter-spacing: 0.08em; text-transform: uppercase; }
     .step0-card h3 { margin: 4px 0 6px; font-size: 17px; }
     .step0-card p { margin: 0; font-size: 14.5px; }
     .worked-box { background: var(--sand); border: 1.5px solid var(--espresso); border-radius: 6px; padding: 16px 18px; margin: 16px 0; }
-    .worked-box .w-title { font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+    .worked-box .w-title { font-family: var(--font-label); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
     .boundary-note { border-left: 3px dashed var(--muted); padding: 10px 14px; background: var(--sand); font-size: 14.5px; color: var(--muted); margin-top: 14px; }
   </style>
 </head>
@@ -100,26 +100,26 @@
       <!-- Custom SVG Diagram 1: Public Wire Exchange -->
       <div class="diagram-box">
         <h4>Diagram 1 — Why Two Strangers Must Agree on a Secret Number Over Public Wires</h4>
-        <svg viewBox="0 0 820 155" width="100%" role="img" aria-label="Diagram showing Phone and Bank exchanging public forward numbers while an Eavesdropper on the cable copies them">
+        <div class="cs-svg-scroll"><svg style="min-width:760px" class="cs-wide-svg" viewBox="0 0 760 155" width="100%" role="img" aria-label="Diagram showing Phone and Bank exchanging public forward numbers while an Eavesdropper on the cable copies them">
           <rect x="16" y="34" width="150" height="72" rx="5" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
           <text x="91" y="64" text-anchor="middle" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#2b2622">Your Phone</text>
-          <text x="91" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5a5047">Holds secret A</text>
+          <text x="91" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#5a5047">Holds secret A</text>
 
-          <rect x="654" y="34" width="150" height="72" rx="5" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
-          <text x="729" y="64" text-anchor="middle" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#2b2622">Bank Server</text>
-          <text x="729" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5a5047">Holds secret B</text>
+          <rect x="594" y="34" width="150" height="72" rx="5" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
+          <text x="669" y="64" text-anchor="middle" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#2b2622">Bank Server</text>
+          <text x="669" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#5a5047">Holds secret B</text>
 
-          <line x1="166" y1="58" x2="654" y2="58" stroke="#3a2e26" stroke-width="2" />
-          <polygon points="654,58 644,53 644,63" fill="#3a2e26" />
-          <text x="410" y="48" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="700" fill="#3a2e26">PUBLIC FORWARD RESULT (SAFE TO COPY)</text>
+          <line x1="166" y1="58" x2="594" y2="58" stroke="#3a2e26" stroke-width="2" />
+          <polygon points="594,58 584,53 584,63" fill="#3a2e26" />
+          <text x="380" y="48" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="700" fill="#3a2e26">PUBLIC FORWARD RESULT (SAFE TO COPY)</text>
 
-          <line x1="654" y1="84" x2="166" y2="84" stroke="#3a2e26" stroke-width="2" />
+          <line x1="594" y1="84" x2="166" y2="84" stroke="#3a2e26" stroke-width="2" />
           <polygon points="166,84 176,79 176,89" fill="#3a2e26" />
 
-          <line x1="410" y1="84" x2="410" y2="112" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4 3" />
-          <rect x="275" y="112" width="270" height="32" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" />
-          <text x="410" y="132" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">LISTENER ON CABLE COPIES EVERY BYTE TODAY</text>
-        </svg>
+          <line x1="380" y1="84" x2="380" y2="112" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4 3" />
+          <rect x="205" y="112" width="350" height="32" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" />
+          <text x="380" y="132" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="700" fill="#9a4a22">LISTENER ON CABLE COPIES EVERY BYTE TODAY</text>
+        </svg></div>
       </div>
     </section>
 
@@ -137,8 +137,8 @@
         <p class="w-title">Check This Real 4-Step Pattern Yourself (Using 3 × 5 = 15)</p>
         <p style="margin:0 0 10px; font-size:15px;">Take the public product <strong>15</strong>. Multiply <code>2</code> by itself repeatedly and keep only the <strong>remainder after dividing by 15</strong>:</p>
         <!-- Custom SVG Diagram 2: Repeating Remainder Cycle -->
-        <svg viewBox="0 0 780 115" width="100%" role="img" aria-label="Diagram showing powers of 2 divided by 15 leaving remainders 2, 4, 8, 1, then repeating every 4 steps">
-          <g font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+        <div class="cs-svg-scroll"><svg style="min-width:780px" class="cs-wide-svg" viewBox="0 0 780 80" width="100%" role="img" aria-label="Diagram showing powers of 2 divided by 15 leaving remainders 2, 4, 8, 1, then repeating every 4 steps">
+          <g font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle">
             <rect x="10" y="16" width="120" height="52" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
             <text x="70" y="38" fill="#5a5047">2¹ ÷ 15</text><text x="70" y="58" font-weight="700" fill="#9a4a22">rem = 2</text>
 
@@ -154,8 +154,8 @@
             <rect x="590" y="16" width="175" height="52" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4 3"/>
             <text x="677" y="38" fill="#9a4a22" font-weight="700">2⁵ ÷ 15 → rem = 2</text><text x="677" y="58" fill="#9a4a22">REPEATS EVERY 4!</text>
           </g>
-          <text x="10" y="96" font-family="Source Serif 4, serif" font-size="14" fill="#2b2622">Once you know the repeat length is 4: divide 4 by 2 (= 2), compute 2² − 1 = 3 and 2² + 1 = 5 → exact secret primes 3 and 5.</text>
-        </svg>
+        </svg></div>
+        <p class="cs-svg-caption">Once you know the repeat length is 4: divide 4 by 2 (= 2), compute 2² − 1 = 3 and 2² + 1 = 5 → exact secret primes 3 and 5.</p>
       </div>
 
       <p>
@@ -165,18 +165,18 @@
       <!-- Chart 1: Gidney 20x Qubit Drop -->
       <div class="diagram-box">
         <h4>Chart 1 — Physical Quantum Bits Needed to Factor a 600-Digit (2048-Bit) Public Number</h4>
-        <svg viewBox="0 0 760 155" width="100%" role="img" aria-label="Bar chart showing 20x drop from 20 million quantum bits in 2019 to 897,864 in May 2025">
-          <text x="10" y="38" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="currentColor" font-weight="700">2019 ESTIMATE</text>
+        <div class="cs-svg-scroll"><svg style="min-width:760px" class="cs-wide-svg" viewBox="0 0 760 128" width="100%" role="img" aria-label="Bar chart showing 20x drop from 20 million quantum bits in 2019 to 897,864 in May 2025">
+          <text x="10" y="38" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" fill="currentColor" font-weight="700">2019 ESTIMATE</text>
           <rect x="145" y="18" width="520" height="28" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
-          <text x="675" y="37" font-family="IBM Plex Mono, monospace" font-size="13" fill="currentColor" font-weight="600">20,000,000</text>
+          <text x="675" y="37" font-family="IBM Plex Mono, monospace" font-size="14" fill="currentColor" font-weight="600">20,000,000</text>
 
-          <text x="10" y="94" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#9a4a22" font-weight="700">MAY 2025 (GIDNEY)</text>
+          <text x="10" y="94" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" fill="#9a4a22" font-weight="700">MAY 2025 (GIDNEY)</text>
           <rect x="145" y="74" width="24" height="28" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.5" />
-          <text x="180" y="93" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9a4a22" font-weight="700">897,864 physical quantum bits (20x fewer • ~5 days)</text>
+          <text x="180" y="93" font-family="IBM Plex Mono, monospace" font-size="14" fill="#9a4a22" font-weight="700">897,864 physical quantum bits (20x fewer • ~5 days)</text>
 
           <line x1="145" y1="120" x2="730" y2="120" stroke="#3a2e26" stroke-opacity="0.3" stroke-dasharray="4 4" />
-          <text x="145" y="142" font-family="Source Serif 4, serif" font-size="13" fill="#5a5047">Source: Craig Gidney (Google Quantum AI, May 21, 2025). Held at identical 0.1% gate error rate.</text>
-        </svg>
+        </svg></div>
+        <p class="cs-svg-caption">Source: Craig Gidney (Google Quantum AI, May 21, 2025). Held at identical 0.1% gate error rate.</p>
       </div>
 
       <div class="why-ladder">
@@ -267,34 +267,34 @@
       <!-- Chart 2: Live Wire Size -->
       <div class="diagram-box">
         <h4>Chart 2 — Live Network Connection Size: 3-Certificate Chain vs. Paired Fingerprint Tree</h4>
-        <svg viewBox="0 0 760 185" width="100%" role="img" aria-label="Wire size comparison showing 19,239 bytes exceeding 14,600 byte first burst versus 4,909 bytes fitting cleanly">
-          <text x="10" y="45" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="currentColor" font-weight="700">3-CERT CHAIN</text>
+        <div class="cs-svg-scroll"><svg style="min-width:760px" class="cs-wide-svg" viewBox="0 0 760 140" width="100%" role="img" aria-label="Wire size comparison showing 19,239 bytes exceeding 14,600 byte first burst versus 4,909 bytes fitting cleanly">
+          <text x="10" y="45" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" fill="currentColor" font-weight="700">3-CERT CHAIN</text>
           <rect x="175" y="25" width="490" height="28" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
-          <text x="673" y="44" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9a4a22" font-weight="700">19,239 B</text>
+          <text x="673" y="44" font-family="IBM Plex Mono, monospace" font-size="14" fill="#9a4a22" font-weight="700">19,239 B</text>
 
-          <text x="10" y="100" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="currentColor" font-weight="700">FINGERPRINT TREE</text>
+          <text x="10" y="100" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" fill="currentColor" font-weight="700">FINGERPRINT TREE</text>
           <rect x="175" y="80" width="125" height="28" fill="#3a2e26" />
-          <text x="310" y="99" font-family="IBM Plex Mono, monospace" font-size="13" fill="currentColor" font-weight="700">4,909 B (-74.5% • Fits in first burst)</text>
+          <text x="310" y="99" font-family="IBM Plex Mono, monospace" font-size="14" fill="currentColor" font-weight="700">4,909 B (-74.5% • Fits in first burst)</text>
 
           <line x1="547" y1="12" x2="547" y2="132" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5 4" />
-          <text x="553" y="128" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="#9a4a22" font-weight="700">FIRST NETWORK BURST LIMIT (14,600 B)</text>
-          <text x="10" y="165" font-family="Source Serif 4, serif" font-size="13" fill="#5a5047">Measured live over a local network connection. Paired fingerprint trees save 14,330 bytes per connection.</text>
-        </svg>
+          <text x="541" text-anchor="end" y="128" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" fill="#9a4a22" font-weight="700">FIRST NETWORK BURST LIMIT (14,600 B)</text>
+        </svg></div>
+        <p class="cs-svg-caption">Measured live over a local network connection. Paired fingerprint trees save 14,330 bytes per connection.</p>
       </div>
 
       <!-- Chart 3: Cloudflare Edge vs Origin Gap -->
       <div class="diagram-box">
         <h4>Chart 3 — Real-World Adoption Gap (Late 2026 Cloudflare Internet Measurements)</h4>
-        <svg viewBox="0 0 760 140" width="100%" role="img" aria-label="Dumbbell chart showing 71.2% browser traffic upgraded versus 13 to 18% of company servers">
+        <div class="cs-svg-scroll"><svg style="min-width:760px" class="cs-wide-svg" viewBox="0 0 760 104" width="100%" role="img" aria-label="Dumbbell chart showing 71.2% browser traffic upgraded versus 13 to 18% of company servers">
           <line x1="160" y1="60" x2="680" y2="60" stroke="#3a2e26" stroke-opacity="0.22" stroke-width="4" />
           <line x1="241" y1="60" x2="530" y2="60" stroke="#9a4a22" stroke-width="5" />
           <circle cx="241" cy="60" r="10" fill="#fbf7f0" stroke="#9a4a22" stroke-width="3" />
           <circle cx="530" cy="60" r="10" fill="#3a2e26" />
-          <text x="175" y="34" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9a4a22" font-weight="700">13–18% Company Servers</text>
-          <text x="485" y="34" font-family="IBM Plex Mono, monospace" font-size="13" fill="currentColor" font-weight="700">71.2% Browser Traffic</text>
-          <text x="315" y="92" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#9a4a22" font-weight="700">~82% OF COMPANY SERVERS NOT YET UPGRADED</text>
-          <text x="10" y="124" font-family="Source Serif 4, serif" font-size="13" fill="#5a5047">Browsers upgraded centrally. Internal company servers lag because teams cannot manually rewrite thousands of older apps.</text>
-        </svg>
+          <text x="175" y="34" font-family="IBM Plex Mono, monospace" font-size="14" fill="#9a4a22" font-weight="700">13–18% Company Servers</text>
+          <text x="485" y="34" font-family="IBM Plex Mono, monospace" font-size="14" fill="currentColor" font-weight="700">71.2% Browser Traffic</text>
+          <text x="315" y="92" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" fill="#9a4a22" font-weight="700">~82% OF COMPANY SERVERS NOT YET UPGRADED</text>
+        </svg></div>
+        <p class="cs-svg-caption">Browsers upgraded centrally. Internal company servers lag because teams cannot manually rewrite thousands of older apps.</p>
       </div>
     </section>
 
@@ -362,49 +362,14 @@
 
       <div class="diagram-box">
         <h4>Diagram 3 — Five Practical Parts That Complete the Upgrade From Start to Finish</h4>
-        <svg viewBox="0 0 760 198" width="100%" role="img" aria-label="Five part system showing Fast Leak-Free Math, Read-Only Network Listener, Automatic Code Updater, Compact Server-ID Issuer, and Scheduled Emergency Proof">
-          <rect x="8" y="20" width="138" height="136" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
-          <text x="18" y="40" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" fill="#9a4a22" font-weight="700">PART 1</text>
-          <text x="18" y="59" font-family="Fraunces, serif" font-size="13" fill="currentColor" font-weight="700">Fast Math Engine</text>
-          <text x="18" y="80" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">Uses fast machine code</text>
-          <text x="18" y="95" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">when installed; checks</text>
-          <text x="18" y="110" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">equal timing per input</text>
-          <text x="18" y="142" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9a4a22" font-weight="700">NO TIMING LEAK</text>
-
-          <rect x="159" y="20" width="138" height="136" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
-          <text x="169" y="40" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" fill="#9a4a22" font-weight="700">PART 2</text>
-          <text x="169" y="59" font-family="Fraunces, serif" font-size="13" fill="currentColor" font-weight="700">Network Listener</text>
-          <text x="169" y="80" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">Reads live openings</text>
-          <text x="169" y="95" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">untouched; finds old</text>
-          <text x="169" y="110" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">bought vendor servers</text>
-          <text x="169" y="142" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9a4a22" font-weight="700">ZERO TRAFFIC EDIT</text>
-
-          <rect x="310" y="20" width="138" height="136" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
-          <text x="320" y="40" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" fill="#9a4a22" font-weight="700">PART 3</text>
-          <text x="320" y="59" font-family="Fraunces, serif" font-size="13" fill="currentColor" font-weight="700">Code Updater</text>
-          <text x="320" y="80" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">Rewrites old lines in</text>
-          <text x="320" y="95" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">a safe test copy and</text>
-          <text x="320" y="110" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">drafts a human review</text>
-          <text x="320" y="142" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9a4a22" font-weight="700">0 &rarr; 100/100</text>
-
-          <rect x="461" y="20" width="138" height="136" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" />
-          <text x="471" y="40" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" fill="#9a4a22" font-weight="700">PART 4</text>
-          <text x="471" y="59" font-family="Fraunces, serif" font-size="13" fill="currentColor" font-weight="700">Compact ID Issuer</text>
-          <text x="471" y="80" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">Replaces expiring IDs</text>
-          <text x="471" y="95" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">with 476-byte paired</text>
-          <text x="471" y="110" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">fingerprint proofs</text>
-          <text x="471" y="142" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9a4a22" font-weight="700">-96.7% SMALLER</text>
-
-          <rect x="612" y="20" width="138" height="136" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
-          <text x="622" y="40" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" fill="#9a4a22" font-weight="700">PART 5</text>
-          <text x="622" y="59" font-family="Fraunces, serif" font-size="13" fill="currentColor" font-weight="700">Scheduled Proof</text>
-          <text x="622" y="80" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">Monthly emergency test</text>
-          <text x="622" y="95" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">+ tamper-proof log for</text>
-          <text x="622" y="110" font-family="Source Serif 4, serif" font-size="11" fill="#5a5047">auditors &amp; insurers</text>
-          <text x="622" y="142" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9a4a22" font-weight="700">SIGNED PROOF</text>
-
-          <text x="10" y="182" font-family="Source Serif 4, serif" font-size="12.5" fill="#5a5047">Verified live across 128 automated checks and 12/12 self-diagnostic checks with zero external packages required.</text>
-        </svg>
+        <ol class="cs-part-cards" aria-label="Five part system showing Fast Leak-Free Math, Read-Only Network Listener, Automatic Code Updater, Compact Server-ID Issuer, and Scheduled Emergency Proof">
+                  <li><span class="cs-pc-num">PART 1</span><b class="cs-pc-title">Fast Math Engine</b><span class="cs-pc-desc">Uses fast machine code when installed; checks equal timing per input</span><span class="cs-pc-stat">NO TIMING LEAK</span></li>
+                  <li><span class="cs-pc-num">PART 2</span><b class="cs-pc-title">Network Listener</b><span class="cs-pc-desc">Reads live openings untouched; finds old bought vendor servers</span><span class="cs-pc-stat">ZERO TRAFFIC EDIT</span></li>
+                  <li><span class="cs-pc-num">PART 3</span><b class="cs-pc-title">Code Updater</b><span class="cs-pc-desc">Rewrites old lines in a safe test copy and drafts a human review</span><span class="cs-pc-stat">0 &rarr; 100/100</span></li>
+                  <li class="is-focus"><span class="cs-pc-num">PART 4</span><b class="cs-pc-title">Compact ID Issuer</b><span class="cs-pc-desc">Replaces expiring IDs with 476-byte paired fingerprint proofs</span><span class="cs-pc-stat">-96.7% SMALLER</span></li>
+                  <li><span class="cs-pc-num">PART 5</span><b class="cs-pc-title">Scheduled Proof</b><span class="cs-pc-desc">Monthly emergency test + tamper-proof log for auditors &amp; insurers</span><span class="cs-pc-stat">SIGNED PROOF</span></li>
+                </ol>
+                <p class="cs-svg-caption">Verified live across 128 automated checks and 12/12 self-diagnostic checks with zero external packages required.</p>
       </div>
     </section>
 

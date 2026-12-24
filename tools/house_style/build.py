@@ -112,7 +112,7 @@ def build_workbench() -> None:
     page = ROOT / "web/index.html"
     comp = tls13_mtc.compare_live_x509_vs_mtc_tls13()
     text = page.read_text(encoding="utf-8")
-    text = replace_block(text, "FIG:connection", connection_size_figure(comp, n=1, label="Measured here"))
+    text = replace_block(text, "FIG:connection", connection_size_figure(comp, n=1, label="Measured"))
     page.write_text(text, encoding="utf-8")
     print("wrote", page.relative_to(ROOT), comp["x509_hybrid_tls13"]["total_wire_bytes"], comp["mtc_hybrid_tls13"]["total_wire_bytes"])
 

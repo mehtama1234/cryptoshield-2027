@@ -9,8 +9,8 @@ from __future__ import annotations
 import html
 from typing import Any, Dict
 
-# The proposed evidence labels for this repository (see tools/house_style/labels.txt).
-EVIDENCE_LABELS = ("Measured here", "Illustrative", "Assumed")
+# The evidence labels a figure may carry (tools/house_style/labels.txt). "Illustrative" is for drawings only.
+EVIDENCE_LABELS = ("Measured", "Simulated", "Planning estimate", "Assumed", "Not known", "Illustrative")
 
 # The first burst of data a new connection may send before it must wait for a reply, in bytes.
 # It is the same value the code checks against (cryptoshield/crypto/mtc_pki.py, TCP_IW10_BYTES).
@@ -21,7 +21,7 @@ def _fmt(n: int) -> str:
     return f"{int(n):,}"
 
 
-def connection_size_figure(mtc_comp: Dict[str, Any], n: int = 1, label: str = "Measured here") -> str:
+def connection_size_figure(mtc_comp: Dict[str, Any], n: int = 1, label: str = "Measured") -> str:
     """Two bars drawn to one scale: the connection with a three-file chain and the connection with a compact
     server ID, against the first-burst limit (a dashed line). ``mtc_comp`` is the result of
     ``tls13_mtc.compare_live_x509_vs_mtc_tls13()``; no number here is typed in by hand."""
