@@ -146,7 +146,7 @@ Even though the new math works, upgrading real networks runs into three physical
 
 ## Step 5: The Complete 5-Part System (How CryptoShield 2027 Solves Every Step)
 
-Most tools stop after printing a list of old encryption lines. **CryptoShield 2027** handles all five steps needed to finish the upgrade and keep it working—verified across **127 automated checks**:
+Most tools stop after printing a list of old encryption lines. **CryptoShield 2027** handles all five steps needed to finish the upgrade and keep it working—verified across **128 automated checks**:
 
 | Part | Plain-English Problem | How It Works (Zero Background Needed) | Verified Result |
 | :--- | :--- | :--- | :--- |
@@ -155,4 +155,27 @@ Most tools stop after printing a list of old encryption lines. **CryptoShield 20
 | **3. Automatic Code Updater** | Editing thousands of program files by hand takes months and causes outages. | Whenever a developer saves code, this tool copies the files into a separate test folder, updates old encryption lines automatically, verifies the tests pass, and prepares a ready-to-review change request for a human to approve. | Raises sample company code from **0/100 to 100/100** without touching live files until approved. |
 | **4. Automatic Compact Server-ID Issuer** | Every internal company server needs a signed ID file that expires and gets replaced automatically, and bulky 3-file chains (**14,436 bytes**) slow down connections. | Runs a standard automatic server-ID issuer that hands out compact paired-fingerprint tree proofs instead of bulky 3-file chains. | Cuts internal server IDs from **14,436 bytes down to 476 bytes (96.7% smaller)**. |
 | **5. Scheduled Emergency-Switch Proof** | Passing a check once does not prove a company stays safe months later after new software changes. | Runs a scheduled 6-step emergency test (turning off old math in a test copy to confirm logins and files keep working), locks each result into a log where every entry includes the fingerprint of the previous entry, warns if a score drops, and exports a signed proof file any auditor or insurer can check offline. | Independently verifiable proof for leaders, buyers, and insurers. |
+
+---
+
+## Step 6: All 8 Global Trends & the 35+ Startup Lean Landscape (2025–2026)
+
+Beyond web servers, the 2026–2031 shift spans **8 global trends (24 standalone deep-dive monographs and keynote decks in `docs/deep-dives/` and `academy/decks/`)**:
+1. **Two Independent Clocks:** 20× smaller quantum machines (`897,864` q-bits), 60-hour AI math breaks (`HAWK`), and compressed December 31, 2027 cutoffs.
+2. **Three Independent Math Families:** Noisy linear equations, deliberate bit-flip codes, and one-way 32-byte fingerprints.
+3. **Real Internet Wire & Chip Limits:** `1,460 B` packet splits, `14,600 B` first-burst ceilings solved by paired-fingerprint trees, and machine-checked equal-timing code.
+4. **Closing the 82% Internal Company Gap:** Finding hidden vendor binaries, pairing automatic code updaters with zero-code wrappers, and re-wrapping `2 KB` headers on 50-year `AES-256` archives.
+5. **Permanent Monthly Proof:** 5-minute policy swaps (`OpenSSL 3.5` / `SymCrypt`), DORA/NIS2 & insurer switch proof, and beyond-browser chats, `OpenSSH`, internal services, and AI software agents.
+6. **15-to-30-Year Physical Hardware:** `32 KB` car/medical/grid controllers, tamper-sealed bank vaults/payment cards/5G SIMs, and `600 ms` high-orbit satellites.
+7. **Money, Public Ledgers & Private Proofs:** ~6 million exposed Bitcoin & >50% Ethereum accounts, BIS Project Leap Phase 2 bank settlement, and `50 KB` quantum-safe `STARK` privacy proofs.
+8. **Supply Chains, AI Media Trust & Global Borders:** `UEFI` boot locks (`256 KB NVRAM`), late-2026 `C2PA 2.5` quantum-safe photo/video stamps, and conflicting U.S./EU/China/Korea mandates.
+
+### Lean Startup Map Across 35+ Active Companies (6 Categories)
+* **Discovery & Posture Scanners:** SandboxAQ (\$950M+ raised + \$500M CHIPS award), QIZ Security (\$36M), ISARA, CryptoNext (€11M) — *map risk, leave fixing and tree IDs to you*.
+* **Certificate Ops & Automated Repair:** Keyfactor (\$1B+ growth round, >\$200M ARR), Q.security (\$11.5M Seed, Nov 2026) — *automate certs/patches, skip closed vendor wire wrappers & timed switch drills*.
+* **Zero-Code Network Wrappers:** QuSecure (\$28M + \$3.9M USAF), pQCee (\$3.9M), Quantum Xchange, Qrypt, Quantropi, Arqit, EvolutionQ — *shield moving wires only, skip in-app signing & 50-year archives*.
+* **Silicon, Vaults & Verified Code:** PQShield (\$37M), Quantinuum (\$15.6B IPO), CE Labs & pereq (`libcrux`), Crypto4A, Securosys, SEALSQ — *low-level chips & libraries, no enterprise workflow*.
+* **Public Digital Ledgers:** Project Eleven (\$26M / \$120M val) — *public crypto chains (Bitcoin/Solana) only*.
+* **2026 AI Verification & Agent-Security Enablers:** **Collinear AI** (~\$10M, `SimLab` & `CWE-bench`), **Cajal** (YC W26, AI `Lean` formal proofs), **Armorer Labs** (YC F26, regulated AI-agent verification), **0.security** (YC F26, self-hosted local bug-fixing agents) — *validate deterministic verification & self-hosted deployment, but do not ship a 3-family crypto migration & tree-ID platform*.
+* **Open Unified Whitespace (CryptoShield 2027):** One self-hosted, zero-dependency Python 3.12 core uniting live wire discovery, dual-track fixes, `476 B` tree IDs (`-96.7%`), native equal-timing bridge, and monthly timed emergency-switch proof. See full teardown in `docs/startup-landscape-2026.md`.
 
