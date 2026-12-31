@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 1.1 — Faster Quantum Factoring (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 1.1 • Faster Quantum Factoring</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="1-1-faster-quantum-factoring.html" class="active">1.1 Quantum</a>
+      <a href="1-2-ai-math-shortcuts.html">1.2 AI Math</a>
+      <a href="1-3-compressed-2027-deadlines.html">1.3 Deadlines</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide slide-espresso active" data-notes="Introduce Sub-trend 1.1: how better math and error-correction layouts shrank the quantum machine needed to factor 600-digit bank keys by 20 times in May 2025.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 1 • Deep Dive 1.1 • Zero Assumed Background</p>
+          <h1>Faster Quantum Factoring: <em>20 Million Down to 897,864</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Why breaking standard 600-digit bank encryption dropped <strong>20 times</strong> in May 2025—explained from bits and <code>3 × 5 = 15</code> with zero jargon, exact numbers, and honest hardware boundaries.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">Google Research • May 2025</span>
+            <span class="stamp stamp-conflict">20× Smaller Machine</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hero_dual_clock_vault.jpg" alt="Architectural model of a dual-method encrypted vault" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 1.1 • Trend 1</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-notes="Ground everyone in 30 seconds: normal bit vs quantum bit vs logical quantum bit.">
+      <div>
+        <p class="kicker">Step 0 • Three Physical Facts Before Any Math</p>
+        <h2>Normal Bits, Quantum Bits, and <em>Why Noise Matters</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <h3>1. Prime Multiplication</h3>
+            <p style="font-size:14.5px;">Multiply two 300-digit primes into one 600-digit public number in under 1 millisecond. Normal computers need billions of years to reverse it.</p>
+          </div>
+          <div class="board-sand">
+            <h3>2. Quantum Bit Waves</h3>
+            <p style="font-size:14.5px;">A normal bit holds <code>0</code> or <code>1</code>. A <strong>quantum bit</strong> holds overlapping waves of both at once, testing repeating patterns all at once.</p>
+          </div>
+          <div class="board-sand">
+            <h3>3. Noisy vs. Reliable</h3>
+            <p style="font-size:14.5px;">Physical quantum bits make ~1 mistake per 1,000 steps. Grouping hundreds of noisy physical bits creates one reliable <strong>logical quantum bit</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Physical Foundations</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-notes="Walk through 3x5=15 live so every person sees how repeat length 4 immediately reveals 3 and 5.">
+      <div>
+        <p class="kicker">01 • Worked Tiny Example (3 × 5 = 15)</p>
+        <h2>How Quantum Waves Find Secret Primes: <em>The 4-Step Remainder Cycle</em></h2>
+        <p style="font-size:16px;">Divide powers of <code>2</code> by <code>15</code> and keep only the remainder:</p>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 118" width="100%" role="img" aria-label="Remainders of powers of 2 divided by 15 repeat every 4 steps: 2, 4, 8, 1, 2">
+            <g font-family="IBM Plex Mono, monospace" font-size="13.5" text-anchor="middle">
+              <rect x="10" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="70" y="36" fill="#54493f">2¹ ÷ 15</text><text x="70" y="57" font-weight="700" fill="#211a16">rem = 2</text>
+              <rect x="155" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="215" y="36" fill="#54493f">2² ÷ 15</text><text x="215" y="57" font-weight="700" fill="#211a16">rem = 4</text>
+              <rect x="300" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="360" y="36" fill="#54493f">2³ ÷ 15</text><text x="360" y="57" font-weight="700" fill="#211a16">rem = 8</text>
+              <rect x="445" y="14" width="120" height="54" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/>
+              <text x="505" y="36" fill="#54493f">2⁴ ÷ 15</text><text x="505" y="57" font-weight="700" fill="#211a16">rem = 1</text>
+              <rect x="590" y="14" width="175" height="54" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="677" y="36" fill="#9a4a22" font-weight="700">2⁵ ÷ 15 → rem = 2</text><text x="677" y="57" fill="#9a4a22">REPEATS EVERY 4</text>
+            </g>
+            <text x="10" y="100" font-family="Inter Tight, sans-serif" font-size="14.5" fill="#211a16">Repeat length = 4 → divide by 2 (= 2) → 2² − 1 = 3 and 2² + 1 = 5 → exact secret prime factors 3 and 5.</text>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Normal computers check remainders one by one (billions of years for 600 digits). Quantum waves cancel wrong repeat lengths and reinforce the true one.</p>
+      </div>
+      <div class="slide-foot"><span>Exact Factoring Mechanism</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-notes="Compare 2019 (20M physical quantum bits, 8 hours) vs May 2025 (897,864 physical quantum bits, ~5 days).">
+      <div>
+        <p class="kicker">02 • State of the Art (May 2025 Breakthrough)</p>
+        <h2>Craig Gidney (Google): <em>20× Smaller Machine to Break 600-Digit Keys</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 165" width="100%" role="img" aria-label="Bar chart showing 20 million physical quantum bits in 2019 dropping 20x to 897,864 in May 2025">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="36" font-size="13" font-weight="700" fill="#211a16">2019 BASELINE</text>
+              <rect x="175" y="18" width="540" height="28" rx="3" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="190" y="37" font-family="IBM Plex Mono, monospace" font-size="13" fill="#211a16" font-weight="700">20,000,000 physical quantum bits (8 hours)</text>
+
+              <text x="10" y="94" font-size="13" font-weight="700" fill="#9a4a22">MAY 2025 (GIDNEY)</text>
+              <rect x="175" y="76" width="26" height="28" rx="3" fill="#9a4a22" />
+              <text x="212" y="95" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#9a4a22" font-weight="700">897,864 physical quantum bits (~5 days • 20× FEWER)</text>
+
+              <text x="10" y="146" font-size="13.5" fill="#54493f">Assumes 0.1% physical error per step. Trade-off: 20× smaller hardware footprint in exchange for ~5 days of run time.</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>arXiv:2505.15917 • Google Quantum AI</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-notes="Explain all three concrete mathematical/layout innovations without jargon.">
+      <div>
+        <p class="kicker">03 • Three Concrete Innovations Behind the 20× Drop</p>
+        <h2>Better Math &amp; Storage Layouts—<em>Not Just Bigger Hardware</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Innovation 1</span>
+            <h3>Approximate Remainder Math</h3>
+            <p style="font-size:14.5px;">Computes remainders in smaller pieces instead of holding exact 600-digit numbers in quantum memory at every step—cutting core arithmetic steps by over 100×.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Innovation 2</span>
+            <h3>Dense Idle Storage</h3>
+            <p style="font-size:14.5px;">Packs waiting logical quantum bits into a tightly linked storage layout while idle, shrinking memory area sharply.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Innovation 3</span>
+            <h3>Direct State Preparation</h3>
+            <p style="font-size:14.5px;">Grows rare quantum helper states directly instead of building massive multi-stage filtering factories that once dominated chip space.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Why Estimates Keep Falling Every Few Years</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-notes="Walk through the 5 Whys on why 897,864 is still hard to build today AND why waiting is still dangerous.">
+      <div>
+        <p class="kicker">04 • Why It Is Hard (Five Whys on Quantum Hardware)</p>
+        <h2>Honest Reality: <em>Not Built Yet, Still Urgent Today</em></h2>
+        <div class="why-ladder">
+          <div class="why-step"><div class="why-num">Why 1</div><div><p class="why-q">Why is no 600-digit key broken today?</p><p class="why-a">Today's lab processors hold hundreds to a few thousand noisy physical quantum bits—still hundreds of times below 897,864.</p></div></div>
+          <div class="why-step"><div class="why-num">Why 2</div><div><p class="why-q">Why can engineers not simply wire 1,000 small chips together?</p><p class="why-a">Cooling near absolute zero, control wiring, and real-time error-decoding electronics create severe heat and engineering limits.</p></div></div>
+          <div class="why-step"><div class="why-num">Why 3</div><div><p class="why-q">Why does a 5-day run time still threaten banks and hospitals?</p><p class="why-a">Medical records and financial histories must stay private for 10 to 50 years—waiting 5 days to unlock copied traffic costs an attacker nothing.</p></div></div>
+          <div class="why-step why-root"><div class="why-num">Root</div><div><p class="why-q">Why could 897,864 drop again before 2030?</p><p class="why-a">Every major reduction since 2019 came from smarter math and error-correction codes, which continue improving every year.</p></div></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Honest Hardware Boundaries</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-notes="Clarify what quantum computers do NOT break: noisy linear equations and 32-byte one-way fingerprints have no repeating cycle.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • What Stops Quantum Factoring Cold</p>
+          <h2>No Repeating Remainder Cycle = <em>No Quantum Wave Shortcut</em></h2>
+          <div class="board-sand" style="margin-bottom:12px;">
+            <strong>Noisy Linear Equations:</strong> Adding tiny <code>+1 / -1</code> errors across 768 simple sums destroys any repeating cycle—leaving quantum wave interference nothing to amplify.
+          </div>
+          <div class="board-sand">
+            <strong>One-Way 32-Byte Fingerprints:</strong> Reversing a 32-byte fingerprint still requires more combinations than atoms in the observable universe.
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/lattice_city_grid.jpg" alt="Architectural model of high-dimensional noisy sums" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Mathematical Immunity</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-notes="Close with the 2027-2031 outlook: expect continued resource drops on paper alongside 10,000+ physical bit lab demos.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • 2027–2031 Outlook &amp; Next Deep Dive</p>
+        <h1>Upgrade Long-Lived Data <em>Before Hardware Catches Up to the Math</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Between 2027 and 2031, better error-correcting codes are expected to push paper estimates even lower while hardware scales into the tens of thousands of physical quantum bits. Protecting 10-to-50-year records starts today.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="1-2-ai-math-shortcuts.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 1.2 (AI Math Shortcuts) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 1.1 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 1.3 — Compressed 12-Month Deadlines (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 1.3 • Compressed 12-Month Deadlines</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="1-1-faster-quantum-factoring.html">1.1 Quantum</a>
+      <a href="1-2-ai-math-shortcuts.html">1.2 AI Math</a>
+      <a href="1-3-compressed-2027-deadlines.html" class="active">1.3 Deadlines</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide slide-espresso active" data-notes="Introduce Sub-trend 1.3: how Microsoft's Dec 31, 2027 cutoff, Jan 1, 2027 U.S. purchasing rules, and Oct/Dec 2026 advisories turned a 10-year project into a 12-month sprint.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 1 • Deep Dive 1.3 • Zero Assumed Background</p>
+          <h1>Compressed 12-Month Deadlines: <em>Why December 31, 2027 Breaks Business</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            How four 2026 government and platform directives collided to turn a 2035 compliance goal into a hard <strong>12-month operational cutoff</strong>—and the exact 90-day sequence to meet it.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">Jan 1, 2027 • U.S. Federal Rule</span>
+            <span class="stamp stamp-conflict">Dec 31, 2027 • Microsoft Cutoff</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/platform_five_pillars.jpg" alt="Architectural model of the five-part CryptoShield 2027 platform" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 1.3 • Trend 1</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-notes="Show the single plain-English formula anyone can check in 10 seconds.">
+      <div>
+        <p class="kicker">Step 0 • One Rule Anyone Can Check</p>
+        <h2>Data Lifespan + Upgrade Time <em>Must Beat the Cutoff</em></h2>
+        <div class="board-sand state-conflict" style="margin:18px 0; padding:22px;">
+          <p style="font-size:19px; margin:0;"><strong>If (Years Your Data Must Stay Private) + (Months Needed to Upgrade) &gt; (Months Until Old Math Breaks or Stops Being Accepted), You Are Already Behind.</strong></p>
+        </div>
+        <div class="grid-3">
+          <div class="board-sand"><strong>Hospital (20-Yr Records)</strong><p style="margin:4px 0 0; font-size:14px;">20 years + 12 months upgrade = already exposed today if sending old-math packets.</p></div>
+          <div class="board-sand"><strong>Bank (10-Yr Histories)</strong><p style="margin:4px 0 0; font-size:14px;">10 years + 9 months upgrade = must move to dual-method encryption now.</p></div>
+          <div class="board-sand"><strong>Cloud Supplier</strong><p style="margin:4px 0 0; font-size:14px;">Even short-lived logins fail if partners stop accepting old greetings after Dec 2027.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Why Waiting Until 2028 Fails</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-notes="Walk through the exact 2026-2035 timeline SVG.">
+      <div>
+        <p class="kicker">01 • Exact Global Timeline (2026–2035)</p>
+        <h2>Four Deadlines Colliding Into <em>One 12-Month Sprint</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 185" width="100%" role="img" aria-label="Timeline from Oct 2026 U.S. schedule, Dec 2026 Microsoft and USG advisories, Jan 2027 federal rule, Dec 2027 Microsoft cutoff, to 2030-2035 retirement">
+            <line x1="40" y1="88" x2="780" y2="88" stroke="#3a2e26" stroke-width="3" />
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <circle cx="95" cy="88" r="9" fill="#3a2e26" />
+              <text x="95" y="42" font-size="12" font-weight="700" fill="#211a16">OCT 2026</text>
+              <text x="95" y="60" font-size="11" fill="#54493f">U.S. Transition</text>
+              <text x="95" y="122" font-size="11" fill="#54493f">2030 deprecate</text>
+              <text x="95" y="138" font-size="11" fill="#54493f">2035 disallow</text>
+
+              <circle cx="275" cy="88" r="9" fill="#9a4a22" />
+              <text x="275" y="42" font-size="12" font-weight="700" fill="#9a4a22">DEC 2026</text>
+              <text x="275" y="60" font-size="11" fill="#54493f">USG &amp; Microsoft</text>
+              <text x="275" y="122" font-size="11" fill="#211a16">AI warnings +</text>
+              <text x="275" y="138" font-size="11" fill="#211a16">2-yr pull-forward</text>
+
+              <circle cx="455" cy="88" r="9" fill="#3a2e26" />
+              <text x="455" y="42" font-size="12" font-weight="700" fill="#211a16">JAN 1, 2027</text>
+              <text x="455" y="60" font-size="11" fill="#54493f">U.S. Gov Buying</text>
+              <text x="455" y="122" font-size="11" fill="#54493f">New national security</text>
+              <text x="455" y="138" font-size="11" fill="#54493f">purchases must comply</text>
+
+              <circle cx="625" cy="88" r="11" fill="#9a4a22" />
+              <text x="625" y="42" font-size="12.5" font-weight="700" fill="#9a4a22">DEC 31, 2027</text>
+              <text x="625" y="60" font-size="11" fill="#9a4a22">Microsoft Cutoff</text>
+              <text x="625" y="122" font-size="11" font-weight="700" fill="#211a16">Critical cloud &amp; OS</text>
+              <text x="625" y="138" font-size="11" font-weight="700" fill="#211a16">dual-method target</text>
+
+              <circle cx="755" cy="88" r="9" fill="#54493f" />
+              <text x="755" y="42" font-size="12" font-weight="700" fill="#211a16">2030–2035</text>
+              <text x="755" y="122" font-size="11" fill="#54493f">Old math</text>
+              <text x="755" y="138" font-size="11" fill="#54493f">fully retired</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Verified Global Schedule</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-notes="Explain the U.S. vs European rule difference and why it forces policy-driven switching.">
+      <div>
+        <p class="kicker">02 • U.S. vs. European Rules Divergence</p>
+        <h2>Why Global Software Cannot Hardcode <em>Just One Setting</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">U.S. National Security Rule</span>
+            <h3>Pure High-Strength Replacement</h3>
+            <p style="font-size:15px;">Prefers pure highest-level replacement math starting January 1, 2027 for new acquisitions, phasing out older math between 2030 and 2033.</p>
+          </div>
+          <div class="board-sand state-verified">
+            <span class="stamp stamp-solid">EU, Germany, France &amp; UK</span>
+            <h3>Mandatory Dual-Method Transition</h3>
+            <p style="font-size:15px;">Require or strongly prefer running old and new math <strong>together</strong> during transition so a surprise break in either one never exposes data.</p>
+          </div>
+        </div>
+        <div class="board-sand" style="margin-top:14px;">
+          <strong>Architectural Takeaway:</strong> Software serving both U.S. federal and European customers must switch between pure replacement and dual-method via one policy setting.
+        </div>
+      </div>
+      <div class="slide-foot"><span>Regulatory Reality</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-notes="Show the exact Cloudflare 71.2% vs 13-18% server gap.">
+      <div>
+        <p class="kicker">03 • Where Real Companies Stand Entering 2027</p>
+        <h2>71.2% of Browser Traffic Upgraded—<em>82% of Company Servers Behind</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 135" width="100%" role="img" aria-label="Dumbbell chart of 71.2% outer browser traffic versus 13 to 18% company servers">
+            <line x1="120" y1="58" x2="720" y2="58" stroke="#3a2e26" stroke-opacity="0.22" stroke-width="5" />
+            <line x1="214" y1="58" x2="547" y2="58" stroke="#9a4a22" stroke-width="6" />
+            <circle cx="214" cy="58" r="11" fill="#fbf7f0" stroke="#9a4a22" stroke-width="3.5" />
+            <circle cx="547" cy="58" r="11" fill="#3a2e26" />
+            <text x="135" y="30" font-family="IBM Plex Mono, monospace" font-size="14.5" fill="#9a4a22" font-weight="700">13–18% Company Servers</text>
+            <text x="485" y="30" font-family="IBM Plex Mono, monospace" font-size="14.5" fill="#211a16" font-weight="700">71.2% Outer Browser Traffic</text>
+            <text x="265" y="104" font-family="Inter Tight, sans-serif" font-size="15" fill="#9a4a22" font-weight="700">~82% OF INTERNAL COMPANY SERVERS NOT YET UPGRADED</text>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Cloudflare Late-2026 Internet Measurements</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-notes="Walk through the 90-day sequence every organization can run right now.">
+      <div>
+        <p class="kicker">04 • Concrete 90-Day Execution Plan</p>
+        <h2>How Any Organization Hits <em>December 31, 2027 Without Outages</em></h2>
+        <div class="grid-4" style="margin-top:16px;">
+          <div class="board-sand"><span class="stamp stamp-solid">Days 1–15</span><h3>Scan &amp; Gate</h3><p style="font-size:14px;">Scan code, binary IDs, and live traffic; block new weak code in builds.</p></div>
+          <div class="board-sand"><span class="stamp stamp-solid">Days 16–45</span><h3>Wrap Vendors</h3><p style="font-size:14px;">Put zero-code wrappers in front of uneditable bought vendor servers.</p></div>
+          <div class="board-sand"><span class="stamp stamp-solid">Days 46–75</span><h3>Auto-Update</h3><p style="font-size:14px;">Auto-update code (0 &rarr; 100), shrink internal IDs (-96.7%), re-wrap vaults.</p></div>
+          <div class="board-sand state-conflict"><span class="stamp stamp-conflict">Days 76–90</span><h3>Signed Proof</h3><p style="font-size:14px;">Run 6-step emergency switch test and export signed proof for buyers.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Closing the 82% Server Gap</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-notes="Explain how Q1 2027 vendor procurement clauses turn readiness into a sales accelerator.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Commercial Impact in Q1 2027</p>
+          <h2>Vendor Contracts Now Require <em>Verifiable Proof</em></h2>
+          <div class="board-sand" style="margin-bottom:12px;">
+            <strong>New Renewal Clauses:</strong> Starting Q1 2027, enterprise buyers are adding mandatory encryption inventories, dual-method support, and emergency-swap requirements into software renewals.
+          </div>
+          <div class="board-sand">
+            <strong>Sales Advantage:</strong> Handing a buyer an offline-verifiable signed readiness proof closes security reviews in minutes instead of months.
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/merkle_tree_certificates.jpg" alt="Architectural model of paired fingerprint tree certificates" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>From Compliance Cost to Deal Velocity</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-notes="Close Trend 1 and point back to the Start Here Landing Page or next Trend 2.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Trend 1 Complete (1.1, 1.2, 1.3)</p>
+        <h1>Two Independent Clocks. <em>One Concrete 90-Day Path.</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Faster quantum factoring (897,864 quantum bits), AI math shortcuts (HAWK broken in 60 hours), and December 31, 2027 cutoffs all point to the same conclusion: automate the upgrade and prove survival monthly.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Return to Start Here Landing Page &rarr;</a>
+          <a href="../architecture-deck.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Open Architecture Deck</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 1.3 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>
