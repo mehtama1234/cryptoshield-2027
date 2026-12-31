@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 4.1 — Finding Hidden Vendor Software on Live Networks (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 4.1 • Hidden Vendor Software</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="4-1-finding-hidden-vendor-software.html" class="active">4.1 Hidden Software</a>
+      <a href="4-2-code-updaters-and-network-wrappers.html">4.2 Updaters &amp; Wrappers</a>
+      <a href="4-3-rescrambling-long-term-archives.html">4.3 50-Year Archives</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Trend 4.1: why upgrading the public outer website leaves 82% of internal company servers exposed—and how live discovery finds closed vendor binaries.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 4 • Deep Dive 4.1 • Closing the 82% Internal Gap</p>
+          <h1>Finding Hidden Vendor Software: <em>Seeing Inside Live Networks</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            While 70% of outer web traffic is upgraded, roughly 82% of internal company servers still run breakable math—much of it buried inside compiled vendor binaries with no source code.
+            <span class="tech-text">(CycloneDX 1.6 CBOM + binary constant scanning + Linux eBPF uprobe runtime observation)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-conflict">82% Internal Server Gap</span>
+            <span class="stamp stamp-solid">Zero Source Code Needed</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/public_wire_exchange.jpg" alt="Architectural model of outer wire versus internal company server links" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 4.1 • Trend 4</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the sharp visual gap between outer traffic servers (70% upgraded) and internal company servers (18% upgraded, 82% still weak).">
+      <div>
+        <p class="kicker">Step 0 • The Outer-vs-Inner Visibility Trap</p>
+        <h2>Outer Websites Look Ready—<em>82% of Internal Servers Are Not</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 170" width="100%" role="img" aria-label="Comparison bar chart showing 70 percent outer edge traffic upgraded versus only 18 percent of internal company origin servers upgraded">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="34" font-size="13" font-weight="600" fill="#211a16">Public Outer Traffic Servers</text>
+              <rect x="245" y="18" width="490" height="28" rx="3" fill="#ece4d5" stroke="#3a2e26" />
+              <rect x="245" y="18" width="343" height="28" rx="3" fill="#3a2e26" />
+              <text x="258" y="37" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf7f0">~70% Quantum-Safe</text>
+
+              <text x="10" y="102" font-size="13" font-weight="600" fill="#211a16">Internal Company Servers</text>
+              <rect x="245" y="86" width="490" height="28" rx="3" fill="#9a4a22" />
+              <rect x="245" y="86" width="88" height="28" rx="3" fill="#3a2e26" />
+              <text x="253" y="105" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#fbf7f0">18%</text>
+              <text x="355" y="105" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#fbf7f0">82% Still Exposed (Databases, Billing, Vendor Boxes)</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Upgrading the public edge protects only the front door. Every internal link behind it remains wide open to traffic recording unless teams inventory and upgrade internal servers directly.</p>
+      </div>
+      <div class="slide-foot"><span>The 82% Enterprise Blind Spot</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why source-code scanning alone misses half of a real company's encryption.">
+      <div>
+        <p class="kicker">01 • Why Source Code Scanning Misses Half the Company</p>
+        <h2>Three Places Weak Encryption <em>Hides From Code Scanners</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Blind Spot 1</span>
+            <h3 style="margin-top:10px;">Bundled Vendor Binaries</h3>
+            <p style="font-size:14.5px;">Third-party tools (especially Go or custom-compiled apps) bake private copies of old math libraries inside the binary—untouched by OS patches.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Blind Spot 2</span>
+            <h3 style="margin-top:10px;">Live Runtime Fallbacks</h3>
+            <p style="font-size:14.5px;">A server configured for new math can still silently drop back to older math when talking to an unpatched partner box—invisible to static scans.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Blind Spot 3</span>
+            <h3 style="margin-top:10px;">Lost Legacy Tools</h3>
+            <p style="font-size:14.5px;">Ten-year-old internal billing and reporting engines often run in production long after the original source code repository disappeared.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Why Static Scans Fail Alone</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Introduce the two-half 2025–2026 SOTA discovery stack: CycloneDX 1.6 at rest + eBPF read-only probes in motion.">
+      <div>
+        <p class="kicker">02 • 2025–2026 State of the Art</p>
+        <h2>The Two-Half Discovery Stack: <em>At Rest + In Motion</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Half 1 • At Rest (Inventory)</span>
+            <h3 style="margin-top:10px;">CycloneDX 1.6 &amp; Binary Scans</h3>
+            <p style="font-size:14.5px;">Automated build pipelines unpack containers and scan compiled files for fixed math constants and certificate IDs—writing a standardized machine-readable encryption inventory.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Half 2 • In Motion (Runtime)</span>
+            <h3 style="margin-top:10px;">Read-Only OS Probes (<code>eBPF</code>)</h3>
+            <p style="font-size:14.5px;">Lightweight kernel probes observe encryption calls inside running Linux hosts without editing vendor code—tagging every weak connection with its exact process and container ID.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Modern Enterprise Discovery</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare all four discovery approaches side by side.">
+      <div>
+        <p class="kicker">03 • Discovery Methods Compared</p>
+        <h2>Only Combining Binary Scans + Live Probes <em>Eliminates Blind Spots</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Method</th><th>In-House Code</th><th>Vendor Binaries</th><th>Live Fallbacks</th><th>Main Limit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Manual Spreadsheets</strong></td><td>Partial</td><td>Rarely</td><td>No</td><td>Stale the day it is finished.</td></tr>
+            <tr><td><strong>Source Code Scanners</strong></td><td><strong>Yes</strong></td><td>No</td><td>No</td><td>Blind to bought software &amp; live overrides.</td></tr>
+            <tr><td><strong>Binary Constant Scanners</strong></td><td><strong>Yes</strong></td><td><strong>Yes</strong></td><td>No</td><td>Does not show whether weak code actually runs.</td></tr>
+            <tr><td><strong>Read-Only Host / Wire Monitors</strong></td><td>N/A</td><td><strong>Yes</strong></td><td><strong>Yes</strong></td><td>Must stay running to catch rare batch jobs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Tooling Matrix</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Discuss the three remaining discovery hurdles: seasonal batch jobs, closed hardware appliances, and prioritizing by data lifespan.">
+      <div>
+        <p class="kicker">04 • What Remains Hard (2026–2030)</p>
+        <h2>Three Discovery Gaps Teams Must <em>Plan Around</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Challenge 1</span>
+            <h3 style="margin-top:10px;">Quarterly Batch Jobs</h3>
+            <p style="font-size:14.5px;">A tax export or payroll sync that runs four times a year is completely invisible during a 7-day scan unless observation runs continuously.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Challenge 2</span>
+            <h3 style="margin-top:10px;">Closed Appliances</h3>
+            <p style="font-size:14.5px;">Medical scanners, printers, and factory boxes cannot install host probes—they must be observed from the nearest network switch.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Challenge 3</span>
+            <h3 style="margin-top:10px;">Risk Prioritization</h3>
+            <p style="font-size:14.5px;">Finding 14,000 weak servers only helps when ranked by how long the data must stay secret (10-year records first, 1-hour public feeds last).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Operational Hurdles</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 combines code scanning, live read-only wire observation, and CycloneDX 1.6 export.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Live Inside CryptoShield 2027</p>
+          <h2>Code Scanner + Live Observer + <em>Ranked Inventory Export</em></h2>
+          <p style="font-size:15.5px; margin-bottom:12px;">CryptoShield pairs repository scanning with a live read-only network observer that inspects real opening greetings and server replies across internal company networks.</p>
+          <p style="font-size:15.5px;">Every run exports a standardized CycloneDX 1.6 inventory ranked by data-retention lifetime so teams tackle the highest-risk internal servers first.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/platform_five_pillars.jpg" alt="CryptoShield five-pillar platform architecture" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Discovery Engine</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 4.1 and link directly to 4.2 Automatic Code Updaters & Zero-Code Network Wrappers.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Next Deep Dive</p>
+        <h1>You Found the 82% Gap—<em>Now Fix Both Buckets</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Discovery splits your estate into code you own and vendor binaries you cannot edit. Next: how automatic code updaters and zero-code network wrappers upgrade both before December 2027.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="4-2-code-updaters-and-network-wrappers.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 4.2 (Updaters &amp; Wrappers) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 4.1 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

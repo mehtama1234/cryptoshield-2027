@@ -126,6 +126,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
             "decks/3-1-packet-splits-and-firewalls.html",
             "decks/3-2-paired-fingerprint-tree-ids.html",
             "decks/3-3-equal-timing-verified-code.html",
+            "decks/4-1-finding-hidden-vendor-software.html",
+            "decks/4-2-code-updaters-and-network-wrappers.html",
+            "decks/4-3-rescrambling-long-term-archives.html",
         )
     ]
     for repo_md in (
@@ -144,6 +147,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
         "docs/deep-dives/3-1-packet-splits-and-firewalls.md",
         "docs/deep-dives/3-2-paired-fingerprint-tree-ids.md",
         "docs/deep-dives/3-3-equal-timing-verified-code.md",
+        "docs/deep-dives/4-1-finding-hidden-vendor-software.md",
+        "docs/deep-dives/4-2-code-updaters-and-network-wrappers.md",
+        "docs/deep-dives/4-3-rescrambling-long-term-archives.md",
         "examples/generated-reports/executive-readiness-report.md",
         "examples/generated-reports/certification-2027.md",
         "examples/generated-reports/pr-migration-summary.md",

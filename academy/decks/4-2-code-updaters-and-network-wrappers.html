@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 4.2 — Automatic Code Updaters &amp; Zero-Code Network Wrappers (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 4.2 • Updaters &amp; Wrappers</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="4-1-finding-hidden-vendor-software.html">4.1 Hidden Software</a>
+      <a href="4-2-code-updaters-and-network-wrappers.html" class="active">4.2 Updaters &amp; Wrappers</a>
+      <a href="4-3-rescrambling-long-term-archives.html">4.3 50-Year Archives</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 4.2: why real enterprises split upgrades into two tracks—automatic code updaters for in-house repos and zero-code network wrappers for closed vendor software.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 4 • Deep Dive 4.2 • Dual-Track Remediation</p>
+          <h1>Updaters &amp; Wrappers: <em>Fixing Code You Own and Code You Don't</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Manual rewrites across 2,000 internal services miss the 2027 deadline, and closed vendor binaries cannot be edited at all. Dual-track automation upgrades both safely.
+            <span class="tech-text">(AST codemod PR bots for in-house repos + Envoy / NGINX / Istio ztunnel PQ TLS gateways for legacy binaries)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">Track A: Structural Code Updater</span>
+            <span class="stamp stamp-conflict">Track B: Zero-Code Wrapper</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hybrid_lock_bridge.jpg" alt="Architectural model of a protective wrapper bridge" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 4.2 • Trend 4</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the two-bucket split visually with an SVG architecture diagram.">
+      <div>
+        <p class="kicker">Step 0 • Two Completely Different Upgrade Buckets</p>
+        <h2>Match the Tool to <em>Whether You Own the Source Code</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 185" width="100%" role="img" aria-label="Flowchart splitting enterprise applications into Track A in-house source code updated by structural code rewriters and Track B closed vendor binaries protected by zero-code network wrappers">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="20" y="64" width="165" height="54" rx="4" fill="#3a2e26" />
+              <text x="102" y="88" font-size="12.5" font-weight="600" fill="#fbf7f0">Discovered Service</text>
+              <text x="102" y="106" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e3b98f">Own source code?</text>
+
+              <line x1="185" y1="80" x2="275" y2="42" stroke="#3a2e26" stroke-width="1.8" />
+              <line x1="185" y1="102" x2="275" y2="140" stroke="#9a4a22" stroke-width="1.8" />
+
+              <rect x="275" y="14" width="235" height="54" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+              <text x="392" y="37" font-size="13" font-weight="600" fill="#211a16">YES → Automatic Code Updater</text>
+              <text x="392" y="55" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">Structural parse + test-gated edit</text>
+
+              <rect x="275" y="114" width="235" height="54" rx="4" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.4" />
+              <text x="392" y="137" font-size="13" font-weight="600" fill="#9a4a22">NO → Zero-Code Wrapper</text>
+              <text x="392" y="155" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">Envoy / NGINX / node tunnel</text>
+
+              <line x1="510" y1="41" x2="575" y2="41" stroke="#3a2e26" stroke-width="1.6" />
+              <line x1="510" y1="141" x2="575" y2="141" stroke="#9a4a22" stroke-width="1.6" />
+
+              <rect x="575" y="14" width="225" height="54" rx="4" fill="#3a2e26" />
+              <text x="687" y="37" font-size="12.5" font-weight="600" fill="#fbf7f0">Full-Stack Fix</text>
+              <text x="687" y="55" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e3b98f">Wire + signing + disk files</text>
+
+              <rect x="575" y="114" width="225" height="54" rx="4" fill="#3a2e26" />
+              <text x="687" y="137" font-size="12.5" font-weight="600" fill="#fbf7f0">Instant Wire Shield</text>
+              <text x="687" y="155" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e3b98f">Zero vendor code edits</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Dual-Track Architecture</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why simple text search-and-replace breaks code and why structural syntax parsing is required.">
+      <div>
+        <p class="kicker">01 • Track A: Automatic Code Updaters</p>
+        <h2>Why Structural Parsing Beats <em>Search-and-Replace</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Step 1 • Parse</span>
+            <h3 style="margin-top:10px;">Grammar-Aware Detection</h3>
+            <p style="font-size:14.5px;">Reads the language syntax tree to find live encryption calls while ignoring comments, documentation strings, and harmless test names.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Step 2 • Rewrite</span>
+            <h3 style="margin-top:10px;">Policy-Driven Swaps</h3>
+            <p style="font-size:14.5px;">Replaces hardcoded prime-number calls with central policy wrappers and flags fixed `256`-byte buffers that would crash on `1,184`-byte keys.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Step 3 • Verify</span>
+            <h3 style="margin-top:10px;">Test-Gated Proposals</h3>
+            <p style="font-size:14.5px;">Runs the service's own unit tests before opening a reviewable change proposal—keeping human reviewers fast and confident.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Track A • In-House Repositories</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain how zero-code network wrappers protect closed vendor binaries in days instead of years.">
+      <div>
+        <p class="kicker">02 • Track B: Zero-Code Network Wrappers</p>
+        <h2>Protect 1,000 Legacy Vendor Servers in <em>Days, Not Years</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">How the Wrapper Works</span>
+            <p style="font-size:14.5px; margin-top:10px;">A modern gateway (Envoy, NGINX, or a node-level cluster tunnel built on OpenSSL 3.5+ or Go 1.24+) sits directly in front of the closed-source binary. It speaks combined quantum-safe math on the external network and hands clean traffic over a locked local socket to the legacy app.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Honest Scope Boundary</span>
+            <h3 style="margin-top:10px;">Wire Confidentiality Only</h3>
+            <p style="font-size:14.5px;">A wrapper stops traffic recording on the wire immediately—and lets you swap algorithms later from one central config—but it does <strong>not</strong> rewrite how a legacy app signs internal documents or encrypts database rows.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Track B • Closed-Source Binaries</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare Track A and Track B across all five operational dimensions.">
+      <div>
+        <p class="kicker">03 • Side-by-Side Comparison</p>
+        <h2>Speed Today vs. <em>Full-Stack Coverage</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Dimension</th><th>Automatic Code Updater</th><th>Zero-Code Network Wrapper</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Closed Vendor Binaries</strong></td><td>Impossible without source</td><td><strong>Works immediately</strong></td></tr>
+            <tr><td><strong>Time to Protect 1,000 Servers</strong></td><td>Months (per-repo reviews)</td><td><strong>Days</strong> (central rollout)</td></tr>
+            <tr><td><strong>Wire Traffic Secrecy</strong></td><td>Yes</td><td><strong>Yes</strong></td></tr>
+            <tr><td><strong>In-App Signing &amp; Disk Files</strong></td><td><strong>Yes</strong></td><td>No</td></tr>
+            <tr><td><strong>Future Math Swaps</strong></td><td>Re-run updaters per repo</td><td><strong>Instant</strong> central policy change</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Comparative Playbook</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Highlight the three subtle traps teams hit during large-scale rollouts: pinned legacy IDs, fixed database columns, and review overload.">
+      <div>
+        <p class="kicker">04 • Three Hidden Traps During Rollout</p>
+        <h2>What Breaks When Teams <em>Rush Automation</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Trap 1</span>
+            <h3 style="margin-top:10px;">Pinned Legacy IDs</h3>
+            <p style="font-size:14.5px;">Old vendor clients that hardcode or inspect older server identity formats can reject new quantum-safe certificates even behind a wrapper.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Trap 2</span>
+            <h3 style="margin-top:10px;">Tiny Database Columns</h3>
+            <p style="font-size:14.5px;">Storing a `3,309`-byte signature inside an old `512`-byte database column truncates the signature silently and breaks login verification.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Trap 3</span>
+            <h3 style="margin-top:10px;">Reviewer Fatigue</h3>
+            <p style="font-size:14.5px;">Opening 1,000 unbatched code changes in one day stalls engineering teams. Changes must be grouped by owner with attached test proof.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Production Rollout Lessons</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 delivers both structural code updates and wrapper blueprints from one platform.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Live Inside CryptoShield 2027</p>
+          <h2>Both Tracks Built Into <em>One Unified Workflow</em></h2>
+          <p style="font-size:15.5px; margin-bottom:12px;">CryptoShield structurally scans and rewrites in-house code with verified test summaries while generating ready-to-deploy gateway wrapper configs for every closed vendor server found on the wire.</p>
+          <p style="font-size:15.5px;">That lets teams shield 82% of internal wire traffic in weeks while upgrading in-house signing code cleanly over the next quarters.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/platform_five_pillars.jpg" alt="CryptoShield five-pillar platform architecture" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Dual-Track Remediation</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 4.2 and link directly to 4.3 Re-Scrambling 10-to-50-Year Stored Archives.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Next Deep Dive</p>
+        <h1>Live Traffic Is Shielded—<em>Now Check the 50-Year Vaults</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Protecting moving traffic still leaves petabytes of medical, legal, and financial archives sitting on disk. Next: why re-wrapping a 2 KB header saves you from re-scrambling 10 GB files.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="4-3-rescrambling-long-term-archives.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 4.3 (50-Year Archives) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 4.2 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

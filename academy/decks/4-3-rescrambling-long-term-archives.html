@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 4.3 — Re-Scrambling 10-to-50-Year Stored Archives (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 4.3 • 10-to-50-Year Archives</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="4-1-finding-hidden-vendor-software.html">4.1 Hidden Software</a>
+      <a href="4-2-code-updaters-and-network-wrappers.html">4.2 Updaters &amp; Wrappers</a>
+      <a href="4-3-rescrambling-long-term-archives.html" class="active">4.3 50-Year Archives</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 4.3: why AES-256 bulk archives survive quantum search, why their RSA key wrappers do not, and how fast header re-wrapping saves petabytes of rework.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 4 • Deep Dive 4.3 • Long-Term Data at Rest</p>
+          <h1>50-Year Stored Archives: <em>Re-Wrap the Header, Keep the Payload</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            You do not have to re-scramble petabytes of <code>AES-256</code> archives from scratch—you only have to re-wrap the tiny 32-byte file key inside each header before weak master wrappers fall.
+            <span class="tech-text">(Envelope encryption: AES-256 DEK resilient to Grover vs. RSA/ECDH KEK rotation to ML-KEM-1024)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">AES-256: 50+ Yr Safe</span>
+            <span class="stamp stamp-conflict">Weak Wrapper: Urgent</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hero_dual_clock_vault.jpg" alt="Architectural model of a long-term encrypted archive vault" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 4.3 • Trend 4</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the two-layer envelope structure: 10 GB bulk payload locked by AES-256, plus a 2 KB header wrapping the 32-byte File Key.">
+      <div>
+        <p class="kicker">Step 0 • How Every Modern Archive Locks a 10 GB File</p>
+        <h2>Two Layers: <em>Fast Bulk Scrambling + Tiny Key Wrapper</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 175" width="100%" role="img" aria-label="Diagram of two-layer envelope storage showing a tiny 2 KB header wrapping a 32-byte File Key next to an untouched 10 GB AES-256 data payload">
+            <g font-family="Inter Tight, sans-serif">
+              <rect x="20" y="34" width="245" height="96" rx="5" fill="#9a4a22" />
+              <text x="142" y="64" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fbf7f0">Tiny File Header (~2 KB)</text>
+              <text x="142" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#fbf7f0">32-byte File Key wrapped</text>
+              <text x="142" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#e3b98f">by Master Key → RE-WRAP</text>
+
+              <rect x="285" y="34" width="515" height="96" rx="5" fill="#3a2e26" />
+              <text x="542" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#fbf7f0">10-Gigabyte Archive Payload (AES-256)</text>
+              <text x="542" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e3b98f">2^128 effective strength even against quantum search → LEAVE UNTOUCHED</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Updating the 2 KB header to a quantum-safe Master Key protects the entire 10 GB archive at <strong>1,000,000× lower I/O cost</strong> than decrypting and re-encrypting the full file.</p>
+      </div>
+      <div class="slide-foot"><span>Two-Layer Archive Math</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Clarify exactly which ciphers survive quantum search (AES-256) and which must be replaced (AES-128, RSA-2048 wrappers).">
+      <div>
+        <p class="kicker">01 • Exact Decision Matrix for Stored Data</p>
+        <h2>Know What Needs <em>Re-Wrapping</em> vs. Full <em>Re-Scrambling</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Archive Layer</th><th>Current Math</th><th>Quantum Impact</th><th>Action Required</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inner Bulk File</strong></td><td><code>AES-256</code></td><td>Effective strength stays 2<sup>128</sup> (physically unbreakable)</td><td><strong>Keep untouched</strong></td></tr>
+            <tr><td><strong>Inner Bulk File (Old)</strong></td><td><code>AES-128</code> / <code>3DES</code></td><td>Drops to 2<sup>64</sup> or weaker — unsafe for 20+ yr records</td><td><strong>Full re-scramble to AES-256</strong></td></tr>
+            <tr><td><strong>Outer Key Wrapper</strong></td><td><code>RSA-2048</code> / old curves</td><td>Broken completely — exposes the 32-byte File Key</td><td><strong>Urgent header re-wrap</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Quantum Risk by Layer</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Walk through the 4-step 2025–2026 lifecycle for 10-to-50-year regulated archives.">
+      <div>
+        <p class="kicker">02 • 2025–2026 Lifecycle Playbook</p>
+        <h2>Four Steps to Secure <em>10-to-50-Year Archives</em></h2>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Steps 1 &amp; 2 • Audit &amp; New Master Key</span>
+            <p style="font-size:14.5px; margin-top:8px;"><strong>1. Inspect headers:</strong> Separate <code>AES-256</code> stores from legacy <code>AES-128</code> stores.<br/><strong>2. Create quantum-safe Master Keys:</strong> Generate high-security noisy-equation (`1,568`-byte tier) Master Keys inside the central key vault.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Steps 3 &amp; 4 • Dual Sweep &amp; Erase</span>
+            <p style="font-size:14.5px; margin-top:8px;"><strong>3. Dual-mode re-wrap:</strong> Run overnight background sweepers plus automatic on-read upgrades.<br/><strong>4. Erase retired Master Keys:</strong> Permanently destroy old weak Master Keys once 100% of headers migrate.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Multi-Decade Key Lifecycle</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare cost and speed on 1 petabyte of archives: hours for header re-wrap vs weeks for full re-scramble.">
+      <div>
+        <p class="kicker">03 • Cost &amp; Speed on 1 Petabyte of Storage</p>
+        <h2>Header Re-Wrapping Saves <em>Weeks of Compute &amp; Cloud Bills</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Header Re-Wrap</span>
+            <h3 style="margin-top:10px;">Hours • ~2 KB / File</h3>
+            <p style="font-size:14.5px;">Best path whenever inner files already use <code>AES-256</code>. Zero bulk data movement across storage tiers.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Full Re-Scramble</span>
+            <h3 style="margin-top:10px;">Weeks • All 10 GB / File</h3>
+            <p style="font-size:14.5px;">Required only for legacy <code>AES-128</code> / <code>3DES</code> stores or records whose inner File Key may have leaked.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Wait Until 2030</span>
+            <h3 style="margin-top:10px;">Zero Today • Total Loss</h3>
+            <p style="font-size:14.5px;">Any stolen backup carrying an old <code>RSA-2048</code> wrapper stays permanently unlockable by future quantum machines.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Petabyte Economics</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the three open challenges for 20-to-50-year archives: write-once compliance media, long-term timestamps, and offline magnetic tapes.">
+      <div>
+        <p class="kicker">04 • Three Unsolved Archive Challenges</p>
+        <h2>Write-Once Backups, <em>2045 Signatures</em> &amp; Off-Site Tapes</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Hurdle 1</span>
+            <h3 style="margin-top:10px;">Write-Once Compliance</h3>
+            <p style="font-size:14.5px;">Anti-ransomware locked backups forbid editing headers in place—requiring detached quantum-safe key-wrapper manifests or fresh copies.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Hurdle 2</span>
+            <h3 style="margin-top:10px;">2045 Proof of Integrity</h3>
+            <p style="font-size:14.5px;">Proving in 2045 that a 2026 record was never altered requires periodic re-stamping with one-way fingerprint timestamps before old signatures expire.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Hurdle 3</span>
+            <h3 style="margin-top:10px;">Offline Vault Tapes</h3>
+            <p style="font-size:14.5px;">Physical magnetic tapes stored in off-site vaults often lack any digital catalog of which wrapper locked them years ago.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>50-Year Operational Edge Cases</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 ranks archives by retention horizon and plans re-wrap vs re-scramble budgets.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Live Inside CryptoShield 2027</p>
+          <h2>Retention-Horizon Ranking &amp; <em>Re-Wrap Planning</em></h2>
+          <p style="font-size:15.5px; margin-bottom:12px;">CryptoShield scores every discovered archive by its real secrecy lifetime (10, 25, or 50 years), putting long-lived regulated records ahead of short-lived caches.</p>
+          <p style="font-size:15.5px;">By distinguishing `AES-256` stores from legacy `AES-128` stores, teams re-wrap headers in hours instead of paying to re-scramble petabytes unnecessarily.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hero_dual_clock_vault.jpg" alt="Dual clock archive vault model" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Archive Planner</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close Trend 4 and preview Trend 5: Moving From One-Time Upgrades to Permanent Monthly Proof.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Trend 4 Complete &amp; Final Trend Preview</p>
+        <h1>The 82% Internal Gap Closed—<em>Now Make It Permanent</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Trend 4 covered finding hidden vendor software, dual-track remediation, and 50-year archive re-wrapping. Next in Trend 5: policy-driven instant swapping, scheduled emergency-switch proof, and securing group chats and software agents.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+          <a href="../whitepaper.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Read Full Whitepaper</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 4.3 • Trend 4 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>
