@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 5.1 — Policy-Driven Instant Swapping (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 5.1 • Policy-Driven Swapping</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="5-1-policy-driven-instant-swapping.html" class="active">5.1 Instant Swap</a>
+      <a href="5-2-scheduled-emergency-switch-proof.html">5.2 Switch Proof</a>
+      <a href="5-3-group-chats-services-and-agents.html">5.3 Chats &amp; Agents</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Trend 5.1: moving math selection out of hardcoded app files into central policy layers so future upgrades take 5 minutes instead of 3 years.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 5 • Deep Dive 5.1 • Permanent Readiness</p>
+          <h1>Policy-Driven Instant Swapping: <em>5 Minutes Instead of 3 Years</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            2027 will not be the last math upgrade. Separating business goals from math providers lets companies switch families across thousands of servers without rewriting applications.
+            <span class="tech-text">(OpenSSL 3.5 Providers, Microsoft SymCrypt/CNG/SCOSSL, NIST SP 1800-38 crypto-agility)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">Zero Hardcoded Math</span>
+            <span class="stamp stamp-conflict">Central Policy Switch</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/platform_five_pillars.jpg" alt="Architectural model of modular policy-driven swapping" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 5.1 • Trend 5</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show visually how hardcoded apps force 3-year rewrites vs how a central policy + provider layer swaps math cleanly.">
+      <div>
+        <p class="kicker">Step 0 • Hardcoded Code vs. Central Policy Layer</p>
+        <h2>Apps Ask for a <em>Security Goal</em>—Policy Picks the Math</h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 185" width="100%" role="img" aria-label="Architecture diagram showing applications calling a stable policy layer which dynamically routes to noisy equations, bit-flip codes, or one-way fingerprints">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="20" y="56" width="175" height="68" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+              <text x="107" y="84" font-size="13" font-weight="600" fill="#211a16">Company Apps</text>
+              <text x="107" y="106" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">"Protect 10-yr data"</text>
+
+              <line x1="195" y1="90" x2="265" y2="90" stroke="#3a2e26" stroke-width="1.8" />
+
+              <rect x="265" y="42" width="225" height="96" rx="4" fill="#3a2e26" />
+              <text x="377" y="76" font-size="13.5" font-weight="600" fill="#fbf7f0">Central Policy &amp; Provider</text>
+              <text x="377" y="98" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e3b98f">OpenSSL 3.5 / SymCrypt</text>
+              <text x="377" y="118" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e5dacb">Opaque handles • Zero recompile</text>
+
+              <line x1="490" y1="64" x2="565" y2="34" stroke="#3a2e26" stroke-width="1.6" />
+              <line x1="490" y1="90" x2="565" y2="90" stroke="#54493f" stroke-width="1.6" />
+              <line x1="490" y1="116" x2="565" y2="146" stroke="#9a4a22" stroke-width="1.6" />
+
+              <rect x="565" y="12" width="235" height="44" rx="4" fill="#ece4d5" stroke="#3a2e26" />
+              <text x="682" y="39" font-size="12.5" font-weight="600" fill="#211a16">Primary: Noisy Equations</text>
+
+              <rect x="565" y="68" width="235" height="44" rx="4" fill="#ece4d5" stroke="#54493f" />
+              <text x="682" y="95" font-size="12.5" font-weight="600" fill="#211a16">Backup: Bit-Flip Codes</text>
+
+              <rect x="565" y="124" width="235" height="44" rx="4" fill="#ece4d5" stroke="#9a4a22" />
+              <text x="682" y="151" font-size="12.5" font-weight="600" fill="#9a4a22">Fallback: 32-B Fingerprints</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Decoupled Provider Design</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Summarize the three 2025–2026 platform building blocks that make policy-driven swapping real across Linux and Windows.">
+      <div>
+        <p class="kicker">01 • 2025–2026 Infrastructure Milestones</p>
+        <h2>Three Building Blocks Enabling <em>Zero-Rewrite Swaps</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Building Block</th><th>What It Does</th><th>Why It Matters</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OpenSSL 3.5 Providers</strong></td><td>Separates app calls from loadable math modules with opaque key handles.</td><td>One config change swaps math across Linux servers without recompiling apps.</td></tr>
+            <tr><td><strong>Microsoft SymCrypt &amp; CNG</strong></td><td>Unified core engine for Windows + Linux bridge (<code>SCOSSL</code>).</td><td>Enforces identical quantum-safe policy across mixed Windows/Linux fleets.</td></tr>
+            <tr><td><strong>External Policy Plane</strong></td><td>Maps business tiers to ordered primary + backup math families.</td><td>Promotes backup math in minutes if a sudden math shortcut appears.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>2025–2026 Platform Stack</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Walk through the four engineering rules that keep policy-driven swaps from crashing live applications.">
+      <div>
+        <p class="kicker">02 • Four Engineering Rules for Safe Swapping</p>
+        <h2>Why Swapping Fails Without <em>Opaque Handles &amp; Tagged Headers</em></h2>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Rules 1 &amp; 2 • Data Independence</span>
+            <p style="font-size:14.5px; margin-top:8px;"><strong>1. Opaque key handles:</strong> Apps never assume a fixed 32-byte or 256-byte buffer length.<br/><strong>2. Self-describing headers:</strong> Every stored file carries its math ID tag so old data stays readable after a switch.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Rules 3 &amp; 4 • Safe Rollouts</span>
+            <p style="font-size:14.5px; margin-top:8px;"><strong>3. Ordered preference lists:</strong> Servers advertise Primary + Backup so staggered rolling updates never drop links.<br/><strong>4. Zero silent weakening:</strong> Policies block falling back to broken prime math once upgraded.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Safe Swap Rules</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Highlight the three real-world obstacles that still trip up instant swaps: database columns, multi-language drift, and untested backups.">
+      <div>
+        <p class="kicker">03 • What Still Breaks Instant Swaps in Practice</p>
+        <h2>Three Gaps Outside the <em>Encryption Library</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Obstacle 1</span>
+            <h3 style="margin-top:10px;">Fixed Database Columns</h3>
+            <p style="font-size:14.5px;">A clean provider swap still crashes if an old database column truncates a `3,309`-byte signature down to `512` bytes.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Obstacle 2</span>
+            <h3 style="margin-top:10px;">Six-Language Drift</h3>
+            <p style="font-size:14.5px;">Keeping Java, Go, Python, Rust, OpenSSL, and Windows aligned to one central policy file requires automated drift checks.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Obstacle 3</span>
+            <h3 style="margin-top:10px;">Untested Backups</h3>
+            <p style="font-size:14.5px;">A backup math policy that sits untouched for three years almost always fails during a real emergency unless practiced regularly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Real-World Swap Limits</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 enforces policy-driven swapping and flags hardcoded algorithm names.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Live Inside CryptoShield 2027</p>
+          <h2>Central Policy Engine + <em>Zero-Hardcoding Guardrails</em></h2>
+          <p style="font-size:15.5px; margin-bottom:12px;">CryptoShield lets teams switch smoothly across all three standardized math families from one policy file while automated code checks block hardcoded algorithm names and fixed byte buffers before merge.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hybrid_lock_bridge.jpg" alt="Modular bridge switching between math families" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Policy Engine</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Contrast the 2024–2027 emergency migration cost against post-2027 policy-driven agility.">
+      <div>
+        <p class="kicker">05 • The Economic Payoff (2027–2031)</p>
+        <h2>Pay the Architecture Cost <em>Once</em>—Never Repeat 2027</h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Hardcoded Migration</span>
+            <p style="font-size:15px; margin-top:8px;">3–5 years of manual engineering every time a new math shortcut or standard update arrives.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Policy-Driven Architecture</span>
+            <p style="font-size:15px; margin-top:8px;">Minutes to roll out a backup family across thousands of servers—turning future math shifts into routine maintenance.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Long-Term Agility Payoff</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 5.1 and link directly to 5.2 Scheduled Emergency-Switch Proof for Boards & Insurers.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Next Deep Dive</p>
+        <h1>A Switch You Never Test <em>Is Not a Backup</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Once your policy layer can swap math in minutes, regulators, boards, and cyber insurers want monthly measured proof that it actually works. Next: Deep Dive 5.2.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="5-2-scheduled-emergency-switch-proof.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 5.2 (Emergency-Switch Proof) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 5.1 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

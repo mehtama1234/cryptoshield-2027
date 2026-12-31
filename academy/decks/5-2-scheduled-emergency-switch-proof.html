@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 5.2 — Scheduled Emergency-Switch Proof for Boards &amp; Insurers (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 5.2 • Emergency-Switch Proof</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="5-1-policy-driven-instant-swapping.html">5.1 Instant Swap</a>
+      <a href="5-2-scheduled-emergency-switch-proof.html" class="active">5.2 Switch Proof</a>
+      <a href="5-3-group-chats-services-and-agents.html">5.3 Chats &amp; Agents</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 5.2: why DORA, NIS2, boards, and cyber insurers now demand measured monthly switch proof instead of annual PDF checklists.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 5 • Deep Dive 5.2 • Governance &amp; Assurance</p>
+          <h1>Emergency-Switch Proof: <em>Monthly Evidence for Boards &amp; Insurers</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Annual checklists go stale in 90 days. Binding European resilience laws and cyber insurance underwriters now require live, timed proof that your backup math switch actually works.
+            <span class="tech-text">(DORA RTS / NIS2 management accountability + continuous cryptographic assurance &amp; failover drills)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">DORA &amp; NIS2 Aligned</span>
+            <span class="stamp stamp-conflict">Timed Switch Proof</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hero_dual_clock_vault.jpg" alt="Architectural model of timed resilience verification" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 5.2 • Trend 5</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why two external pressures—European laws (DORA/NIS2) and cyber insurers—moved encryption into the boardroom.">
+      <div>
+        <p class="kicker">Step 0 • Why Encryption Moved to the Boardroom</p>
+        <h2>Two External Forces Replaced <em>Yes/No Questionnaires</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Binding Regulations (DORA &amp; NIS2)</span>
+            <h3 style="margin-top:10px;">Direct Board Accountability</h3>
+            <p style="font-size:14.5px;">EU financial and critical-infrastructure rules hold management bodies legally accountable for maintaining live encryption policies that adapt as math attacks evolve—covering third-party tech vendors too.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Cyber Insurance Underwriting</span>
+            <h3 style="margin-top:10px;">Systemic Risk Exclusions</h3>
+            <p style="font-size:14.5px;">Because a math break hits thousands of policyholders simultaneously, underwriters now demand documented roadmaps, automated inventory proof, and timed switch-test logs before offering full coverage.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Regulatory &amp; Insurance Drivers</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the tamper-evident monthly proof chain visually with an SVG timeline.">
+      <div>
+        <p class="kicker">01 • Continuous Monthly Proof Chain</p>
+        <h2>Every Monthly Report Links to the <em>Previous 32-Byte Fingerprint</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 165" width="100%" role="img" aria-label="Diagram of tamper-evident monthly proof chain linking Month 1, Month 2, and Month 3 readiness logs via 32-byte fingerprints">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="20" y="34" width="215" height="92" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+              <text x="127" y="62" font-size="13" font-weight="600" fill="#211a16">Month 1 Proof</text>
+              <text x="127" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">Switch: 1.8s • 0 errors</text>
+              <text x="127" y="106" font-family="IBM Plex Mono, monospace" font-size="11" fill="#3a2e26">FP-1: 9f4c...a1</text>
+
+              <line x1="235" y1="80" x2="295" y2="80" stroke="#3a2e26" stroke-width="2" />
+
+              <rect x="295" y="34" width="225" height="92" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+              <text x="407" y="62" font-size="13" font-weight="600" fill="#211a16">Month 2 Proof</text>
+              <text x="407" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">Embeds FP-1 • 0 drift</text>
+              <text x="407" y="106" font-family="IBM Plex Mono, monospace" font-size="11" fill="#3a2e26">FP-2: 3b8e...7d</text>
+
+              <line x1="520" y1="80" x2="580" y2="80" stroke="#3a2e26" stroke-width="2" />
+
+              <rect x="580" y="34" width="220" height="92" rx="4" fill="#3a2e26" />
+              <text x="690" y="62" font-size="13" font-weight="600" fill="#fbf7f0">Month 3 Board Pack</text>
+              <text x="690" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e3b98f">Embeds FP-2 • Signed</text>
+              <text x="690" y="106" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e5dacb">Tamper-Evident Audit</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Altering any past monthly log breaks every later 32-byte fingerprint—giving auditors and underwriters mathematical proof of continuous readiness rather than an editable spreadsheet.</p>
+      </div>
+      <div class="slide-foot"><span>Tamper-Evident Assurance</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Present the four exact metrics every board of directors and cyber insurer reviews monthly.">
+      <div>
+        <p class="kicker">02 • The Four Board &amp; Insurer Metrics</p>
+        <h2>What Executives Actually Measure <em>Every 30 Days</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Metric</th><th>What It Tracks</th><th>Decision It Drives</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Long-Life Data Exposure</strong></td><td>% of 10-to-50-year records still on breakable math</td><td>Quantifies real liability from recorded backups.</td></tr>
+            <tr><td><strong>Internal Burn-Down Rate</strong></td><td>Internal servers upgraded/wrapped vs. Dec 2027 cutoff</td><td>Shows whether the team will finish on time.</td></tr>
+            <tr><td><strong>Measured Switch Time</strong></td><td>Seconds to flip primary → backup math with 0 errors</td><td>Proves DORA/NIS2 resilience &amp; earns better premiums.</td></tr>
+            <tr><td><strong>Critical Vendor Status</strong></td><td>Live pass/fail checks on third-party API hops</td><td>Catches unpatched vendors before audits fail.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Executive Dashboard Metrics</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain how a scheduled emergency-switch test runs without disrupting customers.">
+      <div>
+        <p class="kicker">03 • Inside a Scheduled Emergency-Switch Test</p>
+        <h2>Practice the Cutover <em>Before</em> a Real Math Break Hits</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Step 1 • Flip Policy</span>
+            <h3 style="margin-top:10px;">Select Canary Slice</h3>
+            <p style="font-size:14.5px;">Switch a staging or 1% canary slice from primary noisy equations to backup bit-flip codes via the central policy file.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Step 2 • Measure</span>
+            <h3 style="margin-top:10px;">Time &amp; Error Check</h3>
+            <p style="font-size:14.5px;">Verify clients, load balancers, key vaults, and identity issuers all agree on the backup family with zero dropped requests.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Step 3 • Seal Proof</span>
+            <h3 style="margin-top:10px;">Sign &amp; Append Log</h3>
+            <p style="font-size:14.5px;">Record exact cutover seconds, pass/fail status, and link the signed result into the monthly fingerprint chain.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Live Resilience Testing</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the three open challenges between 2026 and 2029: vendor verification, unified insurance scoring, and production canary tests.">
+      <div>
+        <p class="kicker">04 • What Remains Unsolved (2027–2030)</p>
+        <h2>Three Governance Hurdles Still Being Solved</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Gap 1</span>
+            <h3 style="margin-top:10px;">Vendor Claim Drift</h3>
+            <p style="font-size:14.5px;">Marketing slides often claim "quantum-ready" while internal APIs still negotiate older math—requiring continuous live wire verification.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Gap 2</span>
+            <h3 style="margin-top:10px;">Insurer Formats</h3>
+            <p style="font-size:14.5px;">Standardized machine-readable readiness certificates are still converging so one proof bundle satisfies every underwriter.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Gap 3</span>
+            <h3 style="margin-top:10px;">Live Canary Safety</h3>
+            <p style="font-size:14.5px;">Moving switch tests safely from staging environments to 1% of live customer traffic with instant auto-rollback.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Governance Frontier</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Connect directly to CryptoShield 2027 continuous assurance engine and board reports.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Live Inside CryptoShield 2027</p>
+          <h2>Automated Switch Tests &amp; <em>Board-Ready Proof Packs</em></h2>
+          <p style="font-size:15.5px; margin-bottom:12px;">CryptoShield runs scheduled emergency-switch tests, measures exact cutover timing across math families, and generates plain-English executive readiness reports linked into a tamper-evident fingerprint trail.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/platform_five_pillars.jpg" alt="CryptoShield five-pillar platform architecture" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Continuous Assurance</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 5.2 and link to the final sub-trend 5.3 Beyond Web Browsers: Group Chats, Internal Services & Software Agents.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Final Deep Dive (15 of 15)</p>
+        <h1>Proof Is Automated—<em>Now Cover Every Channel Beyond Browsers</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Most sensitive company data never touches a web browser. Next in our final deep dive (5.3): securing encrypted group chats, remote admin logins, internal service meshes, and autonomous AI software agents.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="5-3-group-chats-services-and-agents.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 5.3 (Chats, Services &amp; Agents) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 5.2 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

@@ -129,6 +129,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
             "decks/4-1-finding-hidden-vendor-software.html",
             "decks/4-2-code-updaters-and-network-wrappers.html",
             "decks/4-3-rescrambling-long-term-archives.html",
+            "decks/5-1-policy-driven-instant-swapping.html",
+            "decks/5-2-scheduled-emergency-switch-proof.html",
+            "decks/5-3-group-chats-services-and-agents.html",
         )
     ]
     for repo_md in (
@@ -150,6 +153,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
         "docs/deep-dives/4-1-finding-hidden-vendor-software.md",
         "docs/deep-dives/4-2-code-updaters-and-network-wrappers.md",
         "docs/deep-dives/4-3-rescrambling-long-term-archives.md",
+        "docs/deep-dives/5-1-policy-driven-instant-swapping.md",
+        "docs/deep-dives/5-2-scheduled-emergency-switch-proof.md",
+        "docs/deep-dives/5-3-group-chats-services-and-agents.md",
         "examples/generated-reports/executive-readiness-report.md",
         "examples/generated-reports/certification-2027.md",
         "examples/generated-reports/pr-migration-summary.md",
