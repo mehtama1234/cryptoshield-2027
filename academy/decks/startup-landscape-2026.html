@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Startup &amp; Lean Landscape Analysis — 35+ Companies Across 6 Bets (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 144px); display: flex; align-items: center; justify-content: center; padding: 14px 28px; }
+    .slide { display: none; width: 100%; max-width: 1140px; height: 100%; max-height: 640px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 28px 40px; box-shadow: 0 12px 32px rgba(33,26,22,0.09); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 40px; line-height: 1.1; margin: 6px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 28px; line-height: 1.18; margin: 4px 0 10px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 380px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 10%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 460px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 12px 16px; margin: 8px 0; }
+    @media (max-width: 920px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 20px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><strong>CryptoShield 2027</strong><span>2026 Startup &amp; Lean Landscape • 10 Slides</span></div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="../visionary-keynote.html">Visionary Keynote</a>
+      <a href="startup-landscape-2026.html" class="active">Startup Landscape</a>
+      <a href="../investor-deck.html">Investor Deck</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce the 2026 Startup & Lean Landscape Analysis: 35+ active companies across 6 distinct bets, including the brand-new 2026 AI verification & agent-security wave (Collinear AI, Cajal, Armorer Labs, 0.security).">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Market Intelligence • 2025–2026 Lean Startup Analysis</p>
+          <h1>35+ Startups, Six Distinct Bets—<em>and Who Wins the Open Whitespace</em></h1>
+          <p style="font-size:17px; margin-bottom:18px;">
+            A ground-truth Lean Startup teardown of every major encryption, hardware, ledger, and 2026 AI-verification player (including Collinear AI, Cajal, QIZ Security, Q.security, Project Eleven, Keyfactor, PQShield &amp; SandboxAQ).
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">35+ Verified Companies</span>
+            <span class="stamp stamp-conflict">6 Startup Categories</span>
+          </div>
+        </div>
+        <div class="slide-img"><img src="../assets/platform_five_pillars.jpg" alt="Architectural model of unified platform whitespace" /></div>
+      </div>
+      <div class="slide-foot"><span>Startup &amp; Lean Landscape 2026</span><span>Slide 1 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Visualize all 6 startup categories in one clean 6-card architectural map so executives see every active bet at a glance.">
+      <div>
+        <p class="kicker">01 • The Complete 6-Category Market Map (2025–2026)</p>
+        <h2>Six Separate Venture Bets—<em>Nobody Yet Connects All Five Enterprise Layers</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 840 225" width="100%" role="img" aria-label="Six-category startup map covering Scanners, Certificate and Code Repair, Network Wrappers, Silicon and Verified Math, Ledger Migration, and 2026 AI Verification Enablers">
+            <g font-family="Inter Tight, sans-serif">
+              <rect x="8" y="8" width="268" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="20" y="28" font-size="11" font-weight="700" fill="#3a2e26">1. DISCOVERY &amp; SCANNERS</text>
+              <text x="20" y="50" font-size="13" font-weight="600" fill="#211a16">SandboxAQ • QIZ ($36M)</text>
+              <text x="20" y="70" font-size="11.5" fill="#54493f">ISARA • CryptoNext (€11M)</text>
+              <text x="20" y="88" font-size="11" fill="#9a4a22">Gap: Maps risk, leaves fixing to you</text>
+
+              <rect x="286" y="8" width="268" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="298" y="28" font-size="11" font-weight="700" fill="#3a2e26">2. CERTS &amp; AUTO-REPAIR</text>
+              <text x="298" y="50" font-size="13" font-weight="600" fill="#211a16">Keyfactor ($1B+) • Q.security</text>
+              <text x="298" y="70" font-size="11.5" fill="#54493f">Q.security ($11.5M Seed, Nov '26)</text>
+              <text x="298" y="88" font-size="11" fill="#9a4a22">Gap: No 476 B tree IDs or wire wrap</text>
+
+              <rect x="564" y="8" width="268" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="576" y="28" font-size="11" font-weight="700" fill="#3a2e26">3. NETWORK WRAPPERS</text>
+              <text x="576" y="50" font-size="13" font-weight="600" fill="#211a16">QuSecure ($28M) • pQCee</text>
+              <text x="576" y="70" font-size="11.5" fill="#54493f">Quantum Xchange • Qrypt • Arqit</text>
+              <text x="576" y="88" font-size="11" fill="#9a4a22">Gap: Wire only, skips apps &amp; archives</text>
+
+              <rect x="8" y="118" width="268" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="20" y="138" font-size="11" font-weight="700" fill="#3a2e26">4. SILICON &amp; VERIFIED CODE</text>
+              <text x="20" y="160" font-size="13" font-weight="600" fill="#211a16">PQShield ($37M) • Quantinuum</text>
+              <text x="20" y="180" font-size="11.5" fill="#54493f">CE Labs/pereq • Crypto4A • SEALSQ</text>
+              <text x="20" y="198" font-size="11" fill="#9a4a22">Gap: Low-level chips &amp; libraries only</text>
+
+              <rect x="286" y="118" width="268" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="298" y="138" font-size="11" font-weight="700" fill="#3a2e26">5. PUBLIC LEDGER MIGRATION</text>
+              <text x="298" y="160" font-size="13" font-weight="600" fill="#211a16">Project Eleven ($26M / $120M)</text>
+              <text x="298" y="180" font-size="11.5" fill="#54493f">Bitcoin &amp; Solana quantum wallets</text>
+              <text x="298" y="198" font-size="11" fill="#9a4a22">Gap: Crypto chains only, not banks</text>
+
+              <rect x="564" y="118" width="268" height="98" rx="4" fill="#3a2e26" />
+              <text x="576" y="138" font-size="11" font-weight="700" fill="#e3b98f">6. 2026 AI VERIFICATION WAVE</text>
+              <text x="576" y="160" font-size="13" font-weight="600" fill="#fbf7f0">Collinear AI • Cajal (YC W26)</text>
+              <text x="576" y="180" font-size="11.5" fill="#e5dacb">Armorer Labs • 0.security (YC F26)</text>
+              <text x="576" y="198" font-size="11" fill="#e3b98f">Trains &amp; verifies AI security agents</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Complete 6-Category Landscape</span><span>Slide 2 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Deep-dive spotlight on Collinear AI and the brand-new 2026 AI Verification & Agent-Security wave (Cajal, Armorer Labs, 0.security).">
+      <div>
+        <p class="kicker">02 • Spotlight: Collinear AI &amp; the 2026 AI-Verification Wave</p>
+        <h2>Why Frontier Labs Fund <em>Simulation Labs &amp; Formal Proof Agents</em></h2>
+        <table class="data-table" style="margin-top:10px;">
+          <thead><tr><th>Startup (2026)</th><th>Funding / Pedigree</th><th>Lean Problem → Solution</th><th>Link to Post-Quantum</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Collinear AI</strong></td><td>~$10M; ex-Hugging Face &amp; Salesforce leads</td><td>AI coding agents break on messy security tasks → Multi-turn <code>SimLab</code> environments, RL data &amp; <code>CWE-bench</code>.</td><td>Trains agents to patch security flaws reliably without inventing broken crypto.</td></tr>
+            <tr><td><strong>Cajal (YC W26)</strong></td><td>Y Combinator W26</td><td>Manual formal proofs take months → AI mathematicians scaling <code>Lean</code> theorem proving.</td><td>Directly accelerates proving equal-timing quantum-safe math bug-free.</td></tr>
+            <tr><td><strong>Armorer Labs (YC F26)</strong></td><td>Y Combinator F26</td><td>Autonomous agents call live databases → Continuous real-time security verification for regulated agents.</td><td>Closes the live AI-agent tool-hop blind spot (Trend 5.3).</td></tr>
+            <tr><td><strong>0.security (YC F26)</strong></td><td>Y Combinator F26</td><td>Enterprises refuse to upload private code to AI clouds → Self-hosted open-source local bug-fixing agents.</td><td>Validates local, zero-data-leak enterprise deployment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Category 6 • AI Verification Enablers</span><span>Slide 3 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Teardown of Category 1 & 2: Discovery scanners (SandboxAQ, QIZ Security) vs automated repair (Keyfactor, Q.security).">
+      <div>
+        <p class="kicker">03 • Lean Teardown: Discovery vs. Automated Repair</p>
+        <h2>Capital Shifted From <em>Spreadsheets</em> to <em>Automated Remediation</em></h2>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Discovery Leaders</span>
+            <ul style="font-size:14px; line-height:1.65; margin-top:8px; padding-left:18px;">
+              <li><strong>SandboxAQ:</strong> $950M+ raised + $500M CHIPS award; enterprise visibility via <em>AQtive Guard</em>.</li>
+              <li><strong>QIZ Security ($36M):</strong> Bessemer/Team8-backed agentless cloud mapping.</li>
+              <li><strong>Limit:</strong> Finding 14,000 weak keys still leaves engineers doing manual rewrites.</li>
+            </ul>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Repair &amp; Cert Leaders</span>
+            <ul style="font-size:14px; line-height:1.65; margin-top:8px; padding-left:18px;">
+              <li><strong>Keyfactor ($1B+ / &gt;$200M rev):</strong> Massive machine-identity automation installed base.</li>
+              <li><strong>Q.security ($11.5M Seed):</strong> AI-guided conversational fixes tied to business risk.</li>
+              <li><strong>Limit:</strong> Neither solves closed vendor wire wrapping + 476 B tree IDs + monthly switch proof.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Categories 1 &amp; 2 Teardown</span><span>Slide 4 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Teardown of Category 3, 4 & 5: Network wrappers (QuSecure, pQCee), silicon/verified libraries (PQShield, CE Labs), and public ledgers (Project Eleven).">
+      <div>
+        <p class="kicker">04 • Lean Teardown: Wrappers, Silicon &amp; Public Ledgers</p>
+        <h2>Deep Vertical Specialists—<em>Each Locked Into One Layer of the Stack</em></h2>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Network Wrappers</span>
+            <h3 style="margin-top:8px; font-size:16px;">QuSecure &amp; pQCee</h3>
+            <p style="font-size:13.5px;"><strong>QuSecure ($28M + $3.9M USAF)</strong> wraps legacy defense links without app edits; <strong>pQCee ($3.9M)</strong> serves APAC. Wire-only scope.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Silicon &amp; Math</span>
+            <h3 style="margin-top:8px; font-size:16px;">PQShield &amp; CE Labs</h3>
+            <p style="font-size:13.5px;"><strong>PQShield ($37M)</strong> builds chip IP; <strong>CE Labs/pereq</strong> builds verified Rust for Signal &amp; Google. Low-level components only.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Public Ledgers</span>
+            <h3 style="margin-top:8px; font-size:16px;">Project Eleven ($26M)</h3>
+            <p style="font-size:13.5px;">$120M valuation focused on migrating exposed Bitcoin &amp; Solana keys—does not target enterprise web or banking compliance.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Categories 3, 4 &amp; 5 Teardown</span><span>Slide 5 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the capital concentration SVG bar chart so executives see where billions went vs where early-stage execution gaps sit.">
+      <div>
+        <p class="kicker">05 • Where Capital Concentrated (2025–2026 Verified Rounds)</p>
+        <h2>Mega-Rounds Funded Giant Suites—<em>Leaving Agile Mid-Market &amp; Glue Unsolved</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 190" width="100%" role="img" aria-label="Funding comparison bars for Keyfactor, SandboxAQ, PQShield, QIZ Security, QuSecure, Project Eleven, Q.security, and Collinear AI">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="28" font-size="12" font-weight="600" fill="#211a16">Keyfactor (Growth '26)</text>
+              <rect x="210" y="14" width="460" height="20" rx="2" fill="#3a2e26" />
+              <text x="680" y="29" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">$1B+ (&gt;$200M ARR)</text>
+
+              <text x="10" y="60" font-size="12" font-weight="600" fill="#211a16">SandboxAQ (Total + CHIPS)</text>
+              <rect x="210" y="46" width="440" height="20" rx="2" fill="#3a2e26" />
+              <text x="660" y="61" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">$950M+ / $500M award</text>
+
+              <text x="10" y="92" font-size="12" font-weight="600" fill="#211a16">PQShield / QIZ Security</text>
+              <rect x="210" y="78" width="110" height="20" rx="2" fill="#54493f" />
+              <text x="330" y="93" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">$37M Series B / $36M Series A</text>
+
+              <text x="10" y="124" font-size="12" font-weight="600" fill="#211a16">QuSecure / Project Eleven</text>
+              <rect x="210" y="110" width="84" height="20" rx="2" fill="#54493f" />
+              <text x="304" y="125" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">$28M Series A / $26M ($120M val)</text>
+
+              <text x="10" y="156" font-size="12" font-weight="600" fill="#9a4a22">Q.security / Collinear AI</text>
+              <rect x="210" y="142" width="42" height="20" rx="2" fill="#9a4a22" />
+              <text x="262" y="157" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9a4a22">$11.5M Seed / ~$10M (AI Verification)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>2025–2026 Venture Signals</span><span>Slide 6 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Distill the five Lean Startup lessons learned across all 35+ startups.">
+      <div>
+        <p class="kicker">06 • Five Lean Startup Lessons Across All 35+ Companies</p>
+        <h2>What Separates <em>Enduring Platforms</em> From Point-Tool Dead Ends</h2>
+        <ol style="font-size:15px; line-height:1.7; padding-left:22px; margin-top:10px;">
+          <li><strong>Discovery-only is dead:</strong> Late-2026 capital rewards tools that turn inventory directly into verified fixes.</li>
+          <li><strong>Self-hosted beats third-party cloud:</strong> Regulated banks and agencies refuse to ship private code or traffic outside their walls.</li>
+          <li><strong>Deterministic verification beats blind AI:</strong> Collinear AI &amp; Cajal prove security automation must pass hard test/proof gates.</li>
+          <li><strong>Buyers hate stitching 5 vendors:</strong> Unifying discovery, dual-track fixes, tree IDs, and board proof removes massive glue cost.</li>
+          <li><strong>Tree IDs + Timed Switch Proof are wide open:</strong> Almost zero commercial vendors ship automated 476 B tree proofs + monthly switch drills.</li>
+        </ol>
+      </div>
+      <div class="slide-foot"><span>Lean Startup Synthesis</span><span>Slide 7 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Present CryptoShield 2027's Lean Startup Canvas cleanly.">
+      <div>
+        <p class="kicker">07 • CryptoShield 2027 Lean Startup Canvas</p>
+        <h2>One Self-Hosted Core Closing the <em>Five-Vendor Glue Gap</em></h2>
+        <table class="data-table" style="margin-top:10px;">
+          <thead><tr><th>Lean Canvas Block</th><th>CryptoShield 2027 Execution</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Core Problem</strong></td><td>82% internal server gap before Dec 31, 2027; stitching 5 point vendors stalls teams.</td></tr>
+            <tr><td><strong>Unique Value Prop</strong></td><td>Live Wire Discovery + Dual-Track Auto-Fix + 476 B Tree IDs + Native Bridge + Timed Switch Proof.</td></tr>
+            <tr><td><strong>Unfair Advantage</strong></td><td>Zero-dependency Python 3.12 core + 69-file zero-jargon Academy &amp; 24-deck adoption funnel.</td></tr>
+            <tr><td><strong>Revenue Engine</strong></td><td>Open-core community → Enterprise Fleet &amp; DORA/Insurer Proof Packs → Multi-Region Policy Tier.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Lean Canvas</span><span>Slide 8 / 10</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield complements rather than fights silicon makers (PQShield) and AI verification labs (Collinear AI / Cajal).">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">08 • Partner Ecosystem vs. Direct Overlap</p>
+          <h2>Partner With <em>Silicon &amp; Proof Labs</em>—Replace Point-Tool Glue</h2>
+          <p style="font-size:15px; margin-bottom:10px;">CryptoShield plugs directly into audited native backends (like <code>mlkem-native</code>, <code>libcrux</code>, or PQShield hardware modules) and deterministic test benchmarks—turning low-level math into operational company readiness.</p>
+        </div>
+        <div class="slide-img"><img src="../assets/hybrid_lock_bridge.jpg" alt="Modular integration bridge model" /></div>
+      </div>
+      <div class="slide-foot"><span>Ecosystem Strategy</span><span>Slide 9 / 10</span></div>
+    </section>
+
+    <section class="slide slide-espresso" data-notes="Close the Startup Landscape deck and link to the Visionary Keynote and Investor Deck.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">09 • Full Landscape Mapped &amp; Verified</p>
+        <h1>35+ Companies Analyzed. <em>One Clear Unified Whitespace.</em></h1>
+        <p style="font-size:18px; max-width:64ch; margin:0 auto 22px;">
+          Read the full 35-company Lean Startup teardown in <code>docs/startup-landscape-2026.md</code> or jump straight into our 14-slide Visionary Keynote.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="../visionary-keynote.html" class="ctrl-btn" style="text-decoration:none; padding:11px 20px; background:#fbf7f0; color:#211a16; border-color:#fbf7f0;">Open Visionary Keynote &rarr;</a>
+          <a href="../investor-deck.html" class="ctrl-btn" style="text-decoration:none; padding:11px 20px; background:transparent; color:#fbf7f0; border-color:#e3b98f;">Open Investor Deck</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:11px 20px; background:transparent; color:#fbf7f0; border-color:#c9b8a2;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>2026 Startup &amp; Lean Landscape Complete</span><span>Slide 10 / 10</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 10 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    const startSlide = parseInt(new URLSearchParams(window.location.search).get('slide') || '1', 10) - 1;
+    renderSlide(isNaN(startSlide) ? 0 : startSlide);
+  </script>
+</body>
+</html>

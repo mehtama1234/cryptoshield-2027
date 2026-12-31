@@ -142,6 +142,7 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
             "decks/8-1-boot-locks-and-software-signing.html",
             "decks/8-2-ai-media-provenance-and-trust.html",
             "decks/8-3-conflicting-national-mandates.html",
+            "decks/startup-landscape-2026.html",
         )
     ]
     for repo_md in (
@@ -150,6 +151,7 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
         "SECURITY.md",
         "docs/north-star.md",
         "docs/market-and-research-2026.md",
+        "docs/startup-landscape-2026.md",
         "docs/outlook-2027-2031-investor-community.md",
         "docs/deep-dives/1-1-faster-quantum-factoring.md",
         "docs/deep-dives/1-2-ai-math-shortcuts.md",
