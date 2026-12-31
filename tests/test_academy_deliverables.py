@@ -120,6 +120,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
             "decks/1-1-faster-quantum-factoring.html",
             "decks/1-2-ai-math-shortcuts.html",
             "decks/1-3-compressed-2027-deadlines.html",
+            "decks/2-1-noisy-linear-equations.html",
+            "decks/2-2-deliberate-bit-flip-codes.html",
+            "decks/2-3-one-way-fingerprints.html",
         )
     ]
     for repo_md in (
@@ -132,6 +135,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
         "docs/deep-dives/1-1-faster-quantum-factoring.md",
         "docs/deep-dives/1-2-ai-math-shortcuts.md",
         "docs/deep-dives/1-3-compressed-2027-deadlines.md",
+        "docs/deep-dives/2-1-noisy-linear-equations.md",
+        "docs/deep-dives/2-2-deliberate-bit-flip-codes.md",
+        "docs/deep-dives/2-3-one-way-fingerprints.md",
         "examples/generated-reports/executive-readiness-report.md",
         "examples/generated-reports/certification-2027.md",
         "examples/generated-reports/pr-migration-summary.md",
@@ -251,6 +257,9 @@ def test_site_wide_zero_green_links_and_accessibility_guards():
         ACADEMY_DIR / "decks" / "1-1-faster-quantum-factoring.html",
         ACADEMY_DIR / "decks" / "1-2-ai-math-shortcuts.html",
         ACADEMY_DIR / "decks" / "1-3-compressed-2027-deadlines.html",
+        ACADEMY_DIR / "decks" / "2-1-noisy-linear-equations.html",
+        ACADEMY_DIR / "decks" / "2-2-deliberate-bit-flip-codes.html",
+        ACADEMY_DIR / "decks" / "2-3-one-way-fingerprints.html",
         repo_root / "web" / "index.html",
         repo_root / "cryptoshield" / "audit" / "html_report.py",
     ]

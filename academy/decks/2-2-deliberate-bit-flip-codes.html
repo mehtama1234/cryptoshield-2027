@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 2.2 — Deliberate Bit-Flip Codes (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 2.2 • Deliberate Bit-Flip Codes</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="2-1-noisy-linear-equations.html">2.1 Noisy Sums</a>
+      <a href="2-2-deliberate-bit-flip-codes.html" class="active">2.2 Bit-Flip Codes</a>
+      <a href="2-3-one-way-fingerprints.html">2.3 Fingerprints</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Sub-trend 2.2: how error-correcting bit-flip codes provide an independent backup with zero overlap with noisy linear equations.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 2 • Deep Dive 2.2 • Independent Backup Math</p>
+          <h1>Deliberate Bit-Flip Codes: <em>Insurance Against Any Surprise Break</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            How error-correcting codes turn deliberate bit flips into encryption—and why U.S. standards authors selected one clear backup winner in <strong>March 2025</strong> over two famous rivals.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">Selected March 2025</span>
+            <span class="stamp stamp-conflict">Zero Math Overlap</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/public_wire_exchange.jpg" alt="Architectural model of two endpoints exchanging public results over a wire" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 2.2 • Trend 2</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain error-correcting codes from Step 0 using 1 -> 111 -> 101 -> 1 majority vote.">
+      <div>
+        <p class="kicker">Step 0 • How Error-Correcting Codes Actually Work</p>
+        <h2>Repeat Bits to Survive Flips—<em>Then Flip Bits on Purpose</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 130" width="100%" role="img" aria-label="Step by step diagram showing bit 1 encoded as 111, flipped by noise to 101, and recovered as 1 by majority vote">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="14" y="24" width="130" height="58" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="79" y="48" font-size="11.5" fill="#54493f">ORIGINAL BIT</text>
+              <text x="79" y="70" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#211a16">1</text>
+
+              <line x1="144" y1="53" x2="196" y2="53" stroke="#3a2e26" stroke-width="1.8" />
+              <rect x="196" y="24" width="150" height="58" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="271" y="48" font-size="11.5" fill="#54493f">ENCODED</text>
+              <text x="271" y="70" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#211a16">1 1 1</text>
+
+              <line x1="346" y1="53" x2="398" y2="53" stroke="#9a4a22" stroke-width="1.8" />
+              <rect x="398" y="24" width="160" height="58" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" />
+              <text x="478" y="48" font-size="11.5" fill="#9a4a22" font-weight="700">1 BIT FLIPPED</text>
+              <text x="478" y="70" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#9a4a22">1 0 1</text>
+
+              <line x1="558" y1="53" x2="610" y2="53" stroke="#3a2e26" stroke-width="1.8" />
+              <rect x="610" y="24" width="154" height="58" rx="4" fill="#3a2e26" />
+              <text x="687" y="48" font-size="11.5" fill="#e3b98f">MAJORITY VOTE</text>
+              <text x="687" y="70" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#fbf7f0">1</text>
+
+              <text x="390" y="114" font-size="13.5" fill="#54493f">Encryption encodes a 256-bit secret, then deliberately flips sparse bits so only the private-key owner can cancel them.</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Error Correction as Encryption</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Present the March 2025 three-way backup decision clearly.">
+      <div>
+        <p class="kicker">01 • State of the Art (March 2025 Final Selection)</p>
+        <h2>Three Bit-Flip Candidates—<em>Why Only One Won</em></h2>
+        <table style="margin-top:14px;">
+          <thead>
+            <tr><th>Candidate</th><th>Core Strength</th><th>Key Trade-Off / Blocker</th><th>March 2025 Decision</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Classic McEliece (1978)</strong></td><td>48 years unbroken; tiny encrypted messages.</td><td><strong>260 KB to 1.3 MB public keys</strong>—far too huge for web connections.</td><td>Not selected (niche static archives only).</td></tr>
+            <tr><td><strong>BIKE</strong></td><td>Compact keys &amp; fast daily speed.</td><td>Loop-based decoder makes unscrambling failure bounds &amp; equal timing hard.</td><td>Not selected.</td></tr>
+            <tr><td><strong>Selected Backup (Hamming Quasi-Cyclic)</strong></td><td>Tight proof against unscrambling failures; clean equal-timing code.</td><td>~2×–3× larger than noisy linear equations.</td><td><strong>Selected as official backup standard.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>March 2025 Standards Decision</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Visualize why 260 KB - 1.3 MB Classic McEliece keys cannot fit web handshakes.">
+      <div>
+        <p class="kicker">02 • Why Key Size Eliminated a 48-Year Veteran</p>
+        <h2>260,000 Bytes vs. <em>Practical Network Keys</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 155" width="100%" role="img" aria-label="Scale chart showing Classic McEliece 260,000+ byte public key dwarfing practical 1,184-byte and compact backup keys">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="34" font-size="13" font-weight="700" fill="#9a4a22">CLASSIC MCELIECE</text>
+              <rect x="200" y="16" width="550" height="28" rx="3" fill="#9a4a22" />
+              <text x="215" y="35" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fbf7f0" font-weight="700">260,000 B to 1,300,000 B (170+ internet packets!)</text>
+
+              <text x="10" y="92" font-size="13" font-weight="700" fill="#211a16">PRACTICAL BACKUP</text>
+              <rect x="200" y="74" width="14" height="28" rx="3" fill="#3a2e26" />
+              <text x="225" y="93" font-family="IBM Plex Mono, monospace" font-size="13" fill="#211a16" font-weight="700">~2,200 B (fits cleanly in normal web traffic)</text>
+
+              <text x="10" y="140" font-size="13.5" fill="#54493f">Even 48 years of security history cannot overcome sending 170+ packets per connection just to share a public key.</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Network Feasibility</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why even a 1-in-a-billion unscrambling failure rate can leak a private key.">
+      <div>
+        <p class="kicker">03 • Why Unscrambling Failures Matter (Five Whys)</p>
+        <h2>How Watching <em>Which Messages Fail</em> Steals Keys</h2>
+        <div class="why-ladder">
+          <div class="why-step"><div class="why-num">Why 1</div><div><p class="why-q">Why is a tiny decoding failure rate dangerous?</p><p class="why-a">An attacker can send millions of crafted messages and note which ones fail—each failure leaks statistical clues about the private bit pattern.</p></div></div>
+          <div class="why-step"><div class="why-num">Why 2</div><div><p class="why-q">Why did loop-based decoders struggle here?</p><p class="why-a">Running a variable number of repair loops makes both failure bounds and equal-timing code far harder to prove.</p></div></div>
+          <div class="why-step why-root"><div class="why-num">Root</div><div><p class="why-q">Why did the March 2025 winner stand out?</p><p class="why-a">Its algebraic decoder gives a clean, mathematically tight proof that unscrambling failures are virtually impossible and runs in equal time.</p></div></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Avoiding Subtle Side-Channel Traps</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 combines older curve + noisy equations + bit-flip backup in one three-way envelope.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Three-Way Key Agreement in Action</p>
+          <h2>Older Curve + Noisy Sums + <em>Bit-Flip Backup Together</em></h2>
+          <p style="font-size:15.5px;">By mixing three independent 32-byte secrets through a one-way fingerprint, breaking any <strong>two</strong> of the three math families still leaves 32 unknown random bytes protecting high-value archives.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hybrid_lock_bridge.jpg" alt="Architectural model of independent encryption mechanisms combined in series" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>True Mathematical Diversity</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Summarize when teams use noisy equations vs bit-flip backup.">
+      <div>
+        <p class="kicker">05 • Practical Deployment Rule</p>
+        <h2>Daily Default vs. <em>Instant Policy Failover</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand"><h3>Everyday Traffic</h3><p style="font-size:15px;">Use <strong>Noisy Linear Equations</strong> (paired with older curve math) for minimal latency and compact 1,184-byte keys.</p></div>
+          <div class="board-sand state-verified"><h3>Ready Backup &amp; Ultra-Sensitive Vaults</h3><p style="font-size:15px;">Keep <strong>Bit-Flip Backup</strong> pre-tested in your policy engine so one setting swaps the whole fleet if noisy equations ever weaken.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Operational Playbook</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 2.2 and link to 2.3 One-Way 32-Byte Fingerprints.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • 2027–2031 Outlook &amp; Next Deep Dive</p>
+        <h1>Never Bet Global Security on <em>One Math Family</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Final publication of the bit-flip backup standard arrives in 2027—giving every policy-driven platform an independent escape hatch. Next: the most conservative family of all, built strictly from 32-byte fingerprints.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="2-3-one-way-fingerprints.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 2.3 (One-Way Fingerprints) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 2.2 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

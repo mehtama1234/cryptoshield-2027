@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 2.1 — Noisy Linear Equations (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 2.1 • Noisy Linear Equations</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="2-1-noisy-linear-equations.html" class="active">2.1 Noisy Sums</a>
+      <a href="2-2-deliberate-bit-flip-codes.html">2.2 Bit-Flip Codes</a>
+      <a href="2-3-one-way-fingerprints.html">2.3 Fingerprints</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Sub-trend 2.1: how adding tiny +1/-1 errors to 768 simple sums became the primary daily replacement for prime-number encryption.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 2 • Deep Dive 2.1 • Primary Daily Replacement</p>
+          <h1>Noisy Linear Equations: <em>How +1 and -1 Replaced Prime Numbers</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Why adding tiny random errors to hundreds of simple sums stops both school algebra and quantum waves—plus the 2025–2026 fixed-point rewrite that eliminated processor timing leaks.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">71.2% Outer Web Traffic</span>
+            <span class="stamp stamp-conflict">1,184 B Public Key</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/lattice_city_grid.jpg" alt="Architectural model of high-dimensional noisy linear equations" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 2.1 • Trend 2</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Walk through 2x+3y=13 vs +1/-1 error live so anyone sees why school algebra fails immediately.">
+      <div>
+        <p class="kicker">Step 0 • Check This Yourself With Two School Equations</p>
+        <h2>Adding <em>+1 or -1</em> Breaks Normal School Algebra Immediately</h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Exact Sums (10 Seconds)</span>
+            <p style="font-family:var(--font-mono); font-size:16px; margin:12px 0 8px;">2x + 3y = 13<br/>4x + 1y = 11</p>
+            <p style="font-size:15px;">Double line 1, subtract line 2 &rarr; <code>5y = 15</code> &rarr; exact answer <strong>y = 3, x = 2</strong>.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">With +1 / -1 Error (Blocked)</span>
+            <p style="font-family:var(--font-mono); font-size:16px; margin:12px 0 8px;">2x + 3y = 14 (+1)<br/>4x + 1y = 10 (-1)</p>
+            <p style="font-size:15px;">Same step gives <code>5y = 18</code> &rarr; <strong>wrong answer 3.6</strong>. Across <strong>768 variables</strong>, errors multiply into unusable noise.</p>
+          </div>
+        </div>
+        <p style="font-size:15px; margin-top:14px;"><strong>Why the owner still unlocks it:</strong> Knowing the 768 secret numbers lets the owner subtract them cleanly and round the tiny leftover error back to `0` or `1`.</p>
+      </div>
+      <div class="slide-foot"><span>First-Principles Math</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show exact measured byte sizes across all five standardized noisy-equation roles.">
+      <div>
+        <p class="kicker">01 • Exact Byte Sizes Across All Daily &amp; High-Security Tiers</p>
+        <h2>Fast to Run—<em>30× to 50× Larger on the Wire</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 800 185" width="100%" role="img" aria-label="Bar chart of key and signature byte sizes for daily and high-security noisy-equation tiers">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="28" font-size="12.5" font-weight="600" fill="#211a16">Compact Alt. Signature</text>
+              <rect x="215" y="13" width="76" height="22" rx="2" fill="#54493f" />
+              <text x="300" y="29" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">666 B sig (897 B key)</text>
+
+              <text x="10" y="68" font-size="12.5" font-weight="600" fill="#211a16">Daily Key Agreement</text>
+              <rect x="215" y="53" width="136" height="22" rx="2" fill="#3a2e26" />
+              <text x="360" y="69" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">1,184 B key / 1,088 B msg</text>
+
+              <text x="10" y="108" font-size="12.5" font-weight="600" fill="#211a16">High-Security Key</text>
+              <rect x="215" y="93" width="180" height="22" rx="2" fill="#3a2e26" />
+              <text x="404" y="109" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">1,568 B key / 1,568 B msg</text>
+
+              <text x="10" y="148" font-size="12.5" font-weight="600" fill="#211a16">Daily / High Signature</text>
+              <rect x="215" y="133" width="525" height="22" rx="2" fill="#9a4a22" />
+              <text x="225" y="149" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#fbf7f0" font-weight="700">3,309 B (daily) to 4,627 B (high security)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Standardized Byte Budgets</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the 2025-2026 fixed-point rewrite of the compact signature alternative in plain words.">
+      <div>
+        <p class="kicker">02 • State of the Art (2025–2026 Fixed-Point Rewrite)</p>
+        <h2>Why Decimal Chip Math Had to Be Replaced With <em>Fixed-Point Whole Numbers</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand"><h3>1. Timing Leaks</h3><p style="font-size:14.5px;">Decimal (floating-point) chip units finish faster on some numbers than others, leaking secret bits to clock watchers.</p></div>
+          <div class="board-sand"><h3>2. Chip Rounding Drift</h3><p style="font-size:14.5px;">Different processor brands rounded decimals slightly differently, breaking strict cross-platform tests.</p></div>
+          <div class="board-sand state-verified"><h3>3. The 2025–2026 Fix</h3><p style="font-size:14.5px;">Rewritten into exact <strong>32.32 / 64.64 fixed-point whole-number math</strong>—identical bits on every chip in equal time.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Removing Hardware Timing Hazards</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Clarify why neural network attacks (SALSA/VERDE) failed on standard internet parameters.">
+      <div>
+        <p class="kicker">03 • Honest Security Boundaries</p>
+        <h2>Why Neural Solvers Missed <em>Standard Internet Encryption</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-dashed">What Neural Solvers Broke</span>
+            <h3>Tiny, Mostly-Zero Secrets</h3>
+            <p style="font-size:15px;">Specialized neural networks (SALSA &rarr; VERDE) solved up to 512 variables only when almost every secret number was zero and random errors were very narrow.</p>
+          </div>
+          <div class="board-sand state-verified">
+            <span class="stamp stamp-solid">What Remained Unbroken</span>
+            <h3>Dense 768+ Variable Internet Keys</h3>
+            <p style="font-size:15px;">Standardized internet encryption uses dense secrets and wider errors across 768+ variables—where neural solvers and quantum waves both fail.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Separating Real Risk From Research Demos</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Walk through the 5 Whys on error balance, key size, equal timing, and why we still keep a backup family.">
+      <div>
+        <p class="kicker">04 • Why It Is Hard (Five Whys)</p>
+        <h2>Balancing Noise, Size, Timing &amp; <em>Future-Proofing</em></h2>
+        <div class="why-ladder">
+          <div class="why-step"><div class="why-num">Why 1</div><div><p class="why-q">Why not add huge errors to make attacks even harder?</p><p class="why-a">Too much noise makes even the legitimate owner round to the wrong bit and fail to decrypt.</p></div></div>
+          <div class="why-step"><div class="why-num">Why 2</div><div><p class="why-q">Why is equal-timing code mandatory if the math is strong?</p><p class="why-a">If decryption takes longer on a `1` than a `0`, AI chip readers steal partial bits and solve the rest.</p></div></div>
+          <div class="why-step why-root"><div class="why-num">Root</div><div><p class="why-q">Why still keep a completely separate backup math family?</p><p class="why-a">Because the July 2026 HAWK break proved hidden symmetries can surprise structured grid designs.</p></div></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Engineering Discipline</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 pairs noisy equations with paired-fingerprint trees to avoid signature bloat.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Solving Signature Bloat in Real Networks</p>
+          <h2>Pair Noisy Equations With <em>Paired-Fingerprint Trees</em></h2>
+          <p style="font-size:15.5px;">Noisy-equation key agreement (`1,184 B`) is fast and compact, while three stacked `3,309 B` signatures bloat connections to `19,239 B`. Signing only one top 32-byte tree fingerprint cuts internal IDs to **476 bytes (-96.7%)**.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/merkle_tree_certificates.jpg" alt="Architectural model of paired fingerprint tree certificates" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Fast Daily Math + Compact Server IDs</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 2.1 and link to 2.2 Deliberate Bit-Flip Codes.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • 2027–2031 Outlook &amp; Next Deep Dive</p>
+        <h1>The Daily Workhorse of 2027—<em>Backed by Two Other Families</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Dedicated chip instructions and machine-checked code will make noisy linear equations as fast as older math through 2031—while our next deep dive covers the independent bit-flip backup.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="2-2-deliberate-bit-flip-codes.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 2.2 (Bit-Flip Codes) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 2.1 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 2.3 — One-Way 32-Byte Fingerprints (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 2.3 • One-Way 32-Byte Fingerprints</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="2-1-noisy-linear-equations.html">2.1 Noisy Sums</a>
+      <a href="2-2-deliberate-bit-flip-codes.html">2.2 Bit-Flip Codes</a>
+      <a href="2-3-one-way-fingerprints.html" class="active">2.3 Fingerprints</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Sub-trend 2.3: signatures backed strictly by one-way 32-byte fingerprints, and the critical split between numbered hardware lists and counter-free cloud trees.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 2 • Deep Dive 2.3 • Most Conservative Signatures</p>
+          <h1>One-Way 32-Byte Fingerprints: <em>Security Without Algebra</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Even if every algebraic math problem on Earth broke tomorrow, one-way 32-byte fingerprint signatures would still hold—provided you never fall into the cloud counter-reuse trap.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">2^256 Guess Barrier</span>
+            <span class="stamp stamp-conflict">Zero Algebra Required</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/merkle_tree_certificates.jpg" alt="Architectural model of paired fingerprint tree signatures" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 2.3 • Trend 2</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Define a 32-byte one-way fingerprint from Step 0 with zero jargon.">
+      <div>
+        <p class="kicker">Step 0 • What a One-Way 32-Byte Fingerprint Is</p>
+        <h2>Microsecond Forward—<em>More Guesses Than Atoms Backward</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand"><h3>1. Fixed 32-Byte Output</h3><p style="font-size:14.5px;">Scrambles one word or a 500-page book into exactly 32 bytes. Change one comma, and all 32 bytes scramble completely.</p></div>
+          <div class="board-sand"><h3>2. One-Way Only</h3><p style="font-size:14.5px;">Reversing a 32-byte fingerprint takes <code>2^256</code> guesses (a 78-digit number)—more than atoms in the observable universe.</p></div>
+          <div class="board-sand"><h3>3. Chain Signing</h3><p style="font-size:14.5px;">Run the recipe forward from secret numbers to one public top fingerprint; reveal mid-chain steps to sign without exposing the start.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>The Simplest Foundation in Cryptography</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare numbered one-time lists vs counter-free random branches side by side.">
+      <div>
+        <p class="kicker">01 • State of the Art (The Critical Operational Split)</p>
+        <h2>Numbered One-Time Lists vs. <em>Counter-Free Random Branches</em></h2>
+        <table style="margin-top:14px;">
+          <thead>
+            <tr><th>Property</th><th>Numbered One-Time Lists (Hardware)</th><th>Counter-Free Random Branches (Cloud)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Counter Required?</strong></td><td><strong>Yes — fatal if reused.</strong></td><td><strong>No counter exists.</strong></td></tr>
+            <tr><td><strong>Public Key Size</strong></td><td>~64 bytes (fits tiny boot chips)</td><td>32–64 bytes</td></tr>
+            <tr><td><strong>Signature Size</strong></td><td><strong>Compact (1 KB – 5 KB)</strong></td><td>Large (7.9 KB – 49.8 KB)</td></tr>
+            <tr><td><strong>Best Fit</strong></td><td>20-year satellites, power-grid &amp; locked hardware boxes.</td><td>Cloud servers, containers &amp; distributed build pipelines.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Choosing the Right Fingerprint Design</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the signature size trade-off visually: 1-5 KB vs 7.9-49.8 KB.">
+      <div>
+        <p class="kicker">02 • The Exact Size Trade-Off</p>
+        <h2>Why Counter-Free Safety Costs <em>8 KB to 50 KB Per Signature</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 155" width="100%" role="img" aria-label="Bar chart comparing 1 to 5 KB numbered signatures versus 7.9 to 49.8 KB counter-free signatures">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="34" font-size="13" font-weight="700" fill="#211a16">NUMBERED (HARDWARE)</text>
+              <rect x="215" y="16" width="52" height="28" rx="3" fill="#3a2e26" />
+              <text x="278" y="35" font-family="IBM Plex Mono, monospace" font-size="13" fill="#211a16" font-weight="700">1 KB – 5 KB (requires strict counter lock)</text>
+
+              <text x="10" y="92" font-size="13" font-weight="700" fill="#9a4a22">COUNTER-FREE (CLOUD)</text>
+              <rect x="215" y="74" width="520" height="28" rx="3" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+              <text x="228" y="93" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9a4a22" font-weight="700">7.9 KB – 49.8 KB (zero counter-reuse risk)</text>
+
+              <text x="10" y="140" font-size="13.5" fill="#54493f">Counter-free trees trade bandwidth for complete safety across cloud crashes, backups, and cloned servers.</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Size vs. Operational Safety</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Walk through the 5 Whys on cloud counter reuse.">
+      <div>
+        <p class="kicker">03 • Why Numbered Lists Fail on Cloud Servers (Five Whys)</p>
+        <h2>How One Crash &amp; Backup Restore <em>Shatters a Key Permanently</em></h2>
+        <div class="why-ladder">
+          <div class="why-step"><div class="why-num">Why 1</div><div><p class="why-q">Why can entry #14 only sign one file ever?</p><p class="why-a">Each signature reveals part of entry #14's private chain; signing two different files with #14 exposes enough links to forge updates forever.</p></div></div>
+          <div class="why-step"><div class="why-num">Why 2</div><div><p class="why-q">Why does reuse actually happen in real cloud systems?</p><p class="why-a">Servers crash, restore yesterday's backup, or get cloned—quietly resetting counter #15 back to #14.</p></div></div>
+          <div class="why-step why-root"><div class="why-num">Root</div><div><p class="why-q">How do you prevent counter reuse mathematically?</p><p class="why-a">Write the next counter to permanent disk AND an outside counter before signing—or use counter-free random branches.</p></div></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Eliminating State-Reuse Disasters</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show our write-ahead dual-counter lock diagram.">
+      <div>
+        <p class="kicker">04 • Crash-Safe Hardware Signing Pattern</p>
+        <h2>Reserve the Counter <em>Before</em> Creating a Single Signature Bit</h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 780 120" width="100%" role="img" aria-label="Flow showing counter 14 incremented to 15 on permanent disk and external lock before signing starts">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="12" y="24" width="165" height="56" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="94" y="47" font-size="11.5" font-weight="700" fill="#211a16">1. CHECK COUNTERS</text>
+              <text x="94" y="66" font-size="11.5" fill="#54493f">Disk == External (#14)?</text>
+
+              <line x1="177" y1="52" x2="212" y2="52" stroke="#3a2e26" stroke-width="1.8" />
+              <rect x="212" y="24" width="175" height="56" rx="4" fill="#3a2e26" />
+              <text x="299" y="47" font-size="11.5" font-weight="700" fill="#e3b98f">2. WRITE #15 FIRST</text>
+              <text x="299" y="66" font-size="11.5" fill="#f3ede2">Permanent disk + lock</text>
+
+              <line x1="387" y1="52" x2="422" y2="52" stroke="#3a2e26" stroke-width="1.8" />
+              <rect x="422" y="24" width="155" height="56" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="499" y="47" font-size="11.5" font-weight="700" fill="#211a16">3. SIGN WITH #14</text>
+              <text x="499" y="66" font-size="11.5" fill="#54493f">Only after #15 saved</text>
+
+              <line x1="577" y1="52" x2="612" y2="52" stroke="#9a4a22" stroke-width="1.8" stroke-dasharray="4 3" />
+              <rect x="612" y="24" width="156" height="56" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2" />
+              <text x="690" y="47" font-size="11.5" font-weight="700" fill="#9a4a22">MISMATCH = HALT</text>
+              <text x="690" y="66" font-size="11.5" fill="#9a4a22">Refuse to sign</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Write-Ahead Safety Guarantee</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 pairs noisy-equation signatures with counter-free fingerprint signatures for 2-of-3 governance.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Dual-Family Multi-Person Approvals</p>
+          <h2>Noisy Equations + <em>32-Byte Fingerprints Together</em></h2>
+          <p style="font-size:15.5px;">For critical software releases and emergency policy switches, pairing a noisy-equation signature with a counter-free fingerprint signature ensures no algebraic breakthrough can ever forge an approval.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/hero_dual_clock_vault.jpg" alt="Architectural model of dual-method vault protection" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Ultimate Long-Term Safety Anchor</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close Trend 2 cleanly and link back to Start Here or Architecture Deck.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Trend 2 Complete (2.1, 2.2, 2.3)</p>
+        <h1>Three Independent Math Families. <em>Zero Single Point of Failure.</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Noisy linear equations for daily speed, deliberate bit-flip codes for independent backup, and one-way 32-byte fingerprints as the permanent safety anchor.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Return to Start Here Landing Page &rarr;</a>
+          <a href="../architecture-deck.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Open Architecture Deck</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 2.3 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>
