@@ -1,4 +1,4 @@
-# Deep Dive 4.3: Re-Scrambling 10-to-50-Year Stored Archives
+# Deep Dive 4.3: 10-to-50-Year Stored Archives — Re-Wrap the 2 KB Header, Keep the 10 GB File Untouched
 
 > **Zero-Background Guide:** You do not need any background in cloud storage, key vaults, or database encryption to read this document. Every concept starts from one practical question: if you already have petabytes of 20-year medical or financial records locked on disk, do you have to unlock and re-lock every single gigabyte?
 
@@ -15,7 +15,7 @@ Understanding this two-layer split saves companies **millions of dollars and yea
 
 ---
 
-## 1. What Problem Is Being Solved & Why Is It Hard?
+## 1. Why `AES-256` Bulk Files Survive Quantum Search—While Their `RSA-2048` Key Wrappers Fall
 
 A common myth says companies must decrypt and re-encrypt petabytes of historical backups from scratch to survive future quantum computers. In reality, **which layer needs re-working depends entirely on the exact math used in each layer**:
 
@@ -25,7 +25,7 @@ A common myth says companies must decrypt and re-encrypt petabytes of historical
 | **Inner File Scrambling (Old)** | `AES-128` (128-bit shared key) | Quantum search cuts effective strength to $2^{64}$—too narrow for 20-to-50-year secrets. | **Yes** (must re-scramble full data to `AES-256`) |
 | **Outer Master Key Wrapper** | `RSA-2048` or older curve wrapping | Quantum factoring (Shor's method) breaks the wrapper completely and reveals the inner File Key. | **Yes — Urgent** (must re-wrap the 32-byte File Key) |
 
-### The Five Whys Behind Archive Re-Wrapping
+### Five Direct Causes: Why Touching 2 KB Saves 1,000,000× the Work of Re-Encrypting 10 GB
 
 1. **Why is an `AES-256` archive still at risk if the inner scrambling is quantum-safe?**
    Because an attacker does not need to break `AES-256` if they can break the `RSA-2048` outer wrapper holding the 32-byte File Key. Once the wrapper falls, the attacker holds the exact `AES-256` key and unlocks the entire 10-gigabyte archive instantly.
@@ -40,7 +40,7 @@ A common myth says companies must decrypt and re-encrypt petabytes of historical
 
 ---
 
-## 2. State of the Art (2025–2026 Long-Term Archive Architecture)
+## 2. The Four-Step Lifecycle for 50-Year Archives: Audit, Re-Wrap, Sweep, and Erase Old Keys
 
 Enterprise storage teams and cloud key vaults in 2025–2026 follow a four-step lifecycle for 10-to-50-year archives (health records, genomic data, defense blueprints, and financial ledgers):
 
@@ -59,7 +59,7 @@ Enterprise storage teams and cloud key vaults in 2025–2026 follow a four-step 
 
 ---
 
-## 3. What Remains Unsolved (2027–2031 Outlook)
+## 3. Write-Once Backups, Proving Integrity in 2045, and Uncataloged Off-Site Tapes
 
 1. **Immutable write-once compliance backups:** Financial and healthcare rules often store backups on write-once ("cannot be modified") storage to stop ransomware. You cannot overwrite a header in place on write-once media—you must either copy to a new write-once volume or store detached quantum-safe key-wrapper manifests.
 2. **Long-term digital signature preservation:** Even after an archive's *secrecy* is protected, proving in 2045 that a 2026 medical or legal record was never altered requires periodically re-stamping the archive with quantum-safe one-way fingerprint timestamps before old signatures expire or weaken.
@@ -67,7 +67,7 @@ Enterprise storage teams and cloud key vaults in 2025–2026 follow a four-step 
 
 ---
 
-## 4. How CryptoShield 2027 Addresses This Sub-Trend
+## 4. Ranking Archives by Secrecy Lifespan to Avoid Wasteful Petabyte Re-Encryptions
 
 - **Retention-horizon risk scoring:** CryptoShield classifies every discovered data store by its real secrecy lifetime (1 year, 10 years, 25+ years) using Mosca's timing inequality ($X + Y > Z$), putting 10-to-50-year archives at the top of the remediation queue.
 - **Re-wrap vs. re-scramble planner:** By inspecting both the inner file cipher (`AES-256` vs. `AES-128`) and the outer Master Key wrapper, CryptoShield avoids wasteful petabyte re-encryptions where fast header re-wrapping solves the problem cleanly.

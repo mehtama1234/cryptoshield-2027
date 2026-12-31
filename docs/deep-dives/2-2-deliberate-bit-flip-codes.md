@@ -4,7 +4,7 @@
 
 ---
 
-## Step 0: How Error-Correcting Codes Work in Everyday Life
+## Step 0: How Repeating Bits Fixes Scratched Messages—and How Flipping Bits on Purpose Locks Secrets
 
 Whenever a scratched disc, noisy satellite link, or weak radio signal flips a few `0`s into `1`s, computers still recover the exact original message using **error-correcting codes**.
 * **Simplest example:** Suppose you want to send one bit (`1`). Instead of sending `1`, send it three times: `111`. If noise flips one bit so the receiver gets `101`, majority vote still recovers **`1`**.
@@ -13,7 +13,7 @@ Whenever a scratched disc, noisy satellite link, or weak radio signal flips a fe
 
 ---
 
-## 1. State of the Art: The March 2025 Three-Way Backup Showdown
+## 1. Three Bit-Flip Candidates, One Winner: Why March 2025 Rejected 260 KB Keys and Loop Decoders
 
 Because almost all daily 2027 encryption uses noisy linear equations (Deep Dive 2.1), standards bodies spent years evaluating **three unrelated bit-flip backup candidates** in case a surprise math shortcut ever weakens noisy equations.
 
@@ -27,7 +27,7 @@ In **March 2025**, U.S. standards authors published their final decision selecti
 
 ---
 
-## 2. Why Bit-Flip Encryption Is Hard (Five Whys)
+## 2. Why Even a One-in-a-Million Decoding Error Can Leak Your Secret Key
 
 1. **Why do we need a second key-agreement math family if noisy linear equations are already finalized?**  
    Because putting 100% of global banking and cloud security on one math family creates a single point of failure if an AI or mathematician discovers a surprise shortcut years from now.
@@ -42,5 +42,5 @@ In **March 2025**, U.S. standards authors published their final decision selecti
 
 ---
 
-## 3. 2027–2031 Outlook
+## 3. Keeping a Zero-Overlap Backup Warm for Instant Policy Swaps (2027–2031)
 Final publication of the selected bit-flip backup standard is expected in **2027**. Between 2027 and 2031, high-assurance banks, defense networks, and policy-driven platforms will ship both noisy linear equations and bit-flip backup side by side—ensuring that even a worst-case mathematical break in noisy equations triggers a clean, one-setting switchover rather than an emergency rewrite.

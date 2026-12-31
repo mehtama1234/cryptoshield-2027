@@ -1,4 +1,4 @@
-# Deep Dive 5.3: Beyond Web Browsers — Group Chats, Internal Services & Software Agents
+# Deep Dive 5.3: Beyond Web Browsers — Why Group Chats, Server Logins & AI Agents Are Wide Open
 
 > **Zero-Background Guide:** You do not need any background in messaging protocols, server administration, or AI agent architecture to read this document. Every concept starts from one overlooked fact: most sensitive data in 2026 does not travel through a web browser at all.
 
@@ -17,11 +17,11 @@ Upgrading web browsers while leaving these four channels on older breakable math
 
 ---
 
-## 1. What Problem Is Being Solved & Why Is It Hard?
+## 1. Why Copy-and-Paste Web Fixes Break 1,000-Person Chats, Legacy Services, and AI Agent Hops
 
 Each of these four non-browser channels has its own structural physics that breaks simple copy-and-paste web fixes.
 
-### The Five Whys Behind Non-Browser Encryption Upgrades
+### Five Direct Causes: Pairwise Chat Bloat, Legacy `TLS 1.2` Cliffs, and Aggregated Agent Context
 
 1. **Why can't a 1,000-person encrypted group chat just run a web-style handshake between every pair of people?**
    Because pairing 1,000 people directly would require sending 1,000 separate `1,184`-byte noisy-equation messages every time one person joins, leaves, or refreshes their phone key—flooding mobile networks with megabytes of overhead.
@@ -36,7 +36,7 @@ Each of these four non-browser channels has its own structural physics that brea
 
 ---
 
-## 2. State of the Art (2025–2026 Across All Four Non-Browser Channels)
+## 2. How Apple PQ3, Signal, OpenSSH, and Service Meshes Are Closing Four Non-Browser Gaps
 
 | Channel | 2025–2026 Leading Standard / Deployment | How It Works | Remaining Gap to Close |
 | :--- | :--- | :--- | :--- |
@@ -47,7 +47,7 @@ Each of these four non-browser channels has its own structural physics that brea
 
 ---
 
-## 3. What Remains Unsolved (2027–2031 Outlook)
+## 3. Bloated 3,309-Byte API Login Headers, Delegated Agent Chains, and Exposed Service Names
 
 1. **Quantum-safe access tokens for AI agents and APIs:** Today's web login tokens (`JWT` / `OAuth`) are compact (~200–600 bytes) because they use 64-byte signatures. Dropping a `3,309`-byte noisy-equation signature into every single API header can exceed web server header size limits (`4 KB` or `8 KB`)—driving 2027–2029 adoption of short-lived opaque session tokens or compact alternative signatures.
 2. **Delegated agent identity chains:** When User A asks Agent B to call Tool C which queries Database D, proving cryptographically *who authorized what* across all four hops without bloating every message is a major 2027–2030 security frontier.
@@ -55,7 +55,7 @@ Each of these four non-browser channels has its own structural physics that brea
 
 ---
 
-## 4. How CryptoShield 2027 Addresses This Sub-Trend
+## 4. Checking Every Non-Browser Hop for Silent Fallbacks Inside CryptoShield 2027
 
 - **Beyond-browser protocol auditing:** CryptoShield inspects not just public web ports, but internal service-to-service links, remote admin (`SSH`) endpoints, signed API token configurations, and automated AI agent tool hops.
 - **Fallback detection on every hop:** Live read-only wire monitoring verifies that combined noisy-equation key agreement is actually negotiated on every internal service and agent connection—catching silent fallbacks to older math immediately.

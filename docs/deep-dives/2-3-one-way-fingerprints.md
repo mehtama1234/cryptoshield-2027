@@ -4,7 +4,7 @@
 
 ---
 
-## Step 0: What a One-Way 32-Byte Fingerprint Actually Is
+## Step 0: Microseconds Forward, More Guesses Than Atoms Backward
 
 A **one-way fingerprint** (hash) is a fixed computer recipe that scrambles any file of any size—one word or a 500-page book—into a **32-byte number**.
 * Change even one comma in a 500-page book, and all 32 bytes change completely.
@@ -14,7 +14,7 @@ A **one-way fingerprint** (hash) is a fixed computer recipe that scrambles any f
 
 ---
 
-## 1. How You Sign a Document Using Only One-Way Fingerprints
+## 1. Signing Without Any Algebra: Reveal One Secret Pair, Lock Every Other Pair Forever
 
 1. Pick a batch of random secret starting numbers.
 2. Run the one-way fingerprint recipe on each secret number several times to produce public ending numbers.
@@ -23,7 +23,7 @@ A **one-way fingerprint** (hash) is a fixed computer recipe that scrambles any f
 
 ---
 
-## 2. State of the Art: The Crucial Split (Numbered One-Time Lists vs. Counter-Free Random Branches)
+## 2. Tiny 1 KB Signatures That Break on Backup Restores vs. 8–50 KB Cloud-Safe Trees
 
 Engineers building real systems must choose between **two very different fingerprint-signature designs**:
 
@@ -37,7 +37,7 @@ Engineers building real systems must choose between **two very different fingerp
 
 ---
 
-## 3. Why Numbered Lists Fail on Cloud Servers (Five Whys)
+## 3. How One Server Crash and Backup Restore Permanently Shatters a Numbered Key
 
 1. **Why do satellites, airplanes, and power-grid devices still prefer numbered one-time fingerprint lists?**  
    Because those machines run for 20+ years, have tiny startup memory that loves 1–5 KB signatures, and want security backed strictly by one-way fingerprints.
@@ -52,5 +52,5 @@ Engineers building real systems must choose between **two very different fingerp
 
 ---
 
-## 4. 2027–2031 Outlook
+## 4. Hardware Boot Chips Keep Numbered Lists; Cloud Servers Run Counter-Free (2027–2031)
 Between 2027 and 2031, **fingerprint-only signatures** serve as the ultimate safety anchor: hardware roots of trust and 20-year industrial devices use crash-safe numbered lists inside locked hardware modules, while cloud software-build pipelines and multi-person governance approvals (like our 2-of-3 dual-family quorum) pair counter-free fingerprint signatures with noisy-equation signatures so no single mathematical breakthrough can ever forge a release.

@@ -4,7 +4,7 @@
 
 ---
 
-## Step 0: Check This Yourself With Two School Equations
+## Step 0: Watch +1 and -1 Break Normal School Algebra in Ten Seconds
 
 Look at two ordinary school equations with two secret numbers `x` and `y`:
 * `2x + 3y = 13`
@@ -23,7 +23,7 @@ Run the exact same school algebra step (double line 1, subtract line 2): you get
 
 ---
 
-## 1. State of the Art: Exact Sizes & The 2025–2026 Fixed-Point Breakthrough
+## 1. Fast to Run, 40× Larger on the Wire—and the Whole-Number Fix That Stopped Timing Leaks
 
 Noisy linear equations power both the **primary daily key agreement** and the **primary daily digital signatures** standardized globally, plus a **compact alternative signature**:
 
@@ -35,7 +35,7 @@ Noisy linear equations power both the **primary daily key agreement** and the **
 | **High-Security Signature** | National security | `1,952 B` | `4,627 B` | Used for high-assurance root identity keys and long-term signing. |
 | **Compact Alternative Signature** | Space-tight networks | `897 B` | `666 B` | Smallest noisy-equation signature; heavier math load during signing. |
 
-### The 2025–2026 Fixed-Point Arithmetic Breakthrough
+### Why Decimal Chip Math Leaked Secrets—and How Whole-Number Fixed-Point Math Fixed It
 Earlier versions of the compact alternative signature relied on **decimal (floating-point) chip math**. That created three real-world failures:
 1. **Timing leaks:** Decimal hardware units on processors often finish faster on some numbers than others, leaking secret bits to attackers watching the clock.
 2. **Rounding differences across chips:** Different processor brands rounded tiny decimals differently, breaking strict automated test checks.
@@ -45,7 +45,7 @@ In **2025–2026**, standards bodies solved this by rewriting the compact signat
 
 ---
 
-## 2. Why This Is Hard (Five Whys)
+## 2. Why Tuning the Exact Amount of Noise Is a Razor-Thin Balance
 
 1. **Why can we not just pick bigger random errors to make it even safer?**  
    Because if the error grows too large, even the legitimate key owner will round to the wrong bit and fail to unscramble the message.
@@ -60,5 +60,5 @@ In **2025–2026**, standards bodies solved this by rewriting the compact signat
 
 ---
 
-## 3. 2027–2031 Outlook
+## 3. Dedicated Chip Instructions & Paired-Fingerprint Trees Ahead (2027–2031)
 Noisy linear equations are already the default workhorse behind **71.2%** of human web traffic reaching Cloudflare's outer servers. Between 2027 and 2031, dedicated processor instructions and mathematically checked fast libraries will make noisy-equation math as fast as older encryption—while paired-fingerprint tree server IDs eliminate the 3,309-byte signature bloat on internal networks.

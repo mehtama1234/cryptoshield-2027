@@ -1,4 +1,4 @@
-# Deep Dive 3.1: 1,500-Byte Packet Splits & Older Firewalls
+# Deep Dive 3.1: 1,500-Byte Packet Splits — Why a 140-Byte Spillover Freezes Older Firewalls
 
 > **Zero-Background Guide:** You do not need any background in computer networking, internet rules, or hardware filters to read this document. Every concept starts from how data travels across a cable in fixed-size chunks.
 
@@ -26,11 +26,11 @@ Notice what happens the moment you turn on quantum-safe noisy-equation key agree
 
 ---
 
-## 1. What Problem Is Being Solved & Why Is It Hard?
+## 1. Why a Single 140-Byte Spillover Freezes Millions of Office Connections
 
 The internet's core transport rules have explicitly allowed multi-packet opening greetings since the 1990s. Yet when major browsers turned on the 1,216-byte combined greeting by default across billions of devices between 2024 and 2026, millions of real corporate and hospital connections suddenly froze or failed outright.
 
-### The Five Whys Behind Broken Connections
+### Five Direct Causes: From Shortcut Code to Silent Drop Holes
 
 1. **Why do connections freeze or fail when the opening greeting grows to 1,600 bytes?**
    Because older filtering machines sitting at the entrance of company networks—firewalls, traffic-inspection boxes, and web-filtering appliances—either drop the second packet or immediately send a forced hang-up signal.
@@ -45,16 +45,16 @@ The internet's core transport rules have explicitly allowed multi-packet opening
 
 ---
 
-## 2. State of the Art (2025–2026 Measurements & Competing Approaches)
+## 2. Why Moving the Website Name to Packet 1 Only Fixes Half the Problem
 
 Between 2024 and late 2026, browser engineers and network operators measured this failure pattern across hundreds of millions of daily connections and converged on four concrete engineering responses:
 
-### A. Measured Real-World Failure Patterns
+### A. Why Modern Web Apps Work While Older Office Tools Stall on the Same Network
 - **One-sided transport failures:** On many strict corporate networks, modern web connections running over newer packet-based web transport (which handles chunk sizing inside the application) succeeded, while traditional ordered web connections to the exact same website stalled or returned connection-protocol errors.
 - **Unfamiliar math codepoints:** Even when a firewall reassembled both packets, some older inspection boxes refused any greeting containing the new standardized identifier for combined curve + noisy-equation math (`0x11EC`), treating an unknown number as an attack.
 - **Public failure tracking:** Security researchers maintained public compatibility trackers documenting dozens of widely deployed enterprise firewall and traffic-inspection models that broke on split greetings until patched.
 
-### B. Competing Ways Engineers Are Solving It
+### B. Four Ways Teams Fix Split Greetings—and Which One Solves the Root Cause
 
 | Approach | How It Works | Strengths | Limits & Failure Modes |
 | :--- | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ Between 2024 and late 2026, browser engineers and network operators measured thi
 
 ---
 
-## 3. What Remains Unsolved (2027–2031 Outlook)
+## 3. Why Office Tunnels Shrink Usable Space Even Further—Down to 1,280 Bytes
 
 1. **Internal office tunnels shrink the limit even further:** Virtual private networks and cloud-to-office tunnels wrap extra address headers around every packet, shrinking usable space from 1,460 bytes down to **1,280–1,380 bytes**. That guarantees even smaller future messages will split into two or three packets.
 2. **Legacy hardware replacement cycles:** Many hospitals, factories, and branch offices run physical network appliances that cannot be patched and must be physically swapped out before the December 2027 cutoff.
@@ -73,7 +73,7 @@ Between 2024 and late 2026, browser engineers and network operators measured thi
 
 ---
 
-## 4. How CryptoShield 2027 Addresses This Sub-Trend
+## 4. Catching Broken Firewalls in Minutes Before Flipping the Production Switch
 
 - **Exact byte-budget auditing:** CryptoShield calculates the exact opening-greeting and server-reply byte sizes for every configured math combination before deployment, flagging any path that crosses the 1,460-byte single-packet threshold.
 - **Live network path verification:** The live traffic monitor watches real company connections for reset spikes, silent stalls, and forced fallbacks to older math, pinpointing the exact internal segment where an older firewall is dropping split packets.

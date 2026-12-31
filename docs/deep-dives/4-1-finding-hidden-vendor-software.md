@@ -1,4 +1,4 @@
-# Deep Dive 4.1: Finding Hidden Vendor Software on Live Networks
+# Deep Dive 4.1: Finding Hidden Vendor Software — Closing the 82% Internal Server Blind Spot
 
 > **Zero-Background Guide:** You do not need any background in software inventories, network monitoring, or Linux internals to read this document. Every concept starts from a simple visibility gap inside real companies.
 
@@ -17,11 +17,11 @@ Worse still, most large organizations **do not even have a complete list** of wh
 
 ---
 
-## 1. What Problem Is Being Solved & Why Is It Hard?
+## 1. Why Source-Code Scanners Miss Half of Every Real Company's Weak Encryption
 
 You cannot upgrade encryption you cannot see. Finding every weak math routine across thousands of cloud containers, office appliances, and third-party vendor packages is harder than writing the new math itself.
 
-### The Five Whys Behind Hidden Vendor Encryption
+### Five Direct Causes: Bundled Binaries, Silent Fallbacks, and Lost Source Code
 
 1. **Why can't companies just scan their source code repositories to find weak encryption?**
    Because source code scanning only sees programs the company wrote in-house. It misses compiled third-party vendor appliances, commercial off-the-shelf software, pre-built database drivers, and old internal tools whose source code was lost years ago.
@@ -36,15 +36,15 @@ You cannot upgrade encryption you cannot see. Finding every weak math routine ac
 
 ---
 
-## 2. State of the Art (2025–2026 Discovery & Live Observation)
+## 2. Seeing Every Hidden Binary Without Source Code: Static Scans Plus Read-Only OS Probes
 
 Between 2024 and 2026, security teams stopped relying on manual spreadsheets and converged on a **two-half discovery model**: inspecting stored files at rest **plus** observing live connections directly inside the running server.
 
-### A. Standardized Encryption Inventories at Rest
+### A. Unpacking Compiled Files Into a Standardized Encryption Inventory (CycloneDX 1.6)
 - **Machine-readable encryption inventories (CycloneDX 1.6):** Released by the open web security community, CycloneDX 1.6 added native fields to record every encryption method, key length, digital certificate, and connection rule inside a standard inventory file.
 - **Compiled binary scanning:** For closed-source vendor packages, binary scanners unpack container images and search compiled files for fixed math constants, standard algorithm ID numbers, and embedded certificate files—revealing hidden weak math without needing source code.
 
-### B. Live Runtime Observation Inside the Operating System (`eBPF` Probes)
+### B. Watching Live Connections Inside the Running Operating System (`eBPF` Probes)
 - **How kernel-level probes work:** On Linux servers and container clusters, lightweight read-only probes attach directly to standard encryption functions inside running programs—watching the connection parameters *just before* data is scrambled or *just after* it is unscrambled.
 - **Zero disruption, exact attribution:** Because the probe runs read-only inside the operating system kernel without modifying the vendor program, it sees the exact math method negotiated on every live connection **and** tags it with the exact running program name, container ID, and network destination.
 
@@ -57,7 +57,7 @@ Between 2024 and 2026, security teams stopped relying on manual spreadsheets and
 
 ---
 
-## 3. What Remains Unsolved (2027–2031 Outlook)
+## 3. Quarterly Batch Jobs, Closed Medical Scanners, and Ranking 14,000 Findings by Risk
 
 1. **Seasonal and rarely-run batch jobs:** A quarterly payroll export or annual tax archive upload might run only four times a year. A 7-day network scan misses it completely unless monitoring stays on continuously.
 2. **Closed physical appliances:** Printers, medical scanners, factory controllers, and older network routers do not let you install host probes. Teams must observe them from the nearest network switch or gateway.
@@ -65,7 +65,7 @@ Between 2024 and 2026, security teams stopped relying on manual spreadsheets and
 
 ---
 
-## 4. How CryptoShield 2027 Addresses This Sub-Trend
+## 4. Pairing Code Scans With Live Network Observation Inside CryptoShield 2027
 
 - **Dual discovery (code + live traffic):** CryptoShield combines repository scanning with a live read-only network traffic observer that inspects real opening greetings and server replies—surfacing hidden vendor services and unupgraded internal servers automatically.
 - **Standardized inventory export:** Every scan outputs a clean, machine-readable encryption inventory (CycloneDX 1.6 format) ranked by data-retention risk so teams fix the highest-impact internal servers first.
