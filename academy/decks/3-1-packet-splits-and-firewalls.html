@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 3.1 — 1,500-Byte Packet Splits &amp; Older Firewalls (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 3.1 • Packet Splits &amp; Firewalls</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="3-1-packet-splits-and-firewalls.html" class="active">3.1 Packet Splits</a>
+      <a href="3-2-paired-fingerprint-tree-ids.html">3.2 Tree Server IDs</a>
+      <a href="3-3-equal-timing-verified-code.html">3.3 Equal-Timing Code</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Trend 3.1: why a 1,600-byte opening greeting breaks older 1,460-byte single-packet firewalls across corporate networks.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 3 • Deep Dive 3.1 • Network Size Limits</p>
+          <h1>1,500-Byte Packet Splits: <em>Why Older Firewalls Drop New Math</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Standard cables carry 1,460 bytes per chunk. When quantum-safe opening greetings cross 1,550 bytes and split into two packets, shortcut office filters freeze or kill the connection.
+            <span class="tech-text">(X25519MLKEM768 ClientHello over 1,500-byte Ethernet MTU / 1,460-byte TCP MSS)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">1,460 B Single-Packet Limit</span>
+            <span class="stamp stamp-conflict">~1,600 B Split Greeting</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/public_wire_exchange.jpg" alt="Architectural model of public wire packet transmission" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 3.1 • Trend 3</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the exact byte arithmetic: 1,500 bytes total minus 40 bytes of headers leaves 1,460 bytes of usable space.">
+      <div>
+        <p class="kicker">Step 0 • The 1,460-Byte Single-Packet Math</p>
+        <h2>One Cable Chunk Holds <em>1,460 Usable Bytes</em>—New Keys Need More</h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 195" width="100%" role="img" aria-label="Comparison of older 400-byte single-packet greeting versus 1,620-byte split two-packet greeting">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="26" font-size="13" font-weight="600" fill="#211a16">Older Greeting (~400 B) — Fits in 1 Packet</text>
+              <rect x="10" y="36" width="540" height="34" rx="3" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" />
+              <rect x="10" y="36" width="160" height="34" rx="3" fill="#3a2e26" />
+              <text x="20" y="57" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf7f0">32 B Key + Fields</text>
+              <text x="562" y="57" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#54493f">1,460 B ceiling</text>
+
+              <text x="10" y="106" font-size="13" font-weight="600" fill="#211a16">Combined Quantum-Safe Greeting (~1,620 B) — Splits Across 2 Packets</text>
+              <rect x="10" y="116" width="540" height="34" rx="3" fill="#3a2e26" />
+              <text x="22" y="137" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf7f0">Packet 1: 1,460 B (Headers + Most of 1,216 B Public Key)</text>
+              <rect x="564" y="116" width="210" height="34" rx="3" fill="#9a4a22" />
+              <text x="574" y="137" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf7f0">Packet 2: ~160 B Rest</text>
+
+              <line x1="550" y1="28" x2="550" y2="168" stroke="#9a4a22" stroke-width="1.8" stroke-dasharray="5,4" />
+              <text x="478" y="184" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#9a4a22">1,460 B Split Line</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Adding a <strong>1,184-byte</strong> noisy-equation key to the <strong>32-byte</strong> older key creates a <strong>1,216-byte</strong> combined key share—pushing the opening greeting across the 1,460-byte wall on every standard connection.</p>
+      </div>
+      <div class="slide-foot"><span>First-Principles Packet Math</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the three distinct ways older firewalls fail on split greetings.">
+      <div>
+        <p class="kicker">01 • Why Older Filtering Boxes Panic</p>
+        <h2>Three Shortcut Bugs Inside <em>Legacy Office Firewalls</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Failure Mode A</span>
+            <h3 style="margin-top:10px;">Packet-1-Only Reader</h3>
+            <p style="font-size:14.5px;">Inspection code assumes the entire opening greeting ends inside the first 1,460-byte packet. Seeing a cut-off message, it sends an instant hang-up signal.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Failure Mode B</span>
+            <h3 style="margin-top:10px;">Silent Drop Hole</h3>
+            <p style="font-size:14.5px;">Box discards oversized chunks <strong>and</strong> blocks the error reply telling the sender to shrink packets. Users stare at an infinite loading spinner.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Failure Mode C</span>
+            <h3 style="margin-top:10px;">Unknown Code Rejection</h3>
+            <p style="font-size:14.5px;">Even after reassembling both packets, rigid filters reject the new combined math identifier (<code>0x11EC</code>) as an unfamiliar attack pattern.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Root Cause Analysis</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Share 2025–2026 browser rollout facts: opt-out switches retired in mid-2026, 70% of Cloudflare traffic now uses combined greetings.">
+      <div>
+        <p class="kicker">02 • 2025–2026 Measured Reality</p>
+        <h2>Browser Opt-Out Switches Are <em>Gone</em>—70% of Traffic Splits Today</h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Browser Defaults Locked On</span>
+            <ul style="font-size:14.5px; line-height:1.65; margin-top:10px; padding-left:18px;">
+              <li><strong>Chrome &amp; Edge:</strong> Turned on combined greetings by default and retired enterprise opt-out switches by mid-2026.</li>
+              <li><strong>Firefox &amp; Apple Devices:</strong> Enabled the exact same 1,216-byte combined key share across desktop and mobile updates.</li>
+              <li><strong>Cloudflare Edge Scale:</strong> Roughly <strong>70% of all browser traffic</strong> now arrives with split quantum-safe greetings.</li>
+            </ul>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Symptom Teams Miss</span>
+            <h3 style="margin-top:10px;">Why One App Works While Another Freezes</h3>
+            <p style="font-size:14.5px;">Modern browsers often succeed over newer packet-based web transport while traditional ordered web connections to the exact same server stall behind an unpatched office firewall—hiding the bug until internal business tools break.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>2025–2026 Field Measurements</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare the four competing engineering fixes for split-packet drops.">
+      <div>
+        <p class="kicker">03 • Competing Approaches Compared</p>
+        <h2>Field Reordering Helps—<em>Only Full Packet Rejoining Fixes the Root Cause</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Approach</th><th>What It Changes</th><th>Works Everywhere?</th><th>Main Limit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Greeting Field Reordering</strong></td><td>Moves website name to the front of Packet 1</td><td>Partial</td><td>Still fails if box demands whole record in Packet 1 or blocks <code>0x11EC</code>.</td></tr>
+            <tr><td><strong>Active Path Size Probing</strong></td><td>Servers test real cable limit without error replies</td><td>Partial</td><td>Fixes silent drop holes on tunnels; cannot bypass intentional drops.</td></tr>
+            <tr><td><strong>Firewall Software Upgrade</strong></td><td>Reassembles multi-packet greetings &amp; allows <code>0x11EC</code></td><td><strong>Yes</strong></td><td>8-year-old end-of-life hardware boxes must be physically replaced.</td></tr>
+            <tr><td><strong>Pre-Rollout Live Path Probes</strong></td><td>Tests split greetings across every office link first</td><td><strong>Essential</strong></td><td>Must run inside real branch networks, not just developer laptops.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Engineering Tradeoffs</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why office tunnels shrink the packet ceiling even further to 1,280–1,380 bytes.">
+      <div>
+        <p class="kicker">04 • The Hidden Enterprise Trap</p>
+        <h2>Office Tunnels Shrink Usable Space to <em>1,280–1,380 Bytes</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 800 155" width="100%" role="img" aria-label="Bar chart showing usable packet space shrinking from 1,460 bytes on direct Ethernet to 1,280 bytes inside encrypted office tunnels">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="34" font-size="13" font-weight="600" fill="#211a16">Direct Office Cable</text>
+              <rect x="210" y="18" width="460" height="24" rx="2" fill="#3a2e26" />
+              <text x="682" y="35" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">1,460 B</text>
+
+              <text x="10" y="78" font-size="13" font-weight="600" fill="#211a16">Cloud / Branch Tunnel</text>
+              <rect x="210" y="62" width="420" height="24" rx="2" fill="#54493f" />
+              <text x="642" y="79" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">1,360–1,380 B</text>
+
+              <text x="10" y="122" font-size="13" font-weight="600" fill="#211a16">Nested Mobile / Remote Tunnel</text>
+              <rect x="210" y="106" width="385" height="24" rx="2" fill="#9a4a22" />
+              <text x="607" y="123" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#9a4a22">1,280 B</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Every extra tunnel wrapper steals 60 to 180 bytes. A setup that passes cleanly on direct office fiber can still fracture and hang for remote hospital or branch workers unless probed end-to-end.</p>
+      </div>
+      <div class="slide-foot"><span>Tunnel Overhead</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Connect 3.1 directly to CryptoShield 2027 byte-budget checks and live traffic monitoring.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • How CryptoShield 2027 Prevents Outages</p>
+          <h2>Audit Byte Budgets <em>Before</em> Flipping the Switch</h2>
+          <p style="font-size:15.5px; margin-bottom:12px;">CryptoShield calculates exact greeting and reply sizes for every configured math method, then watches live company paths for forced hang-ups, silent stalls, and fallbacks to older math.</p>
+          <p style="font-size:15.5px;">Fixing the 1,600-byte browser greeting solves only half the wire problem—the server's reply is <strong>10× larger</strong>, which leads directly to Deep Dive 3.2.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/platform_five_pillars.jpg" alt="CryptoShield five-pillar platform architecture" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Wire Verification</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 3.1 and link directly to 3.2 Paired-Fingerprint Tree Server IDs.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • 2027–2031 Outlook &amp; Next Deep Dive</p>
+        <h1>Split Packets Are Permanent—<em>Test Every Path Early</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          With browser opt-outs retired and 70% of web traffic already splitting, unpatched firewalls are a ticking outage risk. Next: how paired-fingerprint trees stop 19,239-byte server replies from stalling the web.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="3-2-paired-fingerprint-tree-ids.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 3.2 (Tree Server IDs) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 3.1 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

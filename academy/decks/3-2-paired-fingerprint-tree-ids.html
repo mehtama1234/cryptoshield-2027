@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 3.2 — Paired-Fingerprint Tree Server IDs (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Deep Dive 3.2 • Paired-Fingerprint Tree IDs</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="3-1-packet-splits-and-firewalls.html">3.1 Packet Splits</a>
+      <a href="3-2-paired-fingerprint-tree-ids.html" class="active">3.2 Tree Server IDs</a>
+      <a href="3-3-equal-timing-verified-code.html">3.3 Equal-Timing Code</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 3.2: why stacked quantum-safe server ID chains break the 14,600-byte ceiling and how paired-fingerprint trees cut them by 74.5% to 96.7%.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 3 • Deep Dive 3.2 • Solving Server ID Bloat</p>
+          <h1>Paired-Fingerprint Trees: <em>Staying Under 14,600 Bytes</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Stacking quantum-safe signatures bloats server replies to 19,239 bytes—forcing an extra round trip on every web connection. Signing one shared top fingerprint shrinks proofs to 476–4,909 bytes.
+            <span class="tech-text">(IETF PLANTS Merkle Tree Certificates / MTC vs. X.509 ML-DSA chains under TCP IW10)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">14,600 B First-Burst Limit</span>
+            <span class="stamp stamp-conflict">-74.5% to -96.7% Smaller</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/merkle_tree_certificates.jpg" alt="Architectural model of paired-fingerprint tree server IDs" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 3.2 • Trend 3</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the 10-packet first-burst rule (10 x 1,460 B = 14,600 B) and the 40%–80% slowdown when a reply spills past it.">
+      <div>
+        <p class="kicker">Step 0 • The 14,600-Byte First-Burst Ceiling</p>
+        <h2>Ten Packets Is <em>All a Server Gets</em> Before Waiting</h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 190" width="100%" role="img" aria-label="Bar chart comparing older 4,100-byte chains, bloated 19,239-byte stacked chains, and 4,909-byte paired-fingerprint tree replies against the 14,600-byte ceiling">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="34" font-size="13" font-weight="600" fill="#211a16">Older Curve Chain</text>
+              <rect x="215" y="18" width="124" height="24" rx="2" fill="#54493f" />
+              <text x="348" y="35" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">4,100 B (3 packets)</text>
+
+              <text x="10" y="84" font-size="13" font-weight="600" fill="#211a16">Stacked Quantum Chain</text>
+              <rect x="215" y="68" width="560" height="24" rx="2" fill="#9a4a22" />
+              <text x="225" y="85" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf7f0">19,239 B — Spills into Extra Round Trip (+40% to +80% Delay)</text>
+
+              <text x="10" y="134" font-size="13" font-weight="600" fill="#211a16">Paired-Fingerprint Tree</text>
+              <rect x="215" y="118" width="148" height="24" rx="2" fill="#3a2e26" />
+              <text x="372" y="135" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#211a16">4,909 B full / 476 B internal</text>
+
+              <line x1="640" y1="10" x2="640" y2="160" stroke="#3a2e26" stroke-width="2" stroke-dasharray="5,4" />
+              <text x="530" y="178" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3a2e26">14,600 B Limit (10 × 1,460 B)</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Because each noisy-equation signature is <strong>2,420–3,309 bytes</strong>, stacking three identity files plus public-log receipts pushes total server replies past <strong>14,600 bytes</strong> and stalls connection setup.</p>
+      </div>
+      <div class="slide-foot"><span>First-Principles Wire Budget</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Walk through the 4-website tree example step by step so anyone without technical background understands how a proof path works.">
+      <div>
+        <p class="kicker">01 • Step-by-Step With Four Websites</p>
+        <h2>Sign One Top Fingerprint—<em>Prove One Million Sites in 640 Bytes</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 195" width="100%" role="img" aria-label="Diagram of a four-leaf paired-fingerprint tree showing how Website A proves inclusion using only two 32-byte helper fingerprints">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="310" y="12" width="200" height="36" rx="4" fill="#3a2e26" />
+              <text x="410" y="34" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#fbf7f0">ROOT (Signed Once)</text>
+
+              <line x1="360" y1="48" x2="235" y2="82" stroke="#3a2e26" stroke-width="1.5" />
+              <line x1="460" y1="48" x2="585" y2="82" stroke="#3a2e26" stroke-width="1.5" />
+
+              <rect x="155" y="82" width="160" height="32" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" />
+              <text x="235" y="102" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">H(AB) Computed</text>
+
+              <rect x="505" y="82" width="160" height="32" rx="4" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" />
+              <text x="585" y="102" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">H(CD) Sent (32 B)</text>
+
+              <line x1="205" y1="114" x2="120" y2="148" stroke="#3a2e26" stroke-width="1.5" />
+              <line x1="265" y1="114" x2="340" y2="148" stroke="#3a2e26" stroke-width="1.5" />
+              <line x1="555" y1="114" x2="500" y2="148" stroke="#54493f" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="615" y1="114" x2="680" y2="148" stroke="#54493f" stroke-width="1" stroke-dasharray="3,3" />
+
+              <rect x="55" y="148" width="130" height="32" rx="4" fill="#3a2e26" />
+              <text x="120" y="168" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf7f0">Site A (Leaf)</text>
+
+              <rect x="275" y="148" width="130" height="32" rx="4" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" />
+              <text x="340" y="168" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">H(B) Sent (32 B)</text>
+
+              <rect x="445" y="148" width="110" height="32" rx="4" fill="#f3ede2" stroke="#54493f" />
+              <text x="500" y="168" font-family="IBM Plex Mono, monospace" font-size="12" fill="#54493f">Site C</text>
+
+              <rect x="625" y="148" width="110" height="32" rx="4" fill="#f3ede2" stroke="#54493f" />
+              <text x="680" y="168" font-family="IBM Plex Mono, monospace" font-size="12" fill="#54493f">Site D</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">For <strong>1,048,576 websites</strong>, the tree is only <strong>20 levels tall</strong>—so the entire inclusion proof is <code>20 × 32 B = 640 bytes</code>, and public logging is built in automatically.</p>
+      </div>
+      <div class="slide-foot"><span>Paired-Fingerprint Proof Math</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Highlight Chrome's definitive trust-store policy and 2025–2027 three-phase timeline.">
+      <div>
+        <p class="kicker">02 • 2025–2027 Browser Trust-Store Timeline</p>
+        <h2>Chrome Rejected Bloated Chains—<em>Tree IDs Are the Official Path</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Phase 1 • 2025–2026</span>
+            <h3 style="margin-top:10px;">Live Internet Trials</h3>
+            <p style="font-size:14.5px;">Google Chrome and Cloudflare ran live dual-backed experiments proving tree IDs fit in one burst with zero breakage for older clients.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Phase 2 • Q1 2027</span>
+            <h3 style="margin-top:10px;">Public Log Bootstrapping</h3>
+            <p style="font-size:14.5px;">Qualified public log operators launch open tree-issuance logs so automated servers can request tree-backed IDs directly.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Phase 3 • Late 2027</span>
+            <h3 style="margin-top:10px;">Quantum Trust Store</h3>
+            <p style="font-size:14.5px;">Chrome onboards issuing authorities into its dedicated quantum-resistant trust store—requiring paired-fingerprint trees instead of traditional chains.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Standards &amp; Browser Rollout</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare the four competing designs for reducing server identity overhead.">
+      <div>
+        <p class="kicker">03 • Competing Designs Compared</p>
+        <h2>Why Tree IDs Beat Compression and <em>Compact Signatures</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Design</th><th>Wire Size</th><th>Public Log Built In?</th><th>Key Weakness</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Traditional Stacked Chains</strong></td><td>15,000–19,239 B</td><td>No</td><td>Exceeds 14,600 B limit; rejected from Chrome's main store.</td></tr>
+            <tr><td><strong>Repeat-Visit Caching</strong></td><td>4,000–8,000 B</td><td>No</td><td>First-time visitors still hit the full extra round-trip stall.</td></tr>
+            <tr><td><strong>Compact Alt. Signatures</strong></td><td>6,000–9,000 B</td><td>No</td><td>Still sends multiple full signatures and harder signing code.</td></tr>
+            <tr><td><strong>Paired-Fingerprint Trees</strong></td><td><strong>476–4,909 B</strong></td><td><strong>Yes</strong></td><td>Needs automated short-lived renewals &amp; fresh browser top roots.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Architecture Comparison</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the three real operational challenges teams must plan for when adopting tree IDs.">
+      <div>
+        <p class="kicker">04 • What Still Makes This Hard in Operations</p>
+        <h2>Three Operational Shifts Required by <em>Short-Lived Trees</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Shift 1</span>
+            <h3 style="margin-top:10px;">7-to-14-Day Lifetimes</h3>
+            <p style="font-size:14.5px;">Tree IDs expire quickly to avoid giant revocation lists. Any company still renewing server IDs manually by spreadsheet will suffer outages.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Shift 2</span>
+            <h3 style="margin-top:10px;">Air-Gapped &amp; Offline Gear</h3>
+            <p style="font-size:14.5px;">Isolated factory or medical devices that never download weekly top fingerprints still need a local authority or compact fallback path.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Shift 3</span>
+            <h3 style="margin-top:10px;">2026–2028 Dual Serving</h3>
+            <p style="font-size:14.5px;">Web servers must serve compact tree IDs to modern browsers while cleanly falling back to compatible IDs for older enterprise clients.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Operational Realities</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 implements automated paired-fingerprint tree issuance today.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Live Inside CryptoShield 2027</p>
+          <h2>Automated Tree Issuance: <em>476 Bytes Internal, 4,909 Bytes Full</em></h2>
+          <p style="font-size:15.5px; margin-bottom:12px;">CryptoShield includes a working automated tree-ID server that batches internal and external server identities into a paired-fingerprint tree, signs one 32-byte top fingerprint, and verifies every proof path before rotation.</p>
+          <p style="font-size:15.5px;">That cuts internal proof size by <strong>96.7%</strong> and keeps full web connections safely inside the 14,600-byte single-burst ceiling.</p>
+        </div>
+        <div class="slide-img">
+          <img src="../assets/merkle_tree_certificates.jpg" alt="Paired fingerprint tree issuance model" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Tree Issuer</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 3.2 and link directly to 3.3 Equal-Timing Machine-Checked Fast Code & Chips.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • 2027–2031 Outlook &amp; Next Deep Dive</p>
+        <h1>Security Strength Decoupled From <em>Wire Size</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Paired-fingerprint trees let browsers upgrade trust math without slowing down the internet. Next: how machine-checked equal-timing code stops physical chips from leaking secrets through time and power.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="3-3-equal-timing-verified-code.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 3.3 (Equal-Timing Code) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 3.2 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

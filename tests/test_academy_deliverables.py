@@ -123,6 +123,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
             "decks/2-1-noisy-linear-equations.html",
             "decks/2-2-deliberate-bit-flip-codes.html",
             "decks/2-3-one-way-fingerprints.html",
+            "decks/3-1-packet-splits-and-firewalls.html",
+            "decks/3-2-paired-fingerprint-tree-ids.html",
+            "decks/3-3-equal-timing-verified-code.html",
         )
     ]
     for repo_md in (
@@ -138,6 +141,9 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
         "docs/deep-dives/2-1-noisy-linear-equations.md",
         "docs/deep-dives/2-2-deliberate-bit-flip-codes.md",
         "docs/deep-dives/2-3-one-way-fingerprints.md",
+        "docs/deep-dives/3-1-packet-splits-and-firewalls.md",
+        "docs/deep-dives/3-2-paired-fingerprint-tree-ids.md",
+        "docs/deep-dives/3-3-equal-timing-verified-code.md",
         "examples/generated-reports/executive-readiness-report.md",
         "examples/generated-reports/certification-2027.md",
         "examples/generated-reports/pr-migration-summary.md",
