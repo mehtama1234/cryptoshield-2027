@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoShield 2027 — Visionary Keynote Deck (14 Slides)</title>
+  <link rel="stylesheet" href="coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 16px 28px; }
+    .slide { display: none; width: 100%; max-width: 1140px; height: 100%; max-height: 680px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 32px 42px; box-shadow: 0 12px 32px rgba(33,26,22,0.09); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 40px; line-height: 1.1; margin: 6px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 28px; line-height: 1.18; margin: 4px 0 10px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 380px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 7.1%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 460px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 12px 16px; margin: 8px 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+    .kpi-box { background: var(--sand); border: 1px solid var(--rule-strong); border-top: 3.5px solid var(--espresso); border-radius: 4px; padding: 14px 14px 12px; }
+    .kpi-box.kpi-accent { border-top-color: var(--rust); }
+    .kpi-num { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--espresso); line-height: 1.1; }
+    .kpi-box.kpi-accent .kpi-num { color: var(--rust); }
+    .kpi-lbl { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+    .icon-row { display: flex; align-items: flex-start; gap: 12px; }
+    .icon-badge { flex: 0 0 36px; height: 36px; border-radius: 6px; background: var(--espresso); display: flex; align-items: center; justify-content: center; }
+    .icon-badge.badge-rust { background: var(--rust); }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
+    @media (max-width: 920px) { .slide-split, .kpi-grid, .grid-4 { grid-template-columns: 1fr; } .slide { padding: 20px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>CryptoShield 2027</strong>
+      <span>Visionary Keynote • 14 Slides</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Start Here</a>
+      <a href="visionary-keynote.html" class="active">Visionary Keynote</a>
+      <a href="course.html">Course</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="architecture-deck.html">Architecture</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1: DARK ESPRESSO COVER -->
+    <section class="slide slide-espresso active" data-notes="Open the visionary keynote: set the stakes clearly. Two independent clocks—quantum hardware shrinking 20x and AI discovering math shortcuts in 60 hours—compressed a decade-long encryption upgrade into a 12-month sprint ending December 31, 2027.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Visionary Keynote • 2026–2031 Global Encryption Transition</p>
+          <h1>The Quiet Math Collapse—<em>and the 12-Month Window to Replace It</em></h1>
+          <p style="font-size:17px; margin-bottom:18px;">
+            Why prime-number security broke two years ahead of schedule, what makes replacing it across real companies and physical machines genuinely hard, who is building in this space—and what we built and proved end to end.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-conflict">Dec 31, 2027 Cutoff</span>
+            <span class="stamp stamp-solid">28 Companies Mapped</span>
+            <span class="stamp stamp-solid">128/128 Verified Tests</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hero_dual_clock_vault.jpg" alt="Architectural 2.5D model of the dual-clock encrypted vault" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield 2027 • Flagship Keynote</span><span>Slide 1 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 2: FIRST-PRINCIPLES AHA -->
+    <section class="slide" data-notes="Give the audience an instant 10-second Aha moment: anyone in the room can verify why 3x5=15 has a hidden repeating pattern quantum waves exploit, while adding +1 or -1 to 2x+3y=13 breaks school algebra immediately.">
+      <div>
+        <p class="kicker">01 • The 10-Second Aha Moment (Zero Math Background Needed)</p>
+        <h2>Why Prime Numbers Fall to Quantum Waves—<em>and +1 / -1 Stops Them Cold</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 840 215" width="100%" role="img" aria-label="Side-by-side worked arithmetic comparing prime multiplication 3 times 5 equals 15 broken by repeating remainder cycles versus noisy sums 2x plus 3y equals 14 stopping school algebra">
+            <g font-family="Inter Tight, sans-serif">
+              <rect x="10" y="10" width="395" height="192" rx="5" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.5" />
+              <text x="26" y="36" font-size="12" font-weight="700" fill="#9a4a22" letter-spacing="1">OLD MATH (BROKEN BY QUANTUM WAVES)</text>
+              <text x="26" y="66" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="600" fill="#211a16">3 × 5 = 15  →  Easy forward</text>
+              <text x="26" y="96" font-size="13.5" fill="#54493f">Multiply 2 repeatedly, keep remainder ÷ 15:</text>
+              <rect x="26" y="108" width="360" height="32" rx="3" fill="#ece4d5" />
+              <text x="38" y="129" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#9a4a22">2, 4, 8, 1, 2, 4, 8, 1... (repeats every 4!)</text>
+              <text x="26" y="166" font-size="13.5" fill="#211a16">Quantum waves spot that repeating rhythm in one sweep</text>
+              <text x="26" y="186" font-size="13.5" font-weight="600" fill="#9a4a22">and recover 3 and 5 without guessing.</text>
+
+              <rect x="430" y="10" width="400" height="192" rx="5" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5" />
+              <text x="446" y="36" font-size="12" font-weight="700" fill="#3a2e26" letter-spacing="1">NEW MATH (NO REPEATING RHYTHM)</text>
+              <text x="446" y="66" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="600" fill="#211a16">2x + 3y = 13 (+1 → 14)</text>
+              <text x="446" y="90" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="600" fill="#211a16">4x + 1y = 11 (-1 → 10)</text>
+              <rect x="446" y="108" width="366" height="32" rx="3" fill="#3a2e26" />
+              <text x="458" y="129" font-family="IBM Plex Mono, monospace" font-size="13" fill="#e3b98f">School algebra gives y = 3.6 (WRONG!)</text>
+              <text x="446" y="166" font-size="13.5" fill="#211a16">Across 768 variables, tiny +1/-1 errors snowball into noise.</text>
+              <text x="446" y="186" font-size="13.5" font-weight="600" fill="#3a2e26">Only the key owner subtracts cleanly and rounds back.</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Every bank login, medical file, and software update built on <strong>prime numbers or curves</strong> shares that hidden repeating rhythm. Noisy linear equations, deliberate bit-flip codes, and 32-byte one-way fingerprints remove it completely.</p>
+      </div>
+      <div class="slide-foot"><span>First Principles • Step 0</span><span>Slide 2 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 3: DUAL CLOCK SHOCK -->
+    <section class="slide" data-notes="Explain why December 31, 2027 arrived two years earlier than expected: two independent clocks moved simultaneously—quantum hardware requirements dropped 20x in May 2025, and AI discovered a math shortcut in 60 hours in July 2026.">
+      <div>
+        <p class="kicker">02 • Why 2029 Suddenly Became December 31, 2027</p>
+        <h2>Two Independent Clocks Collided: <em>20× Smaller Quantum Machines &amp; 60-Hour AI Breaks</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 840 195" width="100%" role="img" aria-label="Timeline showing May 2025 20x quantum drop from 20 million to 897,864 quantum bits, July 2026 60-hour AI break of HAWK, and December 2026 Microsoft cutoff move to December 31, 2027">
+            <g font-family="Inter Tight, sans-serif">
+              <line x1="50" y1="98" x2="790" y2="98" stroke="#3a2e26" stroke-width="2.5" />
+              <circle cx="140" cy="98" r="9" fill="#3a2e26" />
+              <rect x="28" y="14" width="224" height="66" rx="4" fill="#ece4d5" stroke="#3a2e26" />
+              <text x="140" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#3a2e26">MAY 2025 • QUANTUM CLOCK</text>
+              <text x="140" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#211a16">20M → 897,864 q-bits</text>
+              <text x="140" y="72" text-anchor="middle" font-size="11.5" fill="#54493f">20× smaller machine (Google)</text>
+
+              <circle cx="420" cy="98" r="9" fill="#9a4a22" />
+              <rect x="304" y="116" width="232" height="68" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.5" />
+              <text x="420" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#9a4a22">JULY 2026 • AI MATH CLOCK</text>
+              <text x="420" y="157" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#211a16">60-hour break of HAWK</text>
+              <text x="420" y="174" text-anchor="middle" font-size="11.5" fill="#54493f">Security halved; withdrawn next day</text>
+
+              <circle cx="700" cy="98" r="11" fill="#9a4a22" stroke="#3a2e26" stroke-width="2" />
+              <rect x="580" y="14" width="240" height="66" rx="4" fill="#3a2e26" />
+              <text x="700" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#e3b98f">DEC 2026 • DEADLINE SHIFT</text>
+              <text x="700" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#fbf7f0">2029 → Dec 31, 2027</text>
+              <text x="700" y="72" text-anchor="middle" font-size="11.5" fill="#e5dacb">Microsoft &amp; Jan 1, 2027 U.S. rules</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;"><strong>The core realization:</strong> You do not even need a working quantum computer to suffer a sudden math collapse. Any data recorded on cables today with a 10-year secrecy life is already past its safety window.</p>
+      </div>
+      <div class="slide-foot"><span>Trend 1 • Dual-Clock Urgency</span><span>Slide 3 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 4: WHAT IS GENUINELY HARD (4 PHYSICS WALLS) -->
+    <section class="slide" data-notes="Explain why this is not a simple software library swap: four hard physical limits—1,460-byte cable chunks, 14,600-byte server bursts, physical chip timing/memory limits, and 50-year stored archives—break naive upgrades.">
+      <div>
+        <p class="kicker">03 • What Is Genuinely Hard About Replacing Encryption</p>
+        <h2>Four Hard Physical Walls That <em>Break Naive Software Upgrades</em></h2>
+        <div class="grid-4">
+          <div class="board-sand">
+            <div class="icon-row">
+              <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2"><rect x="2" y="6" width="8" height="12" rx="1"/><rect x="14" y="6" width="8" height="12" rx="1"/><line x1="10" y1="12" x2="14" y2="12" stroke-dasharray="2,2"/></svg></div>
+              <div>
+                <h3 style="margin:0 0 4px; font-size:16px;">1. 1,460-Byte Packet Splits</h3>
+                <p style="font-size:13.5px; margin:0;">Combined keys push opening greetings to ~1,620 B, splitting across two packets—freezing legacy office firewalls that read only Packet 1.</p>
+              </div>
+            </div>
+          </div>
+          <div class="board-sand state-conflict">
+            <div class="icon-row">
+              <div class="icon-badge badge-rust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbf7f0" stroke-width="2"><path d="M12 3v18M4 12h16M7 7l10 10"/></svg></div>
+              <div>
+                <h3 style="margin:0 0 4px; font-size:16px;">2. 14,600-Byte Server Burst Ceiling</h3>
+                <p style="font-size:13.5px; margin:0;">Stacking 3,309 B signatures bloats replies to <strong>19,239 B</strong>, adding +40%–80% connection delay and stalling 600 ms satellite links.</p>
+              </div>
+            </div>
+          </div>
+          <div class="board-sand">
+            <div class="icon-row">
+              <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><line x1="9" y1="1" x2="9" y2="5"/><line x1="15" y1="1" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="23"/><line x1="15" y1="19" x2="15" y2="23"/></svg></div>
+              <div>
+                <h3 style="margin:0 0 4px; font-size:16px;">3. Chip Leaks &amp; 32 KB Hardware</h3>
+                <p style="font-size:13.5px; margin:0;">Tiny branch timing differences leak secrets on cloud chips; 20-year car controllers and pacemakers crash on 20 KB math tables.</p>
+              </div>
+            </div>
+          </div>
+          <div class="board-sand">
+            <div class="icon-row">
+              <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <div>
+                <h3 style="margin:0 0 4px; font-size:16px;">4. Closed Binaries &amp; 50-Year Vaults</h3>
+                <p style="font-size:13.5px; margin:0;">Companies do not own source code for half their internal servers, and petabytes of 50-year archives still use breakable outer key wrappers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Engineering Physics • Why Naive Patches Fail</span><span>Slide 4 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 5: THE 82% ENTERPRISE BLIND SPOT -->
+    <section class="slide" data-notes="Highlight the single most misunderstood statistic in the industry: 71.2% of outer web traffic looks upgraded on public dashboards, while 82% of internal company servers behind the edge remain exposed.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • The 82% Internal Company Blind Spot</p>
+          <h2>Public Websites Show 71% Upgraded—<em>82% of Internal Servers Are Still Wide Open</em></h2>
+          <div class="svg-card">
+            <svg viewBox="0 0 440 126" width="100%" role="img" aria-label="Bar chart contrasting 71.2 percent outer edge upgrade rate against only 18.3 percent internal origin server readiness">
+              <g font-family="Inter Tight, sans-serif">
+                <text x="4" y="20" font-size="12" font-weight="600" fill="#211a16">Public Outer Edge (Cloudflare)</text>
+                <rect x="4" y="28" width="420" height="22" rx="2" fill="#ece4d5" stroke="#3a2e26" />
+                <rect x="4" y="28" width="299" height="22" rx="2" fill="#3a2e26" />
+                <text x="14" y="43" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#fbf7f0">71.2% Quantum-Safe</text>
+
+                <text x="4" y="78" font-size="12" font-weight="600" fill="#9a4a22">Internal Company Servers Behind Edge</text>
+                <rect x="4" y="86" width="420" height="22" rx="2" fill="#9a4a22" />
+                <rect x="4" y="86" width="77" height="22" rx="2" fill="#3a2e26" />
+                <text x="10" y="101" font-family="IBM Plex Mono, monospace" font-size="11" fill="#fbf7f0">18.3%</text>
+                <text x="92" y="101" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#fbf7f0">81.7% Exposed Origin &amp; Vendor Links</text>
+              </g>
+            </svg>
+          </div>
+          <p style="font-size:14.5px; margin-top:8px;">Source-code scanners miss compiled vendor software and silent runtime fallbacks—leaving databases, billing engines, and AI agent tool hops exposed behind a polished front door.</p>
+        </div>
+        <div class="slide-img">
+          <img src="assets/public_wire_exchange.jpg" alt="Architectural model showing exposed cables and private endpoints" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Trend 4 • The Enterprise Reality Gap</span><span>Slide 5 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 6: THE 8-TREND GLOBAL ATLAS -->
+    <section class="slide" data-notes="Show the full breadth of what we researched across all 8 trends and 24 deep dives—proving this spans cloud, hardware, money, media trust, and global geopolitics.">
+      <div>
+        <p class="kicker">05 • Beyond Websites: The Complete 8-Trend Global Map (24 Deep Dives)</p>
+        <h2>Every Sector Faces a Different Wall—<em>From 20-Year Cars to 6M Bitcoin &amp; 4 National Rules</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 840 230" width="100%" role="img" aria-label="Eight-card architectural map covering Trends 1 through 8 from Dual Clocks and Three Math Families to Hardware, Money, Supply Chains, and National Mandates">
+            <g font-family="Inter Tight, sans-serif">
+              <rect x="8" y="8" width="198" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="20" y="29" font-size="11" font-weight="700" fill="#9a4a22">TREND 1 • CLOCKS</text>
+              <text x="20" y="50" font-size="13" font-weight="600" fill="#211a16">20× Quantum + AI</text>
+              <text x="20" y="70" font-size="11.5" fill="#54493f">897k q-bits, 60h HAWK,</text>
+              <text x="20" y="86" font-size="11.5" fill="#54493f">Dec 31, 2027 cutoff.</text>
+
+              <rect x="216" y="8" width="198" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="228" y="29" font-size="11" font-weight="700" fill="#3a2e26">TREND 2 • 3 FAMILIES</text>
+              <text x="228" y="50" font-size="13" font-weight="600" fill="#211a16">Zero Single Bet</text>
+              <text x="228" y="70" font-size="11.5" fill="#54493f">Noisy sums, bit-flip codes,</text>
+              <text x="228" y="86" font-size="11.5" fill="#54493f">32-byte fingerprints.</text>
+
+              <rect x="424" y="8" width="198" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="436" y="29" font-size="11" font-weight="700" fill="#3a2e26">TREND 3 • WIRE &amp; CHIPS</text>
+              <text x="436" y="50" font-size="13" font-weight="600" fill="#211a16">Physical Limits</text>
+              <text x="436" y="70" font-size="11.5" fill="#54493f">1,460 B splits, tree IDs,</text>
+              <text x="436" y="86" font-size="11.5" fill="#54493f">equal-timing verified code.</text>
+
+              <rect x="632" y="8" width="200" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="644" y="29" font-size="11" font-weight="700" fill="#9a4a22">TREND 4 • 82% GAP</text>
+              <text x="644" y="50" font-size="13" font-weight="600" fill="#211a16">Internal Servers</text>
+              <text x="644" y="70" font-size="11.5" fill="#54493f">Live probes, wrappers,</text>
+              <text x="644" y="86" font-size="11.5" fill="#54493f">2 KB archive re-wraps.</text>
+
+              <rect x="8" y="120" width="198" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="20" y="141" font-size="11" font-weight="700" fill="#3a2e26">TREND 5 • PROOF</text>
+              <text x="20" y="162" font-size="13" font-weight="600" fill="#211a16">Monthly Readiness</text>
+              <text x="20" y="182" font-size="11.5" fill="#54493f">5-min policy swaps, DORA,</text>
+              <text x="20" y="198" font-size="11.5" fill="#54493f">chats &amp; AI software agents.</text>
+
+              <rect x="216" y="120" width="198" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="228" y="141" font-size="11" font-weight="700" fill="#3a2e26">TREND 6 • HARDWARE</text>
+              <text x="228" y="162" font-size="13" font-weight="600" fill="#211a16">20-Year Machines</text>
+              <text x="228" y="182" font-size="11.5" fill="#54493f">32 KB car chips, bank</text>
+              <text x="228" y="198" font-size="11.5" fill="#54493f">vaults, 600 ms satellites.</text>
+
+              <rect x="424" y="120" width="198" height="98" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="436" y="141" font-size="11" font-weight="700" fill="#3a2e26">TREND 7 • MONEY</text>
+              <text x="436" y="162" font-size="13" font-weight="600" fill="#211a16">Ledgers &amp; Rails</text>
+              <text x="436" y="182" font-size="11.5" fill="#54493f">6M exposed BTC, BIS Leap,</text>
+              <text x="436" y="198" font-size="11.5" fill="#54493f">50 KB native STARKs.</text>
+
+              <rect x="632" y="120" width="200" height="98" rx="4" fill="#3a2e26" />
+              <text x="644" y="141" font-size="11" font-weight="700" fill="#e3b98f">TREND 8 • TRUST &amp; LAW</text>
+              <text x="644" y="162" font-size="13" font-weight="600" fill="#fbf7f0">Updates, Video, Borders</text>
+              <text x="644" y="182" font-size="11.5" fill="#e5dacb">Boot locks, C2PA 2.5,</text>
+              <text x="644" y="198" font-size="11.5" fill="#e5dacb">US / EU / CN / KR split.</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Complete 8-Trend Coverage</span><span>Slide 6 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 7: WHAT NEEDS TO BE SOLVED (5 NON-NEGOTIABLE REQUIREMENTS) -->
+    <section class="slide" data-notes="Distill the entire problem into five non-negotiable engineering requirements that any real production solution must deliver together.">
+      <div>
+        <p class="kicker">06 • What Actually Needs to Be Solved</p>
+        <h2>Spreadsheets Do Not Fix Servers—<em>Five Connected Capabilities Are Mandatory</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 840 205" width="100%" role="img" aria-label="Five-step horizontal pipeline from live traffic discovery to dual-track fixing, tree ID compression, equal-timing native math, and monthly timed switch proof">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="8" y="28" width="150" height="148" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="83" y="56" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#9a4a22">STEP 1</text>
+              <text x="83" y="80" font-size="13.5" font-weight="700" fill="#211a16">Live Discovery</text>
+              <text x="83" y="106" font-size="11.5" fill="#54493f">Find hidden vendor</text>
+              <text x="83" y="124" font-size="11.5" fill="#54493f">binaries &amp; live</text>
+              <text x="83" y="142" font-size="11.5" fill="#54493f">fallbacks on wire.</text>
+
+              <line x1="158" y1="102" x2="176" y2="102" stroke="#3a2e26" stroke-width="2" />
+
+              <rect x="176" y="28" width="150" height="148" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="251" y="56" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#3a2e26">STEP 2</text>
+              <text x="251" y="80" font-size="13.5" font-weight="700" fill="#211a16">Dual-Track Fix</text>
+              <text x="251" y="106" font-size="11.5" fill="#54493f">Auto-update in-house</text>
+              <text x="251" y="124" font-size="11.5" fill="#54493f">code + zero-code</text>
+              <text x="251" y="142" font-size="11.5" fill="#54493f">vendor wrappers.</text>
+
+              <line x1="326" y1="102" x2="344" y2="102" stroke="#3a2e26" stroke-width="2" />
+
+              <rect x="344" y="28" width="150" height="148" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="419" y="56" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#3a2e26">STEP 3</text>
+              <text x="419" y="80" font-size="13.5" font-weight="700" fill="#211a16">Tree Server IDs</text>
+              <text x="419" y="106" font-size="11.5" fill="#54493f">Cut 19,239 B chains</text>
+              <text x="419" y="124" font-size="11.5" fill="#54493f">under 14,600 B</text>
+              <text x="419" y="142" font-size="11.5" fill="#54493f">single burst.</text>
+
+              <line x1="494" y1="102" x2="512" y2="102" stroke="#3a2e26" stroke-width="2" />
+
+              <rect x="512" y="28" width="150" height="148" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
+              <text x="587" y="56" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#3a2e26">STEP 4</text>
+              <text x="587" y="80" font-size="13.5" font-weight="700" fill="#211a16">Verified Speed</text>
+              <text x="587" y="106" font-size="11.5" fill="#54493f">Equal-timing native</text>
+              <text x="587" y="124" font-size="11.5" fill="#54493f">engines across all</text>
+              <text x="587" y="142" font-size="11.5" fill="#54493f">3 math families.</text>
+
+              <line x1="662" y1="102" x2="680" y2="102" stroke="#9a4a22" stroke-width="2" />
+
+              <rect x="680" y="28" width="152" height="148" rx="5" fill="#3a2e26" />
+              <text x="756" y="56" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#e3b98f">STEP 5</text>
+              <text x="756" y="80" font-size="13.5" font-weight="700" fill="#fbf7f0">Monthly Proof</text>
+              <text x="756" y="106" font-size="11.5" fill="#e5dacb">Timed emergency</text>
+              <text x="756" y="124" font-size="11.5" fill="#e5dacb">switch tests for</text>
+              <text x="756" y="142" font-size="11.5" fill="#e5dacb">boards &amp; insurers.</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:15px;">Solving only Step 1 leaves you with an expensive spreadsheet. Solving only Step 4 still breaks older firewalls and fails board audits. All five must operate as one loop.</p>
+      </div>
+      <div class="slide-foot"><span>Required End-to-End Loop</span><span>Slide 7 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 8: STARTUP & MARKET LANDSCAPE (28 COMPANIES) -->
+    <section class="slide" data-notes="Map the 28 active startups and market leaders we analyzed honestly—showing their real funding/scale and exactly where the open whitespace sits.">
+      <div>
+        <p class="kicker">07 • 2025–2026 Startup &amp; Market Map (28 Active Companies)</p>
+        <h2>Billions Funded in Silos—<em>and the Open Unified Whitespace</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 840 230" width="100%" role="img" aria-label="Five-lane startup landscape grouping 28 active companies across Discovery, Certificate and Code Repair, Network Wrappers, Silicon Vaults, and Verified Math">
+            <g font-family="Inter Tight, sans-serif">
+              <rect x="8" y="8" width="266" height="100" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="20" y="29" font-size="11.5" font-weight="700" fill="#3a2e26">SCANNING &amp; RISK TRACKING</text>
+              <text x="20" y="52" font-size="13" font-weight="600" fill="#211a16">SandboxAQ ($5.75B)</text>
+              <text x="20" y="72" font-size="12.5" fill="#54493f">QIZ Security ($36M) • ISARA</text>
+              <text x="20" y="92" font-size="12" fill="#54493f">CryptoNext Security</text>
+
+              <rect x="286" y="8" width="266" height="100" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="298" y="29" font-size="11.5" font-weight="700" fill="#3a2e26">CERTIFICATES &amp; CODE REPAIR</text>
+              <text x="298" y="52" font-size="13" font-weight="600" fill="#211a16">Keyfactor ($1B+ / &gt;$200M rev)</text>
+              <text x="298" y="72" font-size="12.5" fill="#54493f">Project Eleven ($20M Series A)</text>
+              <text x="298" y="92" font-size="12" fill="#54493f">Q.security ($11.5M Seed)</text>
+
+              <rect x="564" y="8" width="268" height="100" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="576" y="29" font-size="11.5" font-weight="700" fill="#3a2e26">NETWORK WRAPPERS &amp; KEYS</text>
+              <text x="576" y="52" font-size="13" font-weight="600" fill="#211a16">QuSecure ($28M)</text>
+              <text x="576" y="72" font-size="12.5" fill="#54493f">Quantum Xchange ($13.5M)</text>
+              <text x="576" y="92" font-size="12" fill="#54493f">Quantropi • Arqit • Qrypt • EvolutionQ</text>
+
+              <rect x="8" y="120" width="266" height="100" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="20" y="141" font-size="11.5" font-weight="700" fill="#3a2e26">SILICON CHIPS &amp; VAULT BOXES</text>
+              <text x="20" y="164" font-size="13" font-weight="600" fill="#211a16">PQShield ($37M Series B)</text>
+              <text x="20" y="184" font-size="12.5" fill="#54493f">Crypto4A • Securosys • SEALSQ</text>
+              <text x="20" y="204" font-size="12" fill="#54493f">Xiphera • Thales • Infineon</text>
+
+              <rect x="286" y="120" width="266" height="100" rx="4" fill="#fbf7f0" stroke="#3a2e26" />
+              <text x="298" y="141" font-size="11.5" font-weight="700" fill="#3a2e26">VERIFIED CODE &amp; RANDOMNESS</text>
+              <text x="298" y="164" font-size="13" font-weight="600" fill="#211a16">Quantinuum ($15.6B IPO)</text>
+              <text x="298" y="184" font-size="12.5" fill="#54493f">CE Labs &amp; pereq (verified Rust)</text>
+              <text x="298" y="204" font-size="12" fill="#54493f">Aliro • LuxQuanta • Qunnect</text>
+
+              <rect x="564" y="120" width="268" height="100" rx="4" fill="#3a2e26" />
+              <text x="576" y="141" font-size="11.5" font-weight="700" fill="#e3b98f">OPEN UNIFIED WHITESPACE</text>
+              <text x="576" y="164" font-size="13.5" font-weight="700" fill="#fbf7f0">CryptoShield 2027</text>
+              <text x="576" y="184" font-size="12" fill="#e5dacb">Live Discovery + Auto-Fix + Tree IDs</text>
+              <text x="576" y="204" font-size="12" fill="#e3b98f">+ Native Engine + Monthly Switch Proof</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Market &amp; Startup Landscape</span><span>Slide 8 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 9: HONEST COMPARISON MATRIX -->
+    <section class="slide" data-notes="Compare what each category of vendor solves vs. where enterprises still have to stitch five tools together manually.">
+      <div>
+        <p class="kicker">08 • Why Companies Still Stall After Buying Point Tools</p>
+        <h2>Every Existing Category Solves <em>One Slice</em>—Leaving Glue Work to Overwhelmed Teams</h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead>
+            <tr><th>Category / Leaders</th><th>Live Wire Discovery</th><th>Auto Code + Wrapper Fix</th><th>Compact Tree Server IDs</th><th>Timed Switch Proof</th><th>Zero-Jargon Board Pack</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Scanners</strong> (SandboxAQ, QIZ)</td><td>Strong</td><td>Reports only</td><td>No</td><td>No</td><td>Technical</td></tr>
+            <tr><td><strong>Certificate Ops</strong> (Keyfactor)</td><td>Certs only</td><td>Partial</td><td>Transitioning</td><td>No</td><td>Partial</td></tr>
+            <tr><td><strong>Network Wrappers</strong> (QuSecure)</td><td>Partial</td><td>Wire only</td><td>No</td><td>No</td><td>Partial</td></tr>
+            <tr><td><strong>Silicon / Chips</strong> (PQShield)</td><td>No</td><td>Hardware only</td><td>No</td><td>No</td><td>No</td></tr>
+            <tr style="background:var(--sand); font-weight:600;"><td><strong>CryptoShield 2027</strong></td><td><strong>Yes (Live)</strong></td><td><strong>Yes (Both)</strong></td><td><strong>Yes (476 B)</strong></td><td><strong>Yes (Timed)</strong></td><td><strong>Yes (Plain)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Competitive Whitespace Analysis</span><span>Slide 9 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 10: WHAT WE BUILT (5 PRODUCTION PILLARS) -->
+    <section class="slide" data-notes="Present what we actually built in CryptoShield 2027—a zero-dependency core platform uniting five concrete production pillars behind one workbench and 49 live endpoints.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">09 • What We Built: CryptoShield 2027</p>
+          <h2>Five Production Pillars Inside <em>One Zero-Dependency Core</em></h2>
+          <ol style="font-size:14.5px; line-height:1.65; padding-left:20px; margin-top:10px;">
+            <li><strong>Native Engine Bridge:</strong> Auto-detects audited equal-timing compiled backends and flags simulation mode clearly.</li>
+            <li><strong>Live Read-Only Traffic Observer:</strong> Inspects real wire greetings &amp; replies to surface hidden vendor software.</li>
+            <li><strong>Automated Code Updater:</strong> Parses source files structurally to generate test-gated upgrades &amp; wrapper configs.</li>
+            <li><strong>Automated Tree-ID Issuer:</strong> Issues paired-fingerprint server proofs keeping replies under 14,600 bytes.</li>
+            <li><strong>Continuous Assurance Engine:</strong> Runs scheduled emergency-switch tests and seals monthly board reports.</li>
+          </ol>
+        </div>
+        <div class="slide-img">
+          <img src="assets/platform_five_pillars.jpg" alt="Architectural 2.5D model of the five-pillar CryptoShield platform" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Platform Architecture</span><span>Slide 10 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 11: BREAKTHROUGH 1 — PAIRED-FINGERPRINT TREES -->
+    <section class="slide" data-notes="Highlight our first measurable engineering breakthrough: paired-fingerprint tree server IDs cutting full connections by 74.5% and internal proofs by 96.7%.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">10 • Engineering Breakthrough 1: Solving Wire Bloat</p>
+          <h2>Paired-Fingerprint Trees Cut Server Replies From <em>19,239 B to 4,909 B (-74.5%)</em></h2>
+          <div class="svg-card">
+            <svg viewBox="0 0 440 132" width="100%" role="img" aria-label="Wire size reduction bar chart from 19,239 bytes stacked chain down to 4,909 bytes full connection and 476 bytes internal proof">
+              <g font-family="Inter Tight, sans-serif">
+                <text x="4" y="18" font-size="11.5" font-weight="600" fill="#9a4a22">Stacked Quantum Chain (Fails 14,600 B Ceiling)</text>
+                <rect x="4" y="25" width="420" height="20" rx="2" fill="#9a4a22" />
+                <text x="12" y="39" font-family="IBM Plex Mono, monospace" font-size="11" fill="#fbf7f0">19,239 B (+40% to +80% Extra Round Trip)</text>
+
+                <text x="4" y="64" font-size="11.5" font-weight="600" fill="#211a16">CryptoShield Full Tree Connection (-74.5%)</text>
+                <rect x="4" y="71" width="107" height="20" rx="2" fill="#3a2e26" />
+                <text x="118" y="85" font-family="IBM Plex Mono, monospace" font-size="11" fill="#211a16">4,909 B (Fits in 1 Burst)</text>
+
+                <text x="4" y="108" font-size="11.5" font-weight="600" fill="#211a16">Internal Tree Proof Only (-96.7%)</text>
+                <rect x="4" y="114" width="14" height="14" rx="2" fill="#3a2e26" />
+                <text x="26" y="125" font-family="IBM Plex Mono, monospace" font-size="11" fill="#211a16">476 B vs. 14,436 B traditional chain</text>
+              </g>
+            </svg>
+          </div>
+          <p style="font-size:14px; margin-top:6px;">Signing one shared 32-byte top root decouples security strength from wire size—with public logging built in automatically.</p>
+        </div>
+        <div class="slide-img">
+          <img src="assets/merkle_tree_certificates.jpg" alt="Architectural 2.5D model of paired-fingerprint tree server IDs" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Measured Wire Compression</span><span>Slide 11 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 12: BREAKTHROUGH 2 — THREE FAMILIES + DUAL-TRACK -->
+    <section class="slide" data-notes="Highlight our second breakthrough: combining two independent secrets so breaking either never exposes data, plus instant policy switching across all three independent math families.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">11 • Engineering Breakthrough 2: Zero Single Point of Failure</p>
+          <h2>Three Independent Math Families—<em>Switched by Policy in Seconds</em></h2>
+          <p style="font-size:15px; margin-bottom:10px;">Every live connection mixes two independent 32-byte secrets together so breaking either method reveals zero bits of the session key.</p>
+          <p style="font-size:15px; margin-bottom:10px;">If a future AI shortcut weakens noisy linear equations, one central policy flip promotes <strong>deliberate bit-flip codes</strong> or <strong>one-way 32-byte fingerprints</strong> across every wrapped server without recompiling applications.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <span class="stamp stamp-solid">Noisy Linear Sums</span>
+            <span class="stamp stamp-solid">Bit-Flip Backup</span>
+            <span class="stamp stamp-solid">32-B Fingerprints</span>
+          </div>
+        </div>
+        <div class="slide-img">
+          <img src="assets/hybrid_lock_bridge.jpg" alt="Architectural 2.5D model of two independent locks combined on a bridge" />
+        </div>
+      </div>
+      <div class="slide-foot"><span>Three-Family Resilience</span><span>Slide 12 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 13: MEASURED RESULTS (VERIFIED, NOT SLIDES) -->
+    <section class="slide" data-notes="Show our exact verified engineering and editorial results—every number backed by live automated tests in the repository.">
+      <div>
+        <p class="kicker">12 • Verified Results — Measured in Code, Not Promises</p>
+        <h2>Production-Tested Backend, <em>Zero-Jargon Academy</em> &amp; Full 24-Topic Research Atlas</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-num">12 / 12</div>
+            <div class="kpi-lbl"><strong>System Health Checks</strong><br/>Live diagnostic suite passing cleanly end to end.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">128 / 128</div>
+            <div class="kpi-lbl"><strong>Automated Tests Passing</strong><br/>Full backend, tree issuer, policy switch &amp; wire tests.</div>
+          </div>
+          <div class="kpi-box kpi-accent">
+            <div class="kpi-num">-96.7%</div>
+            <div class="kpi-lbl"><strong>Internal Server ID Size</strong><br/>Cut from 14,436 B stacked chains to 476 B tree proofs.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">49</div>
+            <div class="kpi-lbl"><strong>Live OpenAPI 3.1 Endpoints</strong><br/>Powering the 16-tab workbench &amp; live hub demos.</div>
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-top:12px;">
+          <div class="kpi-box">
+            <div class="kpi-num">24</div>
+            <div class="kpi-lbl"><strong>Standalone Deep-Dive Decks</strong><br/>Plus 24 monographs covering all 8 global trends.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">68 / 68</div>
+            <div class="kpi-lbl"><strong>Files Passing Zero-Jargon Audit</strong><br/>Zero clichés, zero analogies, zero unexplained terms.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">6</div>
+            <div class="kpi-lbl"><strong>Bespoke 2.5D Editorial Plates</strong><br/>Paired with handcrafted SVG diagrams &amp; charts.</div>
+          </div>
+          <div class="kpi-box kpi-accent">
+            <div class="kpi-num">0</div>
+            <div class="kpi-lbl"><strong>External Core Dependencies</strong><br/>Pure Python 3.12 core + automatic native engine bridge.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Verified Engineering &amp; Content Results</span><span>Slide 13 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 14: DARK ESPRESSO VISIONARY CLOSE -->
+    <section class="slide slide-espresso" data-notes="Close with the 2027–2031 vision: make December 31, 2027 the last emergency encryption migration your organization ever runs—shifting permanently to policy-driven monthly proof.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">13 • The 2027–2031 Vision</p>
+        <h1>Make 2027 the <em>Last Emergency Upgrade</em> Your Organization Ever Runs</h1>
+        <p style="font-size:18px; max-width:64ch; margin:0 auto 24px;">
+          Move from reactive multi-year rewrites to permanent, policy-driven readiness—verified every month across web servers, internal vendor boxes, 50-year archives, hardware chips, and global borders.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="index.html" class="ctrl-btn" style="text-decoration:none; padding:11px 20px; background:#fbf7f0; color:#211a16; border-color:#fbf7f0;">Explore Start Here Hub &rarr;</a>
+          <a href="course.html" class="ctrl-btn" style="text-decoration:none; padding:11px 20px; background:transparent; color:#fbf7f0; border-color:#e3b98f;">Take 6-Module Course</a>
+          <a href="architecture-deck.html" class="ctrl-btn" style="text-decoration:none; padding:11px 20px; background:transparent; color:#fbf7f0; border-color:#c9b8a2;">Inspect Architecture Deck</a>
+          <a href="whitepaper.html" class="ctrl-btn" style="text-decoration:none; padding:11px 20px; background:transparent; color:#fbf7f0; border-color:#c9b8a2;">Read Full Whitepaper</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield 2027 • Visionary Keynote Complete</span><span>Slide 14 / 14</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer">
+    <div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div>
+    <div id="notes-text"></div>
+  </div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 14 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

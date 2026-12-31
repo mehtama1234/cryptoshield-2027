@@ -115,6 +115,7 @@ def test_strict_zero_jargon_zero_analogy_audit_across_all_academy_files():
             "whitepaper.html",
             "course.html",
             "deck.html",
+            "visionary-keynote.html",
             "investor-deck.html",
             "architecture-deck.html",
             "decks/1-1-faster-quantum-factoring.html",
