@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="coffee-cream.css" />
   <style>
     body { overflow: hidden; }
-    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 16px 28px; }
-    .slide { display: none; width: 100%; max-width: 1140px; height: 100%; max-height: 680px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 32px 42px; box-shadow: 0 12px 32px rgba(33,26,22,0.09); overflow-y: auto; }
+    .deck-stage { height: calc(100vh - 144px); display: flex; align-items: center; justify-content: center; padding: 14px 28px; }
+    .slide { display: none; width: 100%; max-width: 1140px; height: 100%; max-height: 640px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 28px 40px; box-shadow: 0 12px 32px rgba(33,26,22,0.09); overflow-y: auto; }
     .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
     .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
     .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
@@ -103,7 +103,7 @@
               <text x="26" y="66" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="600" fill="#211a16">3 × 5 = 15  →  Easy forward</text>
               <text x="26" y="96" font-size="13.5" fill="#54493f">Multiply 2 repeatedly, keep remainder ÷ 15:</text>
               <rect x="26" y="108" width="360" height="32" rx="3" fill="#ece4d5" />
-              <text x="38" y="129" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#9a4a22">2, 4, 8, 1, 2, 4, 8, 1... (repeats every 4!)</text>
+              <text x="36" y="129" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9a4a22">2, 4, 8, 1, 2, 4, 8, 1... (repeats every 4!)</text>
               <text x="26" y="166" font-size="13.5" fill="#211a16">Quantum waves spot that repeating rhythm in one sweep</text>
               <text x="26" y="186" font-size="13.5" font-weight="600" fill="#9a4a22">and recover 3 and 5 without guessing.</text>
 
@@ -529,7 +529,7 @@
             <div class="kpi-lbl"><strong>Standalone Deep-Dive Decks</strong><br/>Plus 24 monographs covering all 8 global trends.</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-num">68 / 68</div>
+            <div class="kpi-num">69 / 69</div>
             <div class="kpi-lbl"><strong>Files Passing Zero-Jargon Audit</strong><br/>Zero clichés, zero analogies, zero unexplained terms.</div>
           </div>
           <div class="kpi-box">
@@ -594,7 +594,8 @@
     btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
     const btnTheme = document.getElementById('btn-theme');
     btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
-    renderSlide(0);
+    const startSlide = parseInt(new URLSearchParams(window.location.search).get('slide') || '1', 10) - 1;
+    renderSlide(isNaN(startSlide) ? 0 : startSlide);
   </script>
 </body>
 </html>
