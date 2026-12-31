@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 6.3 — Satellites, Telecom Towers &amp; High-Delay Links (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><strong>CryptoShield 2027</strong><span>Deep Dive 6.3 • Satellites &amp; High Delay</span></div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="6-1-cars-grids-and-medical-devices.html">6.1 Cars &amp; Grids</a>
+      <a href="6-2-bank-vaults-payment-cards-and-sims.html">6.2 Vaults &amp; SIMs</a>
+      <a href="6-3-satellites-telecom-and-high-delay-links.html" class="active">6.3 Satellites</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 6.3: why one extra round trip costs 600 milliseconds over a high-orbit satellite link.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 6 • Deep Dive 6.3 • Space &amp; Remote Radio Links</p>
+          <h1>Satellites &amp; High-Delay Links: <em>When One Extra Trip Costs 600 ms</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            An extra round trip nobody notices on fiber adds over half a second of dead air over a geostationary satellite—and a single rain-faded packet forces a multi-second stall.
+            <span class="tech-text">(3GPP TR 33.703 / Release 20 NTN, GSMA PQ.07, LEO 5–50 ms vs. GEO 250–600 ms RTT, 0-RTT)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-conflict">250–600 ms GEO Trip</span>
+            <span class="stamp stamp-solid">Zero-Trip Resumption</span>
+          </div>
+        </div>
+        <div class="slide-img"><img src="../assets/public_wire_exchange.jpg" alt="High-delay radio link transmission model" /></div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 6.3 • Trend 6</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare round-trip times across fiber, LEO, and GEO visually.">
+      <div>
+        <p class="kicker">Step 0 • The Speed of Light Multiplies Every Extra Round Trip</p>
+        <h2>Why a 19 KB Server Reply Hurts <em>60× More in Orbit Than on Fiber</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 165" width="100%" role="img" aria-label="Round-trip delay bar chart comparing 10 ms fiber, 50 ms low-orbit satellite, and 600 ms high-orbit satellite">
+            <g font-family="Inter Tight, sans-serif">
+              <text x="10" y="34" font-size="13" font-weight="600" fill="#211a16">Home / Office Fiber</text>
+              <rect x="215" y="18" width="14" height="24" rx="2" fill="#54493f" />
+              <text x="238" y="35" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">~10 ms per round trip</text>
+
+              <text x="10" y="84" font-size="13" font-weight="600" fill="#211a16">Low-Orbit Satellite (LEO)</text>
+              <rect x="215" y="68" width="70" height="24" rx="2" fill="#3a2e26" />
+              <text x="295" y="85" font-family="IBM Plex Mono, monospace" font-size="12" fill="#211a16">5–50 ms per round trip</text>
+
+              <text x="10" y="134" font-size="13" font-weight="600" fill="#9a4a22">High-Orbit Satellite (GEO)</text>
+              <rect x="215" y="118" width="520" height="24" rx="2" fill="#9a4a22" />
+              <text x="225" y="135" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf7f0">250–600 ms per trip (1 extra trip + 1 rain drop = 2+ sec stall)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Propagation Delay Math</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why satellite radio beams are also the easiest links in the world to record silently.">
+      <div>
+        <p class="kicker">01 • Continent-Wide Beams Are Easy to Record</p>
+        <h2>Anyone With a Dish Inside the Beam <em>Can Record Every Packet</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Easy Eavesdropping</span>
+            <h3 style="margin-top:10px;">No Cable to Cut</h3>
+            <p style="font-size:14.5px;">A satellite beam blankets an entire region—allowing silent passive recording from any cheap ground dish.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Radiation-Hard Chips</span>
+            <h3 style="margin-top:10px;">Strict Solar Power</h3>
+            <p style="font-size:14.5px;">Onboard routing satellites run older radiation-hardened CPUs that cannot waste watts on heavy signature chains.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">15-Year Orbits</span>
+            <h3 style="margin-top:10px;">Zero Physical Repairs</h3>
+            <p style="font-size:14.5px;">A satellite launched in 2027 must stay quantum-safe through 2042 without anyone ever touching its hardware.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Orbital Security Constraints</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Present the four working techniques space and 6G teams use to eliminate extra round trips.">
+      <div>
+        <p class="kicker">02 • Four Techniques Keeping Space Links Fast (2025–2026)</p>
+        <h2>Zero-Trip Resumption, <em>Tree IDs</em> &amp; Radio Header Compression</h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Technique</th><th>How It Works</th><th>GEO Delay Saved</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Zero-Trip Resumption (<code>0-RTT</code>)</strong></td><td>Returning terminals reuse a quantum-safe ticket on burst 1.</td><td><strong>250–600 ms</strong></td></tr>
+            <tr><td><strong>Paired-Fingerprint Tree IDs</strong></td><td>Shrinks 19 KB chains to 476–4,909 B inside 10 packets.</td><td><strong>250–600 ms</strong></td></tr>
+            <tr><td><strong>Radio Header Compression</strong></td><td>Packs protocol headers tightly to cut fragment-drop retries.</td><td><strong>-40% to -60% retries</strong></td></tr>
+            <tr><td><strong>Pre-Shared Fleet Keys</strong></td><td>Ships and oil rigs mix 256-bit pre-shared keys with live math.</td><td><strong>Zero extra trips</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Space &amp; 6G Mitigations</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Highlight direct-to-smartphone satellite links coming in 2027–2031.">
+      <div>
+        <p class="kicker">03 • 2027–2031 Direct-to-Phone Satellites</p>
+        <h2>Weak Smartphone Antennas Make <em>Compact Proofs Mandatory</em></h2>
+        <p style="font-size:16px; margin-top:14px;">As everyday phones talk directly to low-orbit satellites across rural highways and oceans, tiny phone antennas have razor-thin upload budgets. Keeping connection setup under one burst is no longer a nice-to-have—it is the difference between an emergency call connecting or dropping.</p>
+      </div>
+      <div class="slide-foot"><span>Direct-to-Cell Horizon</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 models fiber vs LEO vs GEO byte budgets.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Live Inside CryptoShield 2027</p>
+          <h2>Single-Burst Budgeting Across <em>Fiber, LEO &amp; GEO Paths</em></h2>
+          <p style="font-size:15.5px;">CryptoShield flags any server reply crossing 14,600 bytes and issues compact 476 B internal and 4,909 B full tree proofs—keeping high-delay space and rural radio links inside one single burst.</p>
+        </div>
+        <div class="slide-img"><img src="../assets/merkle_tree_certificates.jpg" alt="Compact paired-fingerprint tree proofs" /></div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield High-Delay Proof</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Summarize Trend 6 across all three hardware domains.">
+      <div>
+        <p class="kicker">05 • Trend 6 Summary</p>
+        <h2>Hardware Takes Years—<em>Start Silicon &amp; Gateway Plans Now</em></h2>
+        <p style="font-size:16px; margin-top:14px;">From 32 KB car controllers (6.1) to tamper-sealed bank vaults and 5G SIMs (6.2) to 15-year satellites (6.3), physical hardware cannot be fixed by a Friday night software patch. New designs lock in quantum-safe silicon today; existing field gear gets shielded by local gateways.</p>
+      </div>
+      <div class="slide-foot"><span>Trend 6 Recap</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close Trend 6 and transition to Trend 7: Money, Public Ledgers & Private Proofs.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Trend 6 Complete &amp; Next Trend</p>
+        <h1>Physical Machines Covered—<em>Now Look at Permanent Public Ledgers</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Next in Trend 7: why hundreds of billions of dollars on public crypto ledgers cannot be quietly patched by a central server—and how payment rails handle 40× larger signatures.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="7-1-exposed-public-keys-on-ledgers.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 7.1 (Exposed Public Keys) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 6.3 • Trend 6 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

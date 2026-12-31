@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 7.2 — High-Speed Bank Settlement Without 40× Signature Bloat (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><strong>CryptoShield 2027</strong><span>Deep Dive 7.2 • High-Speed Bank Rails</span></div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="7-1-exposed-public-keys-on-ledgers.html">7.1 Exposed Keys</a>
+      <a href="7-2-bank-settlement-without-bloat.html" class="active">7.2 Bank Rails</a>
+      <a href="7-3-privacy-proofs-without-primes.html">7.3 Privacy Proofs</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 7.2: what European central banks measured in BIS Project Leap Phase 2 when putting quantum-safe signatures on real liquidity transfers.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 7 • Deep Dive 7.2 • Wholesale Payment Rails</p>
+          <h1>Bank Settlement Rails: <em>Moving Trillions Without 40× Signature Bloat</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            BIS Project Leap Phase 2 proved quantum-safe stamps work on real Eurosystem liquidity transfers—and exposed the exact latency and payload hurdles central banks must solve next.
+            <span class="tech-text">(BIS Project Leap Phase 2 / TARGET2 / SWIFT ISO 20022 CBPR+ / CBDC signature aggregation)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">Dec 2025 Live Trial</span>
+            <span class="stamp stamp-conflict">64 B → 2,420+ B Stamp</span>
+          </div>
+        </div>
+        <div class="slide-img"><img src="../assets/hybrid_lock_bridge.jpg" alt="Interbank settlement bridge model" /></div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 7.2 • Trend 7</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Distinguish the two separate locks on every bank wire: the network pipe vs the payment message stamp.">
+      <div>
+        <p class="kicker">Step 0 • Two Separate Locks on Every Bank Wire</p>
+        <h2>Upgrading the Pipe Is Fast—<em>Upgrading the Payment Stamp Is Hard</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Layer 1 • Bank-to-Bank Pipe</span>
+            <h3 style="margin-top:10px;">Scrambles the Wire</h3>
+            <p style="font-size:14.5px;">Locks the tunnel between data centers. Already proven in BIS Project Leap Phase 1—stops traffic recording immediately with zero payment-format changes.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Layer 2 • ISO 20022 Payment Stamp</span>
+            <h3 style="margin-top:10px;">Proves Authorization Forever</h3>
+            <p style="font-size:14.5px;">Attached to every single payment instruction. Growing from 64 B to 2,420+ B strains clearing queues, storage, and per-second verification budgets.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Pipe vs. Message Stamp</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Highlight the exact December 2025 BIS Project Leap Phase 2 results.">
+      <div>
+        <p class="kicker">01 • December 2025 Live Central Bank Findings</p>
+        <h2>BIS Project Leap Phase 2: <em>Viable Live, Measurable Latency Cost</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Working with Banque de France, Deutsche Bundesbank, Banca d'Italia, Nexi-Colt, and SWIFT inside Eurosystem's <strong>TARGET2</strong> system, Phase 2 swapped older signatures for quantum-safe signatures on real liquidity transfers. The verdict: technically viable today, but higher CPU latency and larger payloads demand hardware vault acceleration and batch aggregation at peak volume.</p>
+      </div>
+      <div class="slide-foot"><span>BIS Project Leap Phase 2</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare the four solutions central banks and payment networks are combining.">
+      <div>
+        <p class="kicker">02 • Four Ways Payment Rails Keep Throughput High</p>
+        <h2>Pipe First, <em>Batch Aggregation</em>, Checkpoints &amp; Vault Silicon</h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Technique</th><th>What It Solves</th><th>Current Maturity</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Pipe First, Stamp Second</strong></td><td>Stops wire recording today with zero ISO 20022 breakage.</td><td><strong>Production ready now</strong></td></tr>
+            <tr><td><strong>2. Batch Signature Aggregation</strong></td><td>Combines thousands of payment stamps into one compact proof.</td><td>2026–2028 standardization</td></tr>
+            <tr><td><strong>3. Tree-Root Checkpointing</strong></td><td>Anchors fast clearing batches to a 32-byte quantum-safe root.</td><td>Active in CBDC pilots</td></tr>
+            <tr><td><strong>4. Vault Silicon Acceleration</strong></td><td>Absorbs extra CPU time measured in Project Leap Phase 2.</td><td>Multi-year bank rollout</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Wholesale Rail Playbook</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why coordinating 11,000+ global banks takes years (citing the ISO 20022 address cutoff extension to late 2027).">
+      <div>
+        <p class="kicker">03 • Global Banking Coordination Reality</p>
+        <h2>11,000+ Banks Cannot Flip <em>One Format Switch Overnight</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Even structured postal addresses inside ISO 20022 required SWIFT and the Federal Reserve to extend strict rejection deadlines from late 2026 to late 2027. Smaller regional banks need zero-code gateway wrappers on their payment pipes while Tier-1 hubs phase in quantum-safe message stamps.</p>
+      </div>
+      <div class="slide-foot"><span>Global Interoperability</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 separates pipe audits from application-layer message signing.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Live Inside CryptoShield 2027</p>
+          <h2>Separate Pipe Audits &amp; <em>Paired-Fingerprint Checkpointing</em></h2>
+          <p style="font-size:15.5px;">CryptoShield audits network pipes and payment-message signing independently—so banks close wire recording this quarter while using 32-byte tree anchoring to keep high-volume batches fast.</p>
+        </div>
+        <div class="slide-img"><img src="../assets/merkle_tree_certificates.jpg" alt="Paired fingerprint tree batching" /></div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Financial Rails</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Summarize the 2027–2031 trajectory for wholesale rails and digital cash.">
+      <div>
+        <p class="kicker">05 • 2027–2031 Outlook</p>
+        <h2>Aggregation Standards Decide <em>Who Keeps Instant Finality</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Over 2027–2031, wholesale clearing networks and cross-border digital-currency bridges will standardize quantum-safe batch aggregation so every settlement node verifies thousands of quantum-safe transfers per second without clogging memory or bandwidth.</p>
+      </div>
+      <div class="slide-foot"><span>Future Payment Throughput</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 7.2 and link directly to 7.3 Privacy Proofs Without Prime Numbers.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Next Deep Dive</p>
+        <h1>Public Transfers Covered—<em>What About Hidden-Amount Privacy Proofs?</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Next in Deep Dive 7.3: why tiny 200-byte curve proofs let quantum attackers forge fake balances—and why wrapping a quantum-safe STARK inside a curve shell breaks security.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="7-3-privacy-proofs-without-primes.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 7.3 (Privacy Proofs) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 7.2 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 8.3 — Conflicting National Encryption Mandates (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><strong>CryptoShield 2027</strong><span>Deep Dive 8.3 • Global Mandates</span></div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="8-1-boot-locks-and-software-signing.html">8.1 Boot Locks</a>
+      <a href="8-2-ai-media-provenance-and-trust.html">8.2 Media Trust</a>
+      <a href="8-3-conflicting-national-mandates.html" class="active">8.3 Global Rules</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 8.3 (final deep dive 24 of 24): why one global encryption setting stopped working in 2026 across the U.S., EU, China, and South Korea.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 8 • Deep Dive 8.3 • Geopolitical Divergence</p>
+          <h1>Conflicting National Rules: <em>Surviving the Four-Way Global Split</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            One global setting no longer passes audits in New York, Berlin, Seoul, and Shanghai. Only region-aware policy layers let multinational apps satisfy four different mandates from one codebase.
+            <span class="tech-text">(US NIST/CNSA 2.0 pure vs. EU BSI/ANSSI hybrid vs. China CACR/OSCCA vs. Korea KpqC SMAUG-T/NTRU+)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-conflict">4 Divergent Regions</span>
+            <span class="stamp stamp-solid">One Policy-Driven App</span>
+          </div>
+        </div>
+        <div class="slide-img"><img src="../assets/hybrid_lock_bridge.jpg" alt="Cross-border policy bridge model" /></div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 8.3 • Trend 8</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare all four major geopolitical standards tracks cleanly in one table.">
+      <div>
+        <p class="kicker">Step 0 • The Four-Way Geopolitical Map (2025–2026)</p>
+        <h2>Four Major Regions—<em>Four Different Legal Baselines</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Region</th><th>Math Source</th><th>Hybrid (Old + New) Stance</th><th>Core Goal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>United States</strong></td><td>Open public standards</td><td>Commercial hybrid OK; defense prefers pure high tier.</td><td>Open global vetting + fast defense cutoff.</td></tr>
+            <tr><td><strong>EU (<code>ANSSI</code> / <code>BSI</code>)</strong></td><td>Open standards + national rules</td><td><strong>Strictly recommended / mandated</strong> hybrid mode.</td><td>Hedge against surprise bugs + sovereignty.</td></tr>
+            <tr><td><strong>China (<code>CACR</code> / <code>OSCCA</code>)</strong></td><td>Indigenous domestic math</td><td>Localized domestic mandates.</td><td>Full independence from Western standards.</td></tr>
+            <tr><td><strong>South Korea (<code>KpqC</code>)</strong></td><td><code>SMAUG-T</code>, <code>NTRU+</code>, <code>AIMer</code>, <code>HAETAE</code></td><td>Integrated alongside global standards.</td><td>National autonomy + supply-chain safety.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Four-Way Standards Split</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the Hybrid-vs-Pure conflict between U.S. defense and European regulators.">
+      <div>
+        <p class="kicker">01 • The Hybrid-vs.-Pure Trap</p>
+        <h2>Passing a U.S. Defense Audit Can <em>Fail a German or French Audit</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">U.S. High-Tier Pure</span>
+            <p style="font-size:14.5px; margin-top:10px;">Pushes pure top-tier quantum-safe math (`1,568 B` keys) to simplify systems once approved.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">EU Mandatory Hybrid</span>
+            <p style="font-size:14.5px; margin-top:10px;">Requires combining classical + quantum-safe math together so an unexpected flaw in new math never drops protection to zero.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Transatlantic Policy Split</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show visually how one shared application codebase serves four regions via a geography-aware policy layer.">
+      <div>
+        <p class="kicker">02 • The Only Scalable Architecture</p>
+        <h2>One Shared App Codebase—<em>Four Regional Policy Profiles</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 145" width="100%" role="img" aria-label="Architecture diagram showing one shared application codebase loading four separate regional policy profiles for US, EU, Korea, and China">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="20" y="38" width="215" height="68" rx="4" fill="#3a2e26" />
+              <text x="127" y="68" font-size="13" font-weight="600" fill="#fbf7f0">One Global App</text>
+              <text x="127" y="88" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e3b98f">Zero hardcoded math</text>
+
+              <line x1="235" y1="72" x2="295" y2="72" stroke="#3a2e26" stroke-width="1.8" />
+
+              <rect x="295" y="16" width="120" height="112" rx="4" fill="#ece4d5" stroke="#3a2e26" />
+              <text x="355" y="54" font-size="12" font-weight="600" fill="#211a16">US Profile</text>
+              <text x="355" y="76" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#54493f">Open Tier 3/5</text>
+
+              <rect x="425" y="16" width="120" height="112" rx="4" fill="#ece4d5" stroke="#3a2e26" />
+              <text x="485" y="54" font-size="12" font-weight="600" fill="#211a16">EU Profile</text>
+              <text x="485" y="76" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#54493f">Hybrid Forced</text>
+
+              <rect x="555" y="16" width="120" height="112" rx="4" fill="#ece4d5" stroke="#54493f" />
+              <text x="615" y="54" font-size="12" font-weight="600" fill="#211a16">KR Profile</text>
+              <text x="615" y="76" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#54493f">KpqC + Global</text>
+
+              <rect x="685" y="16" width="120" height="112" rx="4" fill="#ece4d5" stroke="#9a4a22" />
+              <text x="745" y="54" font-size="12" font-weight="600" fill="#9a4a22">CN Profile</text>
+              <text x="745" y="76" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#54493f">Local CACR</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Region-Aware Policy Architecture</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why automated jurisdiction audits catch accidental regional drift before regulators do.">
+      <div>
+        <p class="kicker">03 • Automated Regional Drift Detection</p>
+        <h2>Verify Frankfurt Servers Against <em>EU Rules</em>—Not U.S. Defaults</h2>
+        <p style="font-size:16px; margin-top:14px;">Manual spreadsheets cannot track whether a Frankfurt payment server accidentally dropped hybrid mode after a Tuesday container deploy. Automated wire monitors continuously check every regional server against its exact local legal profile.</p>
+      </div>
+      <div class="slide-foot"><span>Continuous Regional Proof</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 supports multi-jurisdiction policy profiles.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Live Inside CryptoShield 2027</p>
+          <h2>Multi-Jurisdiction Profiles &amp; <em>Regulator-Ready Proof Packs</em></h2>
+          <p style="font-size:15.5px;">CryptoShield runs separate compliance policies per region from one control plane—automatically generating plain-English board and regulator proof packs aligned to each local mandate.</p>
+        </div>
+        <div class="slide-img"><img src="../assets/platform_five_pillars.jpg" alt="CryptoShield platform architecture" /></div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Global Compliance</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Recap Trend 8 across boot locks, AI media proof, and global mandates.">
+      <div>
+        <p class="kicker">05 • Trend 8 Summary</p>
+        <h2>Trust in 2030 Means <em>Updates, Media &amp; Borders All Covered</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Securing boot locks and container updates (8.1), anchoring real photos and legal video with quantum-safe timestamps (8.2), and serving four geopolitical regions from one policy-driven codebase (8.3) complete the global trust architecture.</p>
+      </div>
+      <div class="slide-foot"><span>Trend 8 Recap</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Celebrate completing all 8 Trends and all 24 standalone deep-dive monographs and keynote decks!">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Complete 8-Trend / 24-Part Deep-Dive Atlas Finished</p>
+        <h1>All 8 Trends. All 24 Deep Dives. <em>Zero Jargon. End to End.</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:66ch; margin:0 auto 22px;">
+          From quantum factoring and AI shortcuts (1) to three math families (2), wire &amp; chip limits (3), the 82% enterprise gap (4), permanent monthly proof (5), 20-year hardware (6), money &amp; ledgers (7), and supply chains, AI media &amp; global rules (8).
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Return to Start Here Hub</a>
+          <a href="../course.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Open Interactive Course</a>
+          <a href="../whitepaper.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Read Full Whitepaper</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 8.3 • All 24 Deep Dives Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

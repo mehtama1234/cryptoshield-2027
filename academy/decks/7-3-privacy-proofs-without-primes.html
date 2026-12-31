@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 7.3 — Privacy Proofs Without Prime Numbers (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><strong>CryptoShield 2027</strong><span>Deep Dive 7.3 • Privacy Proofs</span></div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="7-1-exposed-public-keys-on-ledgers.html">7.1 Exposed Keys</a>
+      <a href="7-2-bank-settlement-without-bloat.html">7.2 Bank Rails</a>
+      <a href="7-3-privacy-proofs-without-primes.html" class="active">7.3 Privacy Proofs</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 7.3: why tiny 200-byte curve proofs let quantum attackers counterfeit money, and how 50 KB fingerprint STARKs replace them.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 7 • Deep Dive 7.3 • Quantum-Safe Privacy Math</p>
+          <h1>Privacy Proofs: <em>200-Byte Broken Proofs vs. 50 KB Quantum-Safe STARKs</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Breaking a privacy proof does not just leak secrets—it lets an attacker forge valid proofs for fake balances. Replacing tiny curve proofs with fingerprint STARKs costs 250× more bytes.
+            <span class="tech-text">(Groth16 BN254/BLS12-381 SNARKs vs. FRI hash-based STARKs, Plonky3/SP1, STARK-in-SNARK wrapper trap)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-conflict">200 B → 50 KB Size Jump</span>
+            <span class="stamp stamp-solid">Zero Secret Setup</span>
+          </div>
+        </div>
+        <div class="slide-img"><img src="../assets/lattice_city_grid.jpg" alt="Structured privacy proof architecture" /></div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 7.3 • Trend 7</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare Groth16 vs hybrid wrapper vs native STARKs cleanly in one table.">
+      <div>
+        <p class="kicker">Step 0 • Three Privacy Proof Architectures Compared</p>
+        <h2>Tiny Curve Proofs Break—<em>Native Fingerprint Proofs Survive</em></h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Proof System</th><th>Quantum-Safe?</th><th>Secret Setup?</th><th>Proof Size</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Curve SNARKs (<code>Groth16</code>)</strong></td><td><strong>No</strong> (forged by quantum factoring)</td><td>Yes</td><td>192–288 bytes</td></tr>
+            <tr><td><strong>STARK-in-SNARK Wrapper</strong></td><td><strong>No</strong> (outer curve shell breaks)</td><td>Yes (outer)</td><td>~256 bytes</td></tr>
+            <tr><td><strong>Native Fingerprint <code>STARKs</code></strong></td><td><strong>Yes</strong> (one-way fingerprints only)</td><td><strong>None</strong></td><td>40 KB–200 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Privacy Proof Comparison</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the Outer Wrapper Trap visually with an SVG diagram.">
+      <div>
+        <p class="kicker">01 • The Outer Wrapper Trap</p>
+        <h2>Wrapping a Quantum-Safe Proof in a <em>Broken Curve Shell</em> Defeats the Purpose</h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 155" width="100%" role="img" aria-label="Diagram showing a quantum-safe 50 KB STARK wrapped inside a vulnerable 200-byte curve outer shell that an attacker bypasses directly">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="30" y="34" width="230" height="84" rx="4" fill="#3a2e26" />
+              <text x="145" y="68" font-size="13" font-weight="600" fill="#fbf7f0">Inner Fingerprint STARK</text>
+              <text x="145" y="90" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#e3b98f">50 KB • Quantum-Safe</text>
+
+              <line x1="260" y1="76" x2="315" y2="76" stroke="#3a2e26" stroke-width="1.8" />
+
+              <rect x="315" y="34" width="235" height="84" rx="4" fill="#9a4a22" />
+              <text x="432" y="68" font-size="13" font-weight="600" fill="#fbf7f0">Outer Curve Wrapper</text>
+              <text x="432" y="90" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#fbf7f0">256 B • FORGEABLE</text>
+
+              <line x1="550" y1="76" x2="605" y2="76" stroke="#9a4a22" stroke-width="1.8" />
+
+              <rect x="605" y="34" width="190" height="84" rx="4" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.5" />
+              <text x="700" y="68" font-size="13" font-weight="600" fill="#9a4a22">Broken Result</text>
+              <text x="700" y="90" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">Attacker fakes outer shell</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>End-to-End Soundness Rule</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why folding thousands of proofs into one STARK solves the per-user byte cost.">
+      <div>
+        <p class="kicker">02 • How Recursive Folding Beats the 50 KB Size Penalty</p>
+        <h2>Fold 10,000 Transactions Into <em>One Single 50 KB Proof</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Modern small-field provers (<code>Plonky3</code>, <code>SP1</code>, <code>Risc Zero</code>) run over tiny CPU-friendly number fields and fold thousands of private transfers into one single native <code>STARK</code>. Divided across 10,000 transactions, a 50 KB quantum-safe proof costs just <strong>5 bytes per user</strong>—removing the need for a broken curve wrapper.</p>
+      </div>
+      <div class="slide-foot"><span>Recursive Folding</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why zero-trusted-setup matters for long-term legal and financial credibility.">
+      <div>
+        <p class="kicker">03 • Zero Secret Setup Ceremonies</p>
+        <h2>Transparent Math Means <em>No Hidden Master Trapdoor</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Curve proofs like Groth16 require secret setup randomness that, if leaked or factored later, lets someone print undetectable counterfeit proofs forever. Fingerprint-based STARKs use only public randomness—eliminating secret setup risk permanently.</p>
+      </div>
+      <div class="slide-foot"><span>Transparent Verification</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 flags hidden curve-pairing wrappers.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Live Inside CryptoShield 2027</p>
+          <h2>Catching Hidden <code>BN254</code> &amp; <code>BLS12-381</code> Outer Shells</h2>
+          <p style="font-size:15.5px;">CryptoShield's scanner flags curve-pairing outer wrappers even when wrapped around a quantum-safe inner prover—preventing teams from shipping breakable shells under a quantum-safe label.</p>
+        </div>
+        <div class="slide-img"><img src="../assets/platform_five_pillars.jpg" alt="CryptoShield platform architecture" /></div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Wrapper Audit</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Recap Trend 7 across all three financial sub-trends.">
+      <div>
+        <p class="kicker">05 • Trend 7 Summary</p>
+        <h2>Money Cannot Wait for <em>Emergency Key Swaps</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Whether moving exposed coins on public ledgers (7.1), scaling central-bank payment stamps with batch aggregation (7.2), or replacing 200-byte curve privacy proofs with native folded STARKs (7.3), financial systems require multi-year transitions starting today.</p>
+      </div>
+      <div class="slide-foot"><span>Trend 7 Recap</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close Trend 7 and transition to the final trend: Trend 8 (Software Supply Chains, AI Media Trust & Conflicting National Rules).">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Trend 7 Complete &amp; Final Trend (Trend 8)</p>
+        <h1>Money Covered—<em>Now Secure Software Updates, Video Proof &amp; Global Laws</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Next in our final Trend 8: laptop boot locks &amp; software update keys (8.1), proving real photos &amp; videos against AI fakes (8.2), and surviving conflicting U.S., EU, and Asian encryption mandates (8.3).
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="8-1-boot-locks-and-software-signing.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 8.1 (Boot &amp; Update Locks) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 7.3 • Trend 7 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

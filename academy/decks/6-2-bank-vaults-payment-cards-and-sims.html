@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 6.2 — Bank Vault Chips, Payment Cards &amp; Phone SIMs (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><strong>CryptoShield 2027</strong><span>Deep Dive 6.2 • Vaults, Cards &amp; SIMs</span></div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="6-1-cars-grids-and-medical-devices.html">6.1 Cars &amp; Grids</a>
+      <a href="6-2-bank-vaults-payment-cards-and-sims.html" class="active">6.2 Vaults &amp; SIMs</a>
+      <a href="6-3-satellites-telecom-and-high-delay-links.html">6.3 Satellites</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 6.2: why physical bank vault boxes, tap-to-pay cards, and 5G SIM chips take 3 to 5 years to redesign, certify, and swap.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 6 • Deep Dive 6.2 • Physical Security Silicon</p>
+          <h1>Vaults, Cards &amp; SIMs: <em>Why Physical Silicon Takes 3–5 Years</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            You cannot patch a battery-free credit card chip or an 8-year-old bank vault appliance with an app update. Silicon certification and factory replacement cycles start today.
+            <span class="tech-text">(FIPS 140-3 PQC HSMs, EMV contactless accelerators, 5G SUCI &amp; GSMA SGP.32 eSIMs)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-conflict">3–5 Yr Factory Cycle</span>
+            <span class="stamp stamp-solid">500 ms Tap Limit</span>
+          </div>
+        </div>
+        <div class="slide-img"><img src="../assets/lattice_city_grid.jpg" alt="Hardware security chip architecture" /></div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 6.2 • Trend 6</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain the three physical chip layers that hold banking and telecom master keys.">
+      <div>
+        <p class="kicker">Step 0 • Three Physical Chips Holding Master Keys</p>
+        <h2>Why Master Keys Live in <em>Locked Silicon—Not Normal Servers</em></h2>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="board-sand">
+            <span class="stamp stamp-solid">1 • Bank Vault Boxes</span>
+            <h3 style="margin-top:10px;">Self-Erasing Appliances</h3>
+            <p style="font-size:14.5px;">Locked data-center boxes that erase keys if physically drilled—requiring 12–24 months of tamper testing per new model.</p>
+          </div>
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">2 • Tap-to-Pay Cards</span>
+            <h3 style="margin-top:10px;">No Battery, 500 ms Limit</h3>
+            <p style="font-size:14.5px;">Powered solely by the checkout reader's radio wave—40× larger signatures stall checkout lanes without dedicated chip accelerators.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">3 • 5G Phone SIMs</span>
+            <h3 style="margin-top:10px;">Hidden Subscriber IDs</h3>
+            <p style="font-size:14.5px;">5G hides your permanent phone identity using a curve key inside the SIM—exposing recorded radio traffic unless upgraded.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Physical Master Key Layers</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the 3-to-5-year silicon replacement timeline visually with an SVG roadmap.">
+      <div>
+        <p class="kicker">01 • The 5-Year Physical Silicon Supply Chain</p>
+        <h2>Why Buying Legacy Vault Boxes in 2026 Creates <em>Stranded Hardware</em></h2>
+        <div class="svg-card">
+          <svg viewBox="0 0 820 140" width="100%" role="img" aria-label="Four-stage timeline from silicon design to lab tamper certification to wafer fabrication to global card and vault replacement">
+            <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+              <rect x="15" y="34" width="175" height="64" rx="4" fill="#ece4d5" stroke="#3a2e26" />
+              <text x="102" y="60" font-size="12.5" font-weight="600" fill="#211a16">1. Silicon Design</text>
+              <text x="102" y="80" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">12–18 months</text>
+              <line x1="190" y1="66" x2="220" y2="66" stroke="#3a2e26" stroke-width="1.8" />
+
+              <rect x="220" y="34" width="175" height="64" rx="4" fill="#ece4d5" stroke="#3a2e26" />
+              <text x="307" y="60" font-size="12.5" font-weight="600" fill="#211a16">2. Tamper Lab Proof</text>
+              <text x="307" y="80" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">12–24 months</text>
+              <line x1="395" y1="66" x2="425" y2="66" stroke="#3a2e26" stroke-width="1.8" />
+
+              <rect x="425" y="34" width="175" height="64" rx="4" fill="#ece4d5" stroke="#3a2e26" />
+              <text x="512" y="60" font-size="12.5" font-weight="600" fill="#211a16">3. Wafer &amp; Card Fab</text>
+              <text x="512" y="80" font-family="IBM Plex Mono, monospace" font-size="11" fill="#54493f">6–12 months</text>
+              <line x1="600" y1="66" x2="630" y2="66" stroke="#9a4a22" stroke-width="1.8" />
+
+              <rect x="630" y="34" width="175" height="64" rx="4" fill="#3a2e26" />
+              <text x="717" y="60" font-size="12.5" font-weight="600" fill="#fbf7f0">4. Global Rollout</text>
+              <text x="717" y="80" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e3b98f">2–3 years in field</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Silicon Lead Times</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Compare 2025–2026 milestones across HSMs, smart cards, and 5G eSIMs.">
+      <div>
+        <p class="kicker">02 • 2025–2026 Hardware Launches &amp; Pilots</p>
+        <h2>Native Vault Appliances, <em>Card Accelerators</em> &amp; Quantum-Safe eSIMs</h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Hardware</th><th>2025–2026 Shipped / Piloted</th><th>Main Remaining Hurdle</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Bank Vaults (HSMs)</strong></td><td>Thales Luna, Utimaco CSe, Entrust nShield 5, IDEMIA Sphere</td><td>Swapping legacy data-center appliances at regional banks.</td></tr>
+            <tr><td><strong>Payment Cards</strong></td><td>Infineon, IDEMIA &amp; G+D smart-card silicon accelerators</td><td>Updating millions of retail checkout terminals in lockstep.</td></tr>
+            <tr><td><strong>5G SIM / eSIMs</strong></td><td>Telefónica, KT &amp; IDEMIA remote quantum-safe eSIM pilots</td><td>Billions of older plastic SIMs already in deployed gear.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>2025–2026 Silicon Progress</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Highlight why stolen physical cards face direct voltage probes—requiring built-in silicon masking.">
+      <div>
+        <p class="kicker">03 • Physical Probes in an Attacker's Hands</p>
+        <h2>Why Smart Cards Need <em>Built-In Silicon Power Masking</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Unlike a cloud server behind locked data-center doors, a stolen payment card or badge sits directly under an attacker's electrical probe. Modern quantum-safe card chips therefore pair hardware math accelerators with built-in random half-splitting so voltage curves reveal zero secret bits.</p>
+      </div>
+      <div class="slide-foot"><span>Tamper &amp; Power Defense</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Give the concrete 2026 procurement rule for banks and enterprises.">
+      <div>
+        <p class="kicker">04 • The 2026 Purchasing Rule</p>
+        <h2>Never Buy a 10-Year Vault Box <em>Without Native Quantum-Safe Math</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Avoid</span>
+            <p style="font-size:15px; margin-top:8px;">Legacy vault appliances that only tack quantum-safe math onto an external software layer—leaving internal boot and master keys breakable.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">Require</span>
+            <p style="font-size:15px; margin-top:8px;">Native noisy-equation + one-way fingerprint hardware support with programmable multi-standard updates for 2027–2035.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Procurement Strategy</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 tracks vault readiness and verifies backup-family cutovers.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">05 • Live Inside CryptoShield 2027</p>
+          <h2>Vault Readiness Flags &amp; <em>Zero-Downtime Cutover Tests</em></h2>
+          <p style="font-size:15.5px;">CryptoShield separates software key stores from hardware vault appliances in every readiness report and verifies backup-family switching before hardware procurement locks in.</p>
+        </div>
+        <div class="slide-img"><img src="../assets/platform_five_pillars.jpg" alt="CryptoShield platform architecture" /></div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Vault Readiness</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 6.2 and link to 6.3 Satellites, Telecom Towers & High-Delay Links.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Next Deep Dive</p>
+        <h1>From Ground Silicon to <em>36,000 Kilometers in Space</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Next in Deep Dive 6.3: why one extra round trip costs 600 milliseconds over a satellite link—and how zero-round-trip tickets and tree IDs keep space and 6G links fast.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="6-3-satellites-telecom-and-high-delay-links.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 6.3 (Satellites &amp; High Delay) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 6.2 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dive 8.2 — Proving Real Photos, Videos &amp; Legal Records Against AI Fakes (Keynote Deck)</title>
+  <link rel="stylesheet" href="../coffee-cream.css" />
+  <style>
+    body { overflow: hidden; }
+    .deck-stage { height: calc(100vh - 98px); display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
+    .slide { display: none; width: 100%; max-width: 1120px; height: 100%; max-height: 670px; background: var(--card); border: 1.5px solid var(--espresso); border-radius: 8px; padding: 34px 44px; box-shadow: 0 10px 30px rgba(33,26,22,0.08); overflow-y: auto; }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+    .slide.slide-espresso { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
+    .slide.slide-espresso h1 { color: var(--paper); font-weight: 400; }
+    .slide.slide-espresso h1 em { color: var(--oat); font-style: italic; }
+    .slide.slide-espresso .kicker { color: var(--oat); }
+    .slide.slide-espresso p { color: #e5dacb !important; }
+    .slide.slide-espresso strong { color: #fbf7f0; }
+    .slide.slide-espresso .slide-foot { color: #d0c0aa; border-top-color: rgba(243,237,226,0.22); }
+    .slide.slide-espresso .stamp-solid { background: transparent; color: var(--paper); border-color: #c9b8a2; }
+    .slide.slide-espresso .stamp-conflict { background: rgba(227,185,143,0.16); color: var(--oat); border-color: var(--oat); }
+    .slide.slide-espresso .slide-img { border-color: rgba(227,185,143,0.4); }
+    .slide h1 { font-size: 42px; margin: 8px 0 14px; letter-spacing: -0.02em; }
+    .slide h2 { font-size: 30px; margin: 4px 0 12px; letter-spacing: -0.015em; }
+    .slide-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; }
+    .slide-img { border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--paper); }
+    .slide-img img { display: block; width: 100%; height: auto; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-label); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .deck-bar { height: 48px; background: var(--sand); border-top: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-track { flex: 1; max-width: 360px; height: 6px; background: var(--paper); border: 1px solid var(--rule-strong); margin: 0 18px; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--espresso); width: 12.5%; transition: width 0.25s ease; }
+    .notes-drawer { display: none; position: fixed; bottom: 56px; right: 24px; width: 440px; max-width: calc(100vw - 48px); background: var(--espresso); color: var(--card); padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.5; z-index: 60; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .notes-drawer.open { display: block; }
+    .svg-card { background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    @media (max-width: 900px) { .slide-split { grid-template-columns: 1fr; } .slide { padding: 22px; } }
+    @media print { body { overflow: visible; } .deck-bar, .notes-drawer, .topbar { display: none !important; } .deck-stage { height: auto; display: block; padding: 0; } .slide { display: flex !important; height: auto; max-height: none; page-break-after: always; margin-bottom: 24px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><strong>CryptoShield 2027</strong><span>Deep Dive 8.2 • AI Media Trust</span></div>
+    <nav class="topbar-nav">
+      <a href="../index.html">Start Here</a>
+      <a href="8-1-boot-locks-and-software-signing.html">8.1 Boot Locks</a>
+      <a href="8-2-ai-media-provenance-and-trust.html" class="active">8.2 Media Trust</a>
+      <a href="8-3-conflicting-national-mandates.html">8.3 Global Rules</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btn-lang" aria-pressed="false">Plain words</button>
+      <button class="ctrl-btn" id="btn-notes" aria-pressed="false">Notes (N)</button>
+      <button class="ctrl-btn" onclick="window.print()">Print PDF</button>
+      <button class="ctrl-btn" id="btn-theme" aria-pressed="false">Dark paper</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-espresso active" data-notes="Introduce Deep Dive 8.2: why AI fake detectors failed, and how late-2026 C2PA 2.5 added quantum-safe signatures to protect historical photos and courtroom video.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">Trend 8 • Deep Dive 8.2 • AI-Era Content Proof</p>
+          <h1>Proving Real Photos &amp; Videos: <em>Why C2PA 2.5 Moved to Quantum-Safe Math</em></h1>
+          <p style="font-size:17.5px; margin-bottom:20px;">
+            Pixel-scanning deepfake detectors already lost. Signed capture history proves who created and edited a file—and C2PA 2.5 ensures future quantum machines cannot forge 2026 camera stamps.
+            <span class="tech-text">(C2PA 2.5 late-2026 ML-DSA integration, COSE manifests, durable watermarks &amp; long-term timestamps)</span>
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="stamp stamp-solid">C2PA 2.5 (Late 2026)</span>
+            <span class="stamp stamp-conflict">Stops Retroactive Fakes</span>
+          </div>
+        </div>
+        <div class="slide-img"><img src="../assets/merkle_tree_certificates.jpg" alt="Chain of custody verification model" /></div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive Keynote 8.2 • Trend 8</span><span>Slide 1 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Explain why reactive fake detection lost and what signed provenance actually proves (and does not prove).">
+      <div>
+        <p class="kicker">Step 0 • Guessing Pixels vs. Signed Chain of Custody</p>
+        <h2>Fake Detectors Lost—<em>Signed Capture History Replaced Them</em></h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="board-sand state-conflict">
+            <span class="stamp stamp-conflict">Why Pixel Guessing Failed</span>
+            <p style="font-size:14.5px; margin-top:10px;">Every time a classifier spots a visual artifact, the next AI generator removes it within weeks—making after-the-fact guessing unreliable for news or courts.</p>
+          </div>
+          <div class="board-sand">
+            <span class="stamp stamp-solid">What C2PA Actually Proves</span>
+            <p style="font-size:14.5px; margin-top:10px;">Signed metadata does not claim a photo is "true"—it proves <strong>which camera or AI tool created it</strong> and every crop or edit made since capture.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Provenance First Principles</span><span>Slide 2 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show the three-layer durable provenance stack: capture signing, invisible watermarks, and long-term timestamps.">
+      <div>
+        <p class="kicker">01 • Three Layers of Durable AI-Era Media Trust</p>
+        <h2>Quantum-Safe Camera Stamps, <em>Watermarks</em> &amp; 2040 Timestamps</h2>
+        <table class="data-table" style="margin-top:12px;">
+          <thead><tr><th>Layer</th><th>What It Does</th><th>Failure Mode It Prevents</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. <code>C2PA 2.5</code> Quantum-Safe Sign</strong></td><td>Signs capture history with noisy-equation signatures at shutter click.</td><td>Quantum forgery of historical 2026 camera stamps in the 2030s.</td></tr>
+            <tr><td><strong>2. Invisible Watermark Link</strong></td><td>Survives social-media re-compression to recover the signed record.</td><td>Platforms stripping file headers on upload.</td></tr>
+            <tr><td><strong>3. Long-Term Timestamps</strong></td><td>Proves the signature was created <em>before</em> the camera key expired.</td><td>2026 evidence breaking in 2040 after 3-year certificates expire.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Three-Layer Media Trust</span><span>Slide 3 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Highlight the late-2026 C2PA 2.5 milestone and container size adaptation.">
+      <div>
+        <p class="kicker">02 • Late-2026 Milestone: C2PA 2.5</p>
+        <h2>Fitting 4 KB Signatures Cleanly Into <em>Every JPEG and MP4 Header</em></h2>
+        <p style="font-size:16px; margin-top:14px;">Moving from 64-byte curve signatures to 2,420–4,627-byte noisy-equation signatures required updating media manifest containers (<code>COSE</code>) and cross-signing trust lists so both older viewers and new quantum-safe verifiers read the exact same file smoothly.</p>
+      </div>
+      <div class="slide-foot"><span>C2PA 2.5 Engineering</span><span>Slide 4 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Connect to EU AI Act mandates and periodic re-stamping of 30-year archives.">
+      <div>
+        <p class="kicker">03 • Legal Mandates &amp; 30-Year Archives (2027–2031)</p>
+        <h2>AI Transparency Laws Make <em>Signed Provenance Mandatory</em></h2>
+        <p style="font-size:16px; margin-top:14px;">As the EU AI Act and courtroom evidence rules require verifiable disclosure of synthetic media, newsrooms and legal archives will combine capture-time <code>C2PA 2.5</code> signing with periodic quantum-safe fingerprint re-stamping so historical records stay provable for decades.</p>
+      </div>
+      <div class="slide-foot"><span>Regulatory &amp; Legal Horizon</span><span>Slide 5 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Show how CryptoShield 2027 audits long-lived media and legal signing pipelines.">
+      <div class="slide-split">
+        <div>
+          <p class="kicker">04 • Live Inside CryptoShield 2027</p>
+          <h2>Auditing Capture Signers &amp; <em>Timestamp Authorities</em></h2>
+          <p style="font-size:15.5px;">CryptoShield flags media, journalism, and legal document-signing systems still using breakable curve math—ensuring both capture signatures and long-term timestamp servers are quantum-safe.</p>
+        </div>
+        <div class="slide-img"><img src="../assets/platform_five_pillars.jpg" alt="CryptoShield platform architecture" /></div>
+      </div>
+      <div class="slide-foot"><span>CryptoShield Provenance Audit</span><span>Slide 6 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Recap the core takeaway of 8.2.">
+      <div>
+        <p class="kicker">05 • Core Takeaway</p>
+        <h2>Truth Requires <em>Unforgeable History</em>, Not Better Guessers</h2>
+        <p style="font-size:16px; margin-top:14px;">Pairing quantum-safe capture stamps with durable watermarks and long-term timestamps ensures that a real photograph or legal recording captured today remains mathematically verifiable twenty years from now.</p>
+      </div>
+      <div class="slide-foot"><span>Media Trust Summary</span><span>Slide 7 / 8</span></div>
+    </section>
+
+    <section class="slide" data-notes="Close 8.2 and link to the final deep dive (24 of 24): 8.3 Conflicting National Encryption Mandates.">
+      <div style="margin:auto 0; text-align:center;">
+        <p class="kicker">06 • Final Deep Dive (24 of 24)</p>
+        <h1>One Last Reality: <em>Four Major Regions Now Mandate Different Math</em></h1>
+        <p style="font-size:18px; color:var(--muted); max-width:62ch; margin:0 auto 22px;">
+          Next in our final Deep Dive 8.3: surviving the four-way geopolitical split across the U.S., EU (France/Germany), China, and South Korea without forking your software four times.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="8-3-conflicting-national-mandates.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Next: Deep Dive 8.3 (Global Rules) &rarr;</a>
+          <a href="../index.html" class="ctrl-btn" style="text-decoration:none; padding:10px 18px;">Back to Start Here</a>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Deep Dive 8.2 Complete</span><span>Slide 8 / 8</span></div>
+    </section>
+  </main>
+
+  <div class="notes-drawer" id="notes-drawer"><div style="font-family:var(--font-label); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:6px;">Presenter Notes</div><div id="notes-text"></div></div>
+  <footer class="deck-bar">
+    <div><button class="ctrl-btn" id="deck-prev">&larr; Prev</button><button class="ctrl-btn" id="deck-next">Next &rarr;</button></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div id="slide-counter">Slide 1 of 8 • Use &larr; / &rarr; keys</div>
+  </footer>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide')); let idx = 0;
+    function renderSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} of ${slides.length} • Use ← / → keys`;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      document.getElementById('deck-prev').disabled = idx === 0;
+      document.getElementById('deck-next').disabled = idx === slides.length - 1;
+    }
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(idx + 1));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') renderSlide(idx + 1); if (e.key === 'ArrowLeft') renderSlide(idx - 1); if (e.key.toLowerCase() === 'n') toggleNotes(); });
+    const btnNotes = document.getElementById('btn-notes');
+    function toggleNotes() { btnNotes.setAttribute('aria-pressed', String(document.getElementById('notes-drawer').classList.toggle('open'))); }
+    btnNotes.addEventListener('click', toggleNotes);
+    const btnLang = document.getElementById('btn-lang');
+    btnLang.addEventListener('click', () => { const t = document.body.classList.toggle('mode-tech'); btnLang.setAttribute('aria-pressed', String(t)); btnLang.textContent = t ? 'Technical codes' : 'Plain words'; });
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? '' : 'dark'); btnTheme.setAttribute('aria-pressed', String(!d)); btnTheme.textContent = d ? 'Dark paper' : 'Cream paper'; });
+    renderSlide(0);
+  </script>
+</body>
+</html>
